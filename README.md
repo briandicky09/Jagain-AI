@@ -1,141 +1,176 @@
-# JAGAIN AI — AI-Assisted Wildfire Reporting & Intelligence Platform
+<div align="center">
 
-> **Tagline:** *Pantau Karhutla. Kawal Penanganannya.*
+<img src="public/favicon.svg" alt="JAGAIN AI Logo" width="84" />
 
-JAGAIN AI adalah platform pelaporan, pemantauan geospasial, dan koordinasi penanganan kebakaran hutan dan lahan (karhutla) di Indonesia (dengan fokus awal wilayah Kalimantan), yang dilengkapi microservice kecerdasan buatan (Python FastAPI) untuk mendukung triase awal, deteksi duplikasi semantik-geospasial, dan perlindungan privasi pelapor dengan kendali keputusan penuh tetap di tangan manusia (*human-in-the-loop*).
+<h3>JAGAIN AI — Pantau Karhutla. Kawal Penanganannya.</h3>
 
----
+[![Laravel](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
+[![Inertia.js](https://img.shields.io/badge/Inertia.js-v3-9553E9?style=for-the-badge&logo=inertia&logoColor=white)](https://inertiajs.com)
+[![FastAPI](https://img.shields.io/badge/FastAPI-AI_Microservice-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
-## 1. Tujuan Utama & Peran Pengguna
+<p>
+  <a href="#fitur-utama">Fitur Utama</a> •
+  <a href="#alur-pengguna">Alur Pengguna</a> •
+  <a href="#tech-stack--arsitektur">Tech Stack</a> •
+  <a href="#cara-menjalankan">Cara Menjalankan</a> •
+  <a href="#pengujian--evaluasi">Pengujian</a> •
+  <a href="#dokumentasi">Dokumentasi</a>
+</p>
 
-- **Masyarakat (Citizen):** Melaporkan kejadian karhutla lengkap dengan titik koordinat peta/GPS dan foto bukti, memantau progres empat tahap secara transparan, serta melengkapi informasi jika diminta verifikator.
-- **Administrator (Verifikator):** Meninjau antrean laporan, membandingkan rekomendasi triase & kandidat duplikat AI, menyetujui/menolak/mengubah keparahan AI dengan alasan wajib, memverifikasi laporan secara resmi, dan menerbitkan penugasan ke instansi operasional.
-- **Instansi / OPD (BPBD, Manggala Agni, Damkar):** Menerima penugasan lapangan, mencatat progres tindakan operasional, mengunggah bukti penanganan, memperbarui kondisi api aktual (*ground check*), dan mengajukan review penyelesaian.
-- **Publik:** Memantau peta sebaran titik api dan hotspot satelit secara terbuka serta melihat kronologi penanganan dengan data pribadi pelapor yang telah disaring (*redacted*).
-
----
-
-## 2. Fitur Utama
-
-- **Pelaporan Warga Berbasis Peta:** Pemilihan koordinat interaktif Leaflet / tombol GPS perangkat, validasi batas wilayah Kalimantan, pratinjau foto aman, dan kode lacak unik (`JGN-YYYYMM-XXXXX`).
-- **4-Layer Separation & Alur Resmi Terjaga:** Memisahkan secara tegas status administratif laporan, kondisi api aktual lapangan (`OBSERVED_ACTIVE`, `OBSERVED_CONTAINED`, `OBSERVED_EXTINGUISHED`, dll.), rekomendasi AI, dan keputusan verifikasi manusia.
-- **AI-Assisted Multimodal Triage:** Analisis teks Bahasa Indonesia sadar negasi & indikator lahan gambut, dikombinasikan dengan adapter visi zero-shot yang dapat ditukar (`CLIP` / `SigLIP`).
-- **Deteksi Duplikasi Semantik & Geospasial:** Menggunakan embedding multilingual `paraphrase-multilingual-MiniLM-L12-v2` (384-dim) + skor jarak geografis + kedekatan waktu tanpa pernah menghapus atau menggabungkan laporan asli.
-- **Perlindungan Privasi Berlapis:** Penghapusan metadata EXIF/IPTC/XMP foto sebelum analisis AI (PHP GD + Pillow) dan redaksi PII (nama, NIK, telepon, email, alamat) pada pipeline AI maupun serialisasi publik (`Report::toPublicArray()`).
-- **Dashboard Pemantauan & Evaluasi AI:** Menampilkan kesehatan service live, telemetri latensi/memori, hasil benchmark dev/test, serta status jujur validasi visi dunia nyata.
+</div>
 
 ---
 
-## 3. Cuplikan Antarmuka (*Screenshots*)
+## Tentang JAGAIN AI
 
-> *[Placeholder Screenshot — Belum dilampirkan pada repositori. Jalankan server lokal untuk mengambil tangkapan layar terbaru.]*
-> - `[Screenshot 1: Beranda & Peta Sebaran Karhutla Publik (/ & /peta)]`
-> - `[Screenshot 2: Formulir Pelaporan Karhutla Warga (/lapor)]`
-> - `[Screenshot 3: Detail Laporan Admin dengan Panel Triase AI & Kandidat Duplikat (/admin/reports/{id})]`
-> - `[Screenshot 4: Dashboard AI Intelligence & Telemetri (/admin/ai-intelligence)]`
-> - `[Screenshot 5: Posko Operasional OPD & Timeline Gantt (/opd/tugas/{id})]`
+**JAGAIN AI** adalah platform pelaporan warga, pemantauan geospasial, dan koordinasi penanganan kebakaran hutan dan lahan (**karhutla**) di Indonesia (fokus awal wilayah Kalimantan).  
+Platform ini menggabungkan web monolith **Laravel 13 + Inertia React 19** dengan microservice kecerdasan buatan (**Python FastAPI**) untuk triase multimodal awal, deteksi duplikasi semantik-geospasial, serta redaksi privasi berlapis—dengan kendali keputusan tetap penuh di tangan verifikator manusia (*human-in-the-loop*).
 
 ---
 
-## 4. Tech Stack & Arsitektur
+## Fitur Utama
 
-- **Backend Utama:** PHP 8.3+, Laravel 13, Laravel Fortify, Wayfinder, Inertia.js v3, Pest Testing, Larastan / PHPStan Level 7.
-- **Frontend:** React 19, TypeScript, Tailwind CSS 4, Vite (`vite-plus`), Radix UI, Lucide React, Sonner, Leaflet / React Leaflet.
-- **Database:** PostgreSQL / Supabase (produksi) dan SQLite (pengembangan lokal & pengujian).
-- **AI Microservice (`ai-service/`):** Python 3.11+, FastAPI, Pydantic v2, PyTorch CPU, Hugging Face Transformers (`openai/clip-vit-base-patch32`, `google/siglip-base-patch16-224`), Sentence Transformers (`paraphrase-multilingual-MiniLM-L12-v2`), Pillow, pytest, Ruff.
-
-Dokumen detail arsitektur & keamanan:
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- [docs/AI_ARCHITECTURE.md](docs/AI_ARCHITECTURE.md)
-- [docs/AI_API.md](docs/AI_API.md)
-- [docs/AI_SECURITY.md](docs/AI_SECURITY.md)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Pelaporan Warga, Peta &amp; Koordinasi OPD</h3>
+      <ul>
+        <li><b>Pelaporan Berbasis Peta</b>: Pemilihan koordinat interaktif Leaflet / GPS, validasi batas wilayah Kalimantan, unggah foto bukti aman, dan kode lacak unik (<code>JGN-YYYYMM-XXXXX</code>).</li>
+        <li><b>4-Layer Separation</b>: Memisahkan tegas status administratif laporan, kondisi api lapangan aktual (<code>OBSERVED_ACTIVE</code>, <code>OBSERVED_CONTAINED</code>, <code>OBSERVED_EXTINGUISHED</code>), rekomendasi AI, dan keputusan verifikasi manusia.</li>
+        <li><b>Posko Operasional OPD</b>: Penugasan ke BPBD, Manggala Agni, dan Damkar lengkap dengan timeline Gantt progres lapangan &amp; unggah bukti penanganan.</li>
+        <li><b>Peta Publik Transparan</b>: Sebaran titik api &amp; hotspot satelit terbuka dengan data PII pelapor yang disaring otomatis (<code>Report::toPublicArray()</code>).</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>AI Microservice &amp; Keamanan Privasi</h3>
+      <ul>
+        <li><b>Multimodal Triage</b>: Analisis teks Bahasa Indonesia sadar negasi &amp; indikator lahan gambut, dikombinasikan dengan adapter visi zero-shot yang dapat ditukar (<code>CLIP</code> / <code>SigLIP</code>).</li>
+        <li><b>Deteksi Duplikasi Semantik-Geospasial</b>: Embedding multilingual <code>paraphrase-multilingual-MiniLM-L12-v2</code> (384-dim) + skor jarak geografis + kedekatan waktu tanpa menghapus laporan asli.</li>
+        <li><b>Privasi Berlapis</b>: Penghapusan metadata EXIF/IPTC/XMP sebelum analisis AI (PHP GD + Pillow) dan redaksi PII (nama, NIK, telepon, email, alamat).</li>
+        <li><b>Dashboard AI Intelligence</b>: Telemetri kesehatan service, latensi, memori, benchmark dev/test, serta pelacakan persetujuan verifikator.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 5. Instalasi & Pengaturan Lingkungan Lokal
+## Alur Pengguna
+
+```mermaid
+flowchart LR
+    A["Masyarakat / Citizen\nLapor Koordinat & Foto (/lapor)"] --> B["Pembersihan EXIF & PII\nAnalisis AI Microservice"]
+    B --> C["Administrator / Verifikator\nHuman-in-the-Loop & Cek Duplikat"]
+    C --> D["Instansi OPD\nBPBD · Manggala Agni · Damkar"]
+    D --> E["Posko & Penyelesaian\nGround Check & Peta Publik (/peta)"]
+```
+
+---
+
+## Tech Stack &amp; Arsitektur
+
+| Lapisan | Teknologi |
+| :--- | :--- |
+| **Backend Web** | Laravel `^13.17` • PHP `^8.3` • Laravel Fortify • Wayfinder • Inertia.js `^3.0` |
+| **Frontend UI** | React `19.2` • TypeScript `^5.7` • Tailwind CSS `4` • Radix UI • Leaflet / React Leaflet `5` • Sonner |
+| **AI Microservice (`ai-service/`)** | Python `3.11+` • FastAPI • Pydantic v2 • PyTorch CPU • Hugging Face (`CLIP` / `SigLIP`, `paraphrase-multilingual-MiniLM-L12-v2`) • Pillow |
+| **Database** | PostgreSQL / Supabase (produksi) • SQLite (pengembangan lokal &amp; pengujian) |
+| **Testing &amp; Quality** | Pest PHP `^5.3` • Larastan / PHPStan Level 7 • Laravel Pint • `vite-plus` (`vp check`, `tsc`) • Ruff &amp; Pytest |
+
+<details>
+<summary><b>Struktur Direktori &amp; Dokumentasi Kunci</b></summary>
+
+```text
+Jagain-AI/
+├── app/                         # Domain Laravel, Controllers, Models, Services & Privacy redaction
+├── ai-service/                  # Microservice FastAPI (triage teks/visi, similarity, benchmarks)
+├── config/ & database/          # Konfigurasi Laravel, migrasi & seeders
+├── resources/js/                # Komponen React 19 + TypeScript + Inertia + Leaflet
+├── routes/                      # Web, Fortify auth & AI integration routes
+├── tests/                       # Pest feature & unit tests
+├── docs/                        # ARCHITECTURE, AI_ARCHITECTURE, AI_API, AI_SECURITY, DEMO_GUIDE, QA
+├── docker-compose.ai.yml        # Orkestrasi AI microservice
+├── composer.json & package.json
+└── phpstan.neon & pint.json
+```
+
+</details>
+
+---
+
+## Cara Menjalankan
 
 ### Prasyarat
-- PHP 8.3+ dengan ekstensi `gd`, `mbstring`, `pdo_sqlite` / `pdo_pgsql`
-- Composer & Node.js 20+ / npm
-- Python 3.11+
+- PHP `8.3+` (ekstensi `gd`, `mbstring`, `pdo_sqlite` / `pdo_pgsql`) &amp; Composer
+- Node.js `20+` / npm &amp; Python `3.11+`
 
-### Langkah Instalasi
+### 1. Setup Laravel, AI Service &amp; Frontend
+```powershell
+git clone https://github.com/briandicky09/Jagain-AI.git
+cd Jagain-AI
 
-1. **Siapkan Konfigurasi Laravel:**
-   ```bash
-   composer install
-   cp .env.example .env
-   php artisan key:generate
-   ```
+composer install
+cp .env.example .env
+php artisan key:generate
 
-2. **Siapkan Konfigurasi AI Microservice (`ai-service/`):**
-   ```bash
-   cd ai-service
-   python -m venv .venv
-   # Windows PowerShell: .venv\Scripts\Activate.ps1
-   # Linux/macOS: source .venv/bin/activate
-   pip install -r requirements.txt
-   cp .env.example .env
-   ```
+cd ai-service
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+cp .env.example .env
+```
+> Isi nilai `AI_SERVICE_SECRET` yang sama (>= 32 karakter acak) di `.env` root dan `ai-service/.env`, lalu jalankan migrasi &amp; build di root:
+```powershell
+php artisan migrate --seed
+npm install
+npm run build
+```
 
-3. **Sinkronkan Shared Secret:**
-   Generate secret minimal 32 karakter dan isi nilai yang sama untuk `AI_SERVICE_SECRET` pada `.env` Laravel dan `ai-service/.env`:
-   ```bash
-   openssl rand -hex 32
-   ```
-
-4. **Setup Database & Build Frontend:**
-   ```bash
-   # Di root proyek
-   php artisan migrate --seed
-   npm install
-   npm run build
-   ```
-
----
-
-## 6. Menjalankan Aplikasi Lokal
-
-Buka 2 terminal terpisah (atau gunakan Vite dev server pada terminal ke-3 jika sedang mengembangkan UI):
-
-```bash
+### 2. Jalankan Aplikasi (2 Terminal)
+```powershell
 # Terminal 1 — AI Microservice (FastAPI)
 cd ai-service
-.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload
-# Di Windows PowerShell: .venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8001 --reload
+.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8001 --reload
 
-# Terminal 2 — Laravel Backend
+# Terminal 2 — Backend & Frontend Laravel
 php artisan serve
 ```
 
 ---
 
-## 7. Menjalankan Pengujian & Evaluasi
+## Pengujian &amp; Evaluasi
 
-```bash
-# Laravel Pest tests & code style
+```powershell
+# Backend PHP (Pint, PHPStan & Pest)
 php artisan test
 composer lint:check
+composer types:check
 
-# Frontend type check & production build
+# Frontend TypeScript & Production Build
 npm run types:check
 npm run build
 
-# Python lint & pytest
+# AI Microservice & Benchmark Evaluasi
 cd ai-service
 ruff check .
 pytest -v
-
-# AI benchmark suite (dataset simulasi terstruktur)
 python evaluation/benchmarks/run_benchmarks.py
 ```
 
 ---
 
-## 8. Panduan Lainnya & Deployment
+## Dokumentasi
 
-- **Panduan Pengguna Lengkap:** [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
-- **Skrip Demo Portofolio (3–5 Menit):** [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md)
-- **Panduan Deployment Produksi & Docker:** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
-- **Evaluasi Model & Model Card:** [docs/AI_EVALUATION.md](docs/AI_EVALUATION.md), [docs/AI_MODEL_CARD.md](docs/AI_MODEL_CARD.md)
-- **Laporan QA Akhir:** [docs/FINAL_QA_REPORT.md](docs/FINAL_QA_REPORT.md)
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) &amp; [docs/AI_ARCHITECTURE.md](docs/AI_ARCHITECTURE.md) — Arsitektur web, AI microservice &amp; 4-layer separation.
+- [docs/AI_API.md](docs/AI_API.md) &amp; [docs/AI_SECURITY.md](docs/AI_SECURITY.md) — Kontrak endpoint AI, redaksi PII &amp; keamanan EXIF.
+- [docs/AI_EVALUATION.md](docs/AI_EVALUATION.md) &amp; [docs/AI_MODEL_CARD.md](docs/AI_MODEL_CARD.md) — Evaluasi benchmark &amp; batasan model.
+- [docs/USER_GUIDE.md](docs/USER_GUIDE.md), [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), &amp; [docs/FINAL_QA_REPORT.md](docs/FINAL_QA_REPORT.md).
+
+<div align="center">
+  <br />
+  <img src="public/favicon.svg" alt="JAGAIN AI Icon" width="40" />
+  <br />
+  <sub>Built with Laravel 13, React 19 &amp; FastAPI — JAGAIN AI Wildfire Intelligence Platform</sub>
+</div>
