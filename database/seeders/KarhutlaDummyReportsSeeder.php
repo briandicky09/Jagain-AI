@@ -29,10 +29,10 @@ class KarhutlaDummyReportsSeeder extends Seeder
         }
 
         $categories = Category::all()->keyBy('slug');
-        $gambutId = $categories['lahan-gambut']?->id ?? 1;
-        $hutanId = $categories['hutan-lindung']?->id ?? 2;
-        $perkebunanId = $categories['perkebunan']?->id ?? 3;
-        $semakId = $categories['semak-belukar']?->id ?? 4;
+        $gambutId = $categories->has('lahan-gambut') ? $categories->get('lahan-gambut')->id : 1;
+        $hutanId = $categories->has('hutan-lindung') ? $categories->get('hutan-lindung')->id : 2;
+        $perkebunanId = $categories->has('perkebunan') ? $categories->get('perkebunan')->id : 3;
+        $semakId = $categories->has('semak-belukar') ? $categories->get('semak-belukar')->id : 4;
 
         $dummyReports = [
             // ==========================================

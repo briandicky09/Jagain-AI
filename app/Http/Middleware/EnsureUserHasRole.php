@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\UserRole;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,7 +22,9 @@ class EnsureUserHasRole
             abort(401, 'Silakan masuk terlebih dahulu untuk mengakses halaman ini.');
         }
 
-        if (! in_array($user->role->value, $roles, true)) {
+        $roleValue = $user->role instanceof UserRole ? $user->role->value : (string) $user->role;
+
+        if (! in_array($roleValue, $roles, true)) {
             abort(403, 'Akses ditolak. Peran Anda tidak memiliki izin untuk halaman ini.');
         }
 

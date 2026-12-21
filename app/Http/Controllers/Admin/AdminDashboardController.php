@@ -9,8 +9,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Assignment;
 use App\Models\AuditLog;
+use App\Models\Category;
 use App\Models\ExternalObservation;
 use App\Models\Report;
+use App\Models\ReportCategory;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -89,9 +91,9 @@ class AdminDashboardController extends Controller
                 'observed_at' => $obs->observed_at->toIso8601String(),
                 'is_simulated' => $obs->is_simulated,
                 'data_source' => [
-                    'name' => $obs->dataSource?->name ?? 'Satelit BMKG',
-                    'attribution' => $obs->dataSource?->attribution_text ?? 'Sensor BMKG',
-                    'source_type' => $obs->dataSource?->source_type ?? 'SATELLITE',
+                    'name' => $obs->dataSource->name,
+                    'attribution' => $obs->dataSource->attribution_text,
+                    'source_type' => $obs->dataSource->source_type,
                 ],
             ]);
 
@@ -228,7 +230,9 @@ class AdminDashboardController extends Controller
         $activeBurningHa = 0.0;
 
         foreach ($allReports as $report) {
-            $catSlug = is_object($report->category) ? $report->category->slug : (string) ($report->category ?? '');
+            $catSlug = ($report->category instanceof Category || $report->category instanceof ReportCategory)
+                ? $report->category->slug
+                : (is_string($report->category) ? $report->category : '');
             $status = $report->report_status instanceof ReportStatus ? $report->report_status->value : (string) $report->report_status;
             $fire = $report->fire_condition instanceof FireCondition ? $report->fire_condition->value : (string) ($report->fire_condition ?? '');
 

@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\UserRole;
+use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 use Inertia\Middleware;
@@ -58,7 +60,9 @@ class HandleInertiaRequests extends Middleware
                             'tracking_code' => $notification->data['tracking_code'] ?? null,
                             'tone' => $notification->data['tone'] ?? 'info',
                             'read_at' => $notification->read_at?->toIso8601String(),
-                            'created_at_human' => $notification->created_at?->locale('id')->diffForHumans() ?? '',
+                            'created_at_human' => $notification->created_at instanceof CarbonInterface
+                                ? (($localized = $notification->created_at->locale('id')) instanceof CarbonInterface ? $localized->diffForHumans() : $notification->created_at->diffForHumans())
+                                : '',
                         ])
                         ->values()
                         ->all();
@@ -69,6 +73,10 @@ class HandleInertiaRequests extends Middleware
             }
         }
 
+        $userRole = $user !== null
+            ? ($user->role instanceof UserRole ? $user->role : UserRole::tryFrom($user->role))
+            : null;
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
@@ -77,8 +85,8 @@ class HandleInertiaRequests extends Middleware
                     'id' => $user->id,
                     'name' => $user->name,
                     'email' => $user->email,
-                    'role' => $user->role->value,
-                    'role_label' => $user->role->label(),
+                    'role' => $userRole !== null ? $userRole->value : $user->role,
+                    'role_label' => $userRole !== null ? $userRole->label() : $user->role,
                     'phone' => $user->phone,
                     'is_admin' => $user->isAdmin(),
                     'is_agency' => $user->isAgency(),

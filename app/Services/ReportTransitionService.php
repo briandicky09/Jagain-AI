@@ -99,7 +99,7 @@ class ReportTransitionService
                 'lock_version' => $report->lock_version ?? 1,
             ];
 
-            $report->report_status = ReportStatus::tryFrom($targetStatusStr) ?? $targetStatusStr;
+            $report->report_status = ReportStatus::from($targetStatusStr);
             if (isset($report->lock_version)) {
                 $report->lock_version += 1;
             }
@@ -172,7 +172,7 @@ class ReportTransitionService
                         'from_status' => $prevAssignmentStatus,
                         'to_status' => AssignmentStatus::COMPLETED->value,
                         'actor_user_id' => $actor->id,
-                        'reason' => 'Laporan ditutup oleh Admin: '.($reason ?? '-'),
+                        'reason' => 'Laporan ditutup oleh Admin: '.($reason !== '' ? $reason : '-'),
                         'note' => $note,
                         'created_at' => now(),
                     ]);
@@ -241,7 +241,7 @@ class ReportTransitionService
         try {
             $creator = $updatedReport->creator;
             if ($creator && $creator->id !== $actor->id) {
-                $statusLabel = ReportStatus::tryFrom($targetStatusStr)?->label() ?? $targetStatusStr;
+                $statusLabel = ReportStatus::from($targetStatusStr)->label();
                 $isClarification = $targetStatusStr === 'NEEDS_INFORMATION';
                 $creator->notify(new ReportWorkflowNotification(
                     eventType: $isClarification ? 'NEEDS_INFORMATION' : 'REPORT_STATUS_UPDATED',

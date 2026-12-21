@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\AssignmentStatus;
+use Carbon\CarbonImmutable;
 use Database\Factories\AssignmentFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -17,9 +18,9 @@ use Illuminate\Support\Carbon;
  * @property int $assigned_by_user_id
  * @property AssignmentStatus|string $assignment_status
  * @property string|null $decline_reason
- * @property Carbon|null $assigned_at
- * @property Carbon|null $acknowledged_at
- * @property Carbon|null $declined_at
+ * @property Carbon|CarbonImmutable|null $assigned_at
+ * @property Carbon|CarbonImmutable|null $acknowledged_at
+ * @property Carbon|CarbonImmutable|null $declined_at
  * @property string|null $notes
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at

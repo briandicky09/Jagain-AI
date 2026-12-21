@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\ReportStatus;
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Report;
+use App\Models\ReportCategory;
 use App\Services\AuditLogService;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -83,8 +86,10 @@ class AdminExportController extends Controller
                     fputcsv($handle, [
                         $report->id,
                         $report->title,
-                        $report->report_status,
-                        is_object($report->category) ? $report->category->name : ($report->category ?? '-'),
+                        $report->report_status instanceof ReportStatus ? $report->report_status->value : (string) $report->report_status,
+                        ($report->category instanceof Category || $report->category instanceof ReportCategory)
+                            ? $report->category->name
+                            : (is_string($report->category) ? $report->category : '-'),
                         $report->latitude,
                         $report->longitude,
                         $report->location_description,

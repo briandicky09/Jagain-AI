@@ -80,7 +80,7 @@ class AssignmentService
 
             $previousStatus = $statusStr;
             if ($statusStr !== 'DISPATCHED') {
-                $report->report_status = ReportStatus::tryFrom('DISPATCHED') ?? 'DISPATCHED';
+                $report->report_status = ReportStatus::DISPATCHED;
                 if (isset($report->lock_version)) {
                     $report->lock_version += 1;
                 }
@@ -210,7 +210,7 @@ class AssignmentService
 
         try {
             $report = $updatedAssignment->report;
-            $agencyName = $updatedAssignment->agency?->name ?? 'OPD';
+            $agencyName = $updatedAssignment->agency->name;
             $admins = User::where('role', UserRole::ADMIN->value)->where('id', '!=', $actor->id)->get();
             if ($report && $admins->isNotEmpty()) {
                 Notification::send($admins, new ReportWorkflowNotification(
@@ -299,7 +299,7 @@ class AssignmentService
 
         try {
             $report = $assignment->report;
-            $agencyName = $assignment->agency?->name ?? 'OPD';
+            $agencyName = $assignment->agency->name;
             $admins = User::where('role', UserRole::ADMIN->value)->where('id', '!=', $actor->id)->get();
             if ($report && $admins->isNotEmpty()) {
                 Notification::send($admins, new ReportWorkflowNotification(
@@ -350,7 +350,7 @@ class AssignmentService
                 : (string) $report->report_status;
 
             if ($reportStatusStr === 'DISPATCHED') {
-                $report->report_status = ReportStatus::tryFrom('RESOLUTION_REVIEW') ?? 'RESOLUTION_REVIEW';
+                $report->report_status = ReportStatus::RESOLUTION_REVIEW;
                 $report->save();
 
                 ReportStatusHistory::create([
@@ -382,7 +382,7 @@ class AssignmentService
 
         try {
             $report = $submittedAssignment->report;
-            $agencyName = $submittedAssignment->agency?->name ?? 'OPD';
+            $agencyName = $submittedAssignment->agency->name;
             $admins = User::where('role', UserRole::ADMIN->value)->where('id', '!=', $actor->id)->get();
             if ($report && $admins->isNotEmpty()) {
                 Notification::send($admins, new ReportWorkflowNotification(

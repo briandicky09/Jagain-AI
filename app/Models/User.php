@@ -65,17 +65,17 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 
     public function isAdmin(): bool
     {
-        return $this->role === UserRole::ADMIN || $this->role === 'ADMIN' || $this->role?->value === 'ADMIN';
+        return $this->role instanceof UserRole ? $this->role === UserRole::ADMIN : $this->role === 'ADMIN';
     }
 
     public function isAgency(): bool
     {
-        return $this->role === UserRole::AGENCY || $this->role === 'AGENCY' || $this->role?->value === 'AGENCY';
+        return $this->role instanceof UserRole ? $this->role === UserRole::AGENCY : $this->role === 'AGENCY';
     }
 
     public function isCommunity(): bool
     {
-        return $this->role === UserRole::COMMUNITY || $this->role === 'COMMUNITY' || $this->role?->value === 'COMMUNITY' || empty($this->role);
+        return $this->role instanceof UserRole ? $this->role === UserRole::COMMUNITY : ($this->role === 'COMMUNITY' || empty($this->role));
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ReportStatus;
+use Carbon\CarbonImmutable;
 use Database\Factories\ReportStatusHistoryFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -18,7 +19,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $reason
  * @property string|null $note
  * @property string|null $public_note
- * @property Carbon $created_at
+ * @property Carbon|CarbonImmutable $created_at
  * @property User|null $actor
  * @property User|null $actorUser
  */
