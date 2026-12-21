@@ -65,9 +65,7 @@ export function StatusBadge({
                 break;
         }
         return (
-            <span
-                className={`badge badge-light ${className}`}
-            >
+            <span className={`badge badge-light ${className}`}>
                 {showIcon && (
                     <Icon className="size-3.5 shrink-0 text-[#212529] dark:text-zinc-200" />
                 )}
@@ -220,10 +218,7 @@ export function FireConditionBadge({
                 break;
         }
         return (
-            <span
-                className={`badge badge-light ${className}`}
-                title={title}
-            >
+            <span className={`badge badge-light ${className}`} title={title}>
                 <Icon className="size-3.5 shrink-0 text-[#212529] dark:text-zinc-200" />
                 <span>{label}</span>
             </span>

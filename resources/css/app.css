@@ -31,11 +31,21 @@
     --color-clay-deep: #0ba856;
 
     /* Clean geometric sans-serif (Poppins as universal font) */
-    --font-sans: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-poppins: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-inter: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-serif: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-sans:
+        'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, sans-serif;
+    --font-poppins:
+        'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, sans-serif;
+    --font-inter:
+        'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, sans-serif;
+    --font-serif:
+        'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, sans-serif;
+    --font-mono:
+        'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        monospace;
 
     /* Typography scale */
     --text-caption: 12px;
@@ -128,9 +138,15 @@
     --color-clay-deep: #c6613f;
 
     /* Typography — Font Families (Unified to Poppins) */
-    --font-anthropic-serif: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-anthropic-sans: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-anthropic-mono: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-anthropic-serif:
+        'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, sans-serif;
+    --font-anthropic-sans:
+        'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, sans-serif;
+    --font-anthropic-mono:
+        'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, sans-serif;
 
     /* Typography — Scale */
     --text-caption: 12px;
@@ -258,33 +274,78 @@
 }
 
 @layer base {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
         @apply border-border;
-        font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family:
+            'Poppins',
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            'Segoe UI',
+            Roboto,
+            sans-serif;
     }
 
-    html, body {
-        font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    html,
+    body {
+        font-family:
+            'Poppins',
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            'Segoe UI',
+            Roboto,
+            sans-serif;
     }
 
     body {
         @apply bg-background text-foreground antialiased;
-        font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family:
+            'Poppins',
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            'Segoe UI',
+            Roboto,
+            sans-serif;
         text-rendering: optimizeLegibility;
     }
 
-    h1, h2, h3, h4, h5, h6 {
-        font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family:
+            'Poppins',
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            'Segoe UI',
+            Roboto,
+            sans-serif;
         letter-spacing: -0.01em;
         text-wrap: balance;
     }
 
     p {
-        font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family:
+            'Poppins',
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            'Segoe UI',
+            Roboto,
+            sans-serif;
         text-wrap: pretty;
     }
 
-    code, pre, .font-mono {
+    code,
+    pre,
+    .font-mono {
         font-family: var(--font-mono);
         font-variant-numeric: tabular-nums;
     }
@@ -326,21 +387,21 @@
 
 /* Leaflet Map Refinements for JAGAIN */
 .leaflet-bar {
-    border: 1px solid var(--color-border-neutral, #DDE3DE) !important;
+    border: 1px solid var(--color-border-neutral, #dde3de) !important;
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
     border-radius: 8px !important;
     overflow: hidden;
 }
 
 .leaflet-bar a {
-    background-color: #FFFFFF !important;
-    color: #343B36 !important;
-    border-bottom: 1px solid var(--color-border-neutral, #DDE3DE) !important;
+    background-color: #ffffff !important;
+    color: #343b36 !important;
+    border-bottom: 1px solid var(--color-border-neutral, #dde3de) !important;
 }
 
 .leaflet-bar a:hover {
-    background-color: #F3F7F4 !important;
-    color: #174B35 !important;
+    background-color: #f3f7f4 !important;
+    color: #174b35 !important;
 }
 
 /* Bootstrap Badge Styles */
@@ -357,7 +418,9 @@
     vertical-align: baseline;
     border-radius: 0.25rem;
     border: none;
-    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+    transition:
+        color 0.15s ease-in-out,
+        background-color 0.15s ease-in-out;
 }
 
 .badge-light {
@@ -399,7 +462,8 @@ body::-webkit-scrollbar,
    ========================================================================== */
 
 @keyframes floatSlow {
-    0%, 100% {
+    0%,
+    100% {
         transform: translateY(0px) rotate(0deg);
     }
     50% {
@@ -408,7 +472,8 @@ body::-webkit-scrollbar,
 }
 
 @keyframes pulseGlow {
-    0%, 100% {
+    0%,
+    100% {
         opacity: 0.6;
         transform: scale(1);
     }
@@ -432,7 +497,8 @@ body::-webkit-scrollbar,
    ========================================================================== */
 
 @keyframes treeBreezeLeft {
-    0%, 100% {
+    0%,
+    100% {
         transform: rotate(0deg) skewX(0deg);
     }
     28% {
@@ -447,7 +513,8 @@ body::-webkit-scrollbar,
 }
 
 @keyframes treeBreezeRight {
-    0%, 100% {
+    0%,
+    100% {
         transform: rotate(0deg) skewX(0deg);
     }
     26% {
@@ -462,7 +529,8 @@ body::-webkit-scrollbar,
 }
 
 @keyframes branchSwayGentle {
-    0%, 100% {
+    0%,
+    100% {
         transform: rotate(0deg);
     }
     35% {
@@ -474,7 +542,8 @@ body::-webkit-scrollbar,
 }
 
 @keyframes branchSwayLively {
-    0%, 100% {
+    0%,
+    100% {
         transform: rotate(0deg) scale(1);
     }
     30% {
@@ -486,7 +555,8 @@ body::-webkit-scrollbar,
 }
 
 @keyframes vinePendulum {
-    0%, 100% {
+    0%,
+    100% {
         transform: rotate(0deg);
     }
     25% {
@@ -501,7 +571,8 @@ body::-webkit-scrollbar,
 }
 
 @keyframes leafFlutter {
-    0%, 100% {
+    0%,
+    100% {
         transform: scale(1) rotate(0deg);
     }
     50% {
@@ -551,19 +622,22 @@ body::-webkit-scrollbar,
 
 .animate-tree-right {
     transform-origin: 90% 100%;
-    animation: treeBreezeRight 8.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    animation: treeBreezeRight 8.4s cubic-bezier(0.45, 0.05, 0.55, 0.95)
+        infinite;
     will-change: transform;
 }
 
 .animate-tree-bg-left {
     transform-origin: 15% 100%;
-    animation: treeBreezeLeft 9.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) -2.5s infinite;
+    animation: treeBreezeLeft 9.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) -2.5s
+        infinite;
     will-change: transform;
 }
 
 .animate-tree-bg-right {
     transform-origin: 85% 100%;
-    animation: treeBreezeRight 9.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) -3s infinite;
+    animation: treeBreezeRight 9.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) -3s
+        infinite;
     will-change: transform;
 }
 
@@ -609,7 +683,8 @@ body::-webkit-scrollbar,
 
 /* Tropical Meadow & Reeds Wind Breeze Keyframes */
 @keyframes grassBreezeWave1 {
-    0%, 100% {
+    0%,
+    100% {
         transform: rotate(0deg) skewX(0deg);
     }
     35% {
@@ -621,7 +696,8 @@ body::-webkit-scrollbar,
 }
 
 @keyframes grassBreezeWave2 {
-    0%, 100% {
+    0%,
+    100% {
         transform: rotate(0deg) skewX(0deg);
     }
     38% {
@@ -633,7 +709,8 @@ body::-webkit-scrollbar,
 }
 
 @keyframes grassBreezeWave3 {
-    0%, 100% {
+    0%,
+    100% {
         transform: rotate(0deg);
     }
     45% {
@@ -661,7 +738,7 @@ body::-webkit-scrollbar,
 .animate-grass-3 {
     transform-box: fill-box;
     transform-origin: bottom center;
-    animation: grassBreezeWave3 6.0s ease-in-out -3.2s infinite;
+    animation: grassBreezeWave3 6s ease-in-out -3.2s infinite;
     will-change: transform;
 }
 
@@ -820,7 +897,9 @@ body::-webkit-scrollbar,
     line-height: 1;
     border: none;
     box-shadow: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -864,7 +943,9 @@ body::-webkit-scrollbar,
     font-size: 12px;
     font-weight: 500;
     box-shadow: none;
-    transition: border-color 0.15s ease, color 0.15s ease;
+    transition:
+        border-color 0.15s ease,
+        color 0.15s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -958,7 +1039,7 @@ body::-webkit-scrollbar,
 /* iOS & Android Mobile Enhancements */
 @supports (-webkit-touch-callout: none) {
     @media screen and (max-width: 767px) {
-        input:not([type="checkbox"]):not([type="radio"]),
+        input:not([type='checkbox']):not([type='radio']),
         select,
         textarea {
             font-size: 16px !important;
@@ -975,7 +1056,11 @@ body::-webkit-scrollbar,
 
 /* Touch-friendly manipulation */
 @media (pointer: coarse) {
-    button, a, input, select, textarea {
+    button,
+    a,
+    input,
+    select,
+    textarea {
         touch-action: manipulation;
     }
 }

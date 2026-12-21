@@ -9,15 +9,26 @@ export default function AuthLayout({
 }: AuthLayoutProps) {
     const pageLayout =
         React.isValidElement(children) &&
-        typeof (children.type as { layout?: { title?: string; description?: string } })?.layout === 'object'
-            ? (children.type as { layout?: { title?: string; description?: string } }).layout
+        typeof (
+            children.type as {
+                layout?: { title?: string; description?: string };
+            }
+        )?.layout === 'object'
+            ? (
+                  children.type as {
+                      layout?: { title?: string; description?: string };
+                  }
+              ).layout
             : null;
 
     const resolvedTitle = title || pageLayout?.title || '';
     const resolvedDescription = description || pageLayout?.description || '';
 
     return (
-        <AuthSplitLayout title={resolvedTitle} description={resolvedDescription}>
+        <AuthSplitLayout
+            title={resolvedTitle}
+            description={resolvedDescription}
+        >
             {children}
         </AuthSplitLayout>
     );

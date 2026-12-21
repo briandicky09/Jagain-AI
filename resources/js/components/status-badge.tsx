@@ -1,4 +1,12 @@
-import { CheckCircle2, Clock, AlertCircle, Send, CheckCheck, XCircle, Search } from 'lucide-react';
+import {
+    CheckCircle2,
+    Clock,
+    AlertCircle,
+    Send,
+    CheckCheck,
+    XCircle,
+    Search,
+} from 'lucide-react';
 
 interface StatusBadgeProps {
     status: string;
@@ -7,7 +15,10 @@ interface StatusBadgeProps {
     size?: 'sm' | 'md';
 }
 
-const statusConfig: Record<string, { label: string; bg: string; text: string; border: string; icon: any }> = {
+const statusConfig: Record<
+    string,
+    { label: string; bg: string; text: string; border: string; icon: any }
+> = {
     // Report Statuses
     SUBMITTED: {
         label: 'Baru Dikirim',
@@ -111,7 +122,12 @@ const statusConfig: Record<string, { label: string; bg: string; text: string; bo
     },
 };
 
-export default function StatusBadge({ status, label, className = '', size = 'md' }: StatusBadgeProps) {
+export default function StatusBadge({
+    status,
+    label,
+    className = '',
+    size = 'md',
+}: StatusBadgeProps) {
     const config = statusConfig[status] || {
         label: label || status,
         bg: 'bg-white/10',
@@ -123,13 +139,21 @@ export default function StatusBadge({ status, label, className = '', size = 'md'
     const displayText = label || config.label;
     const Icon = config.icon;
 
-    const sizeClasses = size === 'sm' ? 'px-3 py-1 text-[11px] gap-1.5' : 'px-3.5 py-1.5 text-xs gap-2';
+    const sizeClasses =
+        size === 'sm'
+            ? 'px-3 py-1 text-[11px] gap-1.5'
+            : 'px-3.5 py-1.5 text-xs gap-2';
 
     return (
         <span
-            className={`inline-flex items-center font-sans font-medium rounded-full border backdrop-blur-md tracking-tight ${config.bg} ${config.text} ${config.border} ${sizeClasses} ${className}`}
+            className={`inline-flex items-center rounded-full border font-sans font-medium tracking-tight backdrop-blur-md ${config.bg} ${config.text} ${config.border} ${sizeClasses} ${className}`}
         >
-            <Icon className={size === 'sm' ? 'size-3 shrink-0' : 'size-3.5 shrink-0'} aria-hidden="true" />
+            <Icon
+                className={
+                    size === 'sm' ? 'size-3 shrink-0' : 'size-3.5 shrink-0'
+                }
+                aria-hidden="true"
+            />
             <span>{displayText}</span>
         </span>
     );

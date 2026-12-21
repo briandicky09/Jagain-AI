@@ -73,7 +73,7 @@ export default function ReportDetailPage({ report }: ReportDetailProps) {
     const [copied, setCopied] = useState(false);
 
     const handleCopyCode = () => {
-        navigator.clipboard.writeText(report.tracking_code);
+        void navigator.clipboard.writeText(report.tracking_code);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
@@ -157,14 +157,14 @@ export default function ReportDetailPage({ report }: ReportDetailProps) {
                                         Dilaporkan:{' '}
                                         {report.reported_occurrence_at
                                             ? new Date(
-                                                report.reported_occurrence_at,
-                                            ).toLocaleString('id-ID', {
-                                                day: '2-digit',
-                                                month: 'short',
-                                                year: 'numeric',
-                                                hour: '2-digit',
-                                                minute: '2-digit',
-                                            })
+                                                  report.reported_occurrence_at,
+                                              ).toLocaleString('id-ID', {
+                                                  day: '2-digit',
+                                                  month: 'short',
+                                                  year: 'numeric',
+                                                  hour: '2-digit',
+                                                  minute: '2-digit',
+                                              })
                                             : 'Terkini'}
                                     </span>
                                 </div>
@@ -215,9 +215,10 @@ export default function ReportDetailPage({ report }: ReportDetailProps) {
                                     </strong>{' '}
                                     Kondisi kebakaran di atas diverifikasi
                                     langsung oleh petugas regu darat. Laporan
-                                    yang berstatus administratif &ldquo;Selesai&rdquo; tetap
-                                    memuat bukti pemadaman dingin sebelum
-                                    kondisi lahan dinyatakan tuntas aman.
+                                    yang berstatus administratif
+                                    &ldquo;Selesai&rdquo; tetap memuat bukti
+                                    pemadaman dingin sebelum kondisi lahan
+                                    dinyatakan tuntas aman.
                                 </p>
                             </div>
                         </BorderGlow>
@@ -280,9 +281,7 @@ export default function ReportDetailPage({ report }: ReportDetailProps) {
                             <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
                                 <h2 className="flex items-center gap-2 font-sans text-xs font-bold tracking-wider text-neutral-900 uppercase">
                                     <Clock className="size-4 text-emerald-600" />
-                                    <span>
-                                        Riwayat Penanganan Laporan
-                                    </span>
+                                    <span>Riwayat Penanganan Laporan</span>
                                 </h2>
                                 <span className="font-mono text-xs text-neutral-500">
                                     Tercatat Permanen
@@ -308,17 +307,17 @@ export default function ReportDetailPage({ report }: ReportDetailProps) {
                                                 <span className="font-mono text-xs text-neutral-400">
                                                     {hist.created_at
                                                         ? new Date(
-                                                            hist.created_at,
-                                                        ).toLocaleString(
-                                                            'id-ID',
-                                                            {
-                                                                day: '2-digit',
-                                                                month: 'short',
-                                                                year: 'numeric',
-                                                                hour: '2-digit',
-                                                                minute: '2-digit',
-                                                            },
-                                                        )
+                                                              hist.created_at,
+                                                          ).toLocaleString(
+                                                              'id-ID',
+                                                              {
+                                                                  day: '2-digit',
+                                                                  month: 'short',
+                                                                  year: 'numeric',
+                                                                  hour: '2-digit',
+                                                                  minute: '2-digit',
+                                                              },
+                                                          )
                                                         : ''}
                                                 </span>
                                             </div>

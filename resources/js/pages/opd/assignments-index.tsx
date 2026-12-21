@@ -45,10 +45,26 @@ interface AssignmentsIndexProps {
 }
 
 const defaultStatusOptions: StatusOption[] = [
-    { value: 'BARU', label: 'Baru', subValues: ['BARU', 'ASSIGNED', 'RECEIVED_BY_AGENCY'] },
-    { value: 'DITANGANI', label: 'Ditangani', subValues: ['DITANGANI', 'IN_PROGRESS'] },
-    { value: 'DITINJAU', label: 'Ditinjau', subValues: ['DITINJAU', 'SUBMITTED_FOR_REVIEW'] },
-    { value: 'SELESAI', label: 'Selesai', subValues: ['SELESAI', 'COMPLETED', 'DECLINED_BY_AGENCY'] },
+    {
+        value: 'BARU',
+        label: 'Baru',
+        subValues: ['BARU', 'ASSIGNED', 'RECEIVED_BY_AGENCY'],
+    },
+    {
+        value: 'DITANGANI',
+        label: 'Ditangani',
+        subValues: ['DITANGANI', 'IN_PROGRESS'],
+    },
+    {
+        value: 'DITINJAU',
+        label: 'Ditinjau',
+        subValues: ['DITINJAU', 'SUBMITTED_FOR_REVIEW'],
+    },
+    {
+        value: 'SELESAI',
+        label: 'Selesai',
+        subValues: ['SELESAI', 'COMPLETED', 'DECLINED_BY_AGENCY'],
+    },
 ];
 
 export default function OpdAssignmentsIndex({
@@ -59,7 +75,8 @@ export default function OpdAssignmentsIndex({
 }: AssignmentsIndexProps) {
     const [status, setStatus] = useState(filters.status || '');
 
-    const optionsToRender = statusOptions?.length === 4 ? statusOptions : defaultStatusOptions;
+    const optionsToRender =
+        statusOptions?.length === 4 ? statusOptions : defaultStatusOptions;
 
     const isOptionActive = (opt: StatusOption) => {
         if (status === opt.value) return true;
@@ -68,41 +85,50 @@ export default function OpdAssignmentsIndex({
     };
 
     const handleFilterChange = (newStatus: string) => {
-        const isCurrentActive = status === newStatus || (optionsToRender.find(o => o.value === newStatus)?.subValues?.includes(status) ?? false);
+        const isCurrentActive =
+            status === newStatus ||
+            (optionsToRender
+                .find((o) => o.value === newStatus)
+                ?.subValues?.includes(status) ??
+                false);
         const nextStatus = isCurrentActive ? '' : newStatus;
         setStatus(nextStatus);
         router.get(
             '/opd/tugas',
             { status: nextStatus || undefined },
-            { preserveState: true }
+            { preserveState: true },
         );
     };
 
     return (
-        <div className="min-h-screen bg-[#F8FAF9] dark:bg-[#0D120F] text-neutral-900 dark:text-neutral-100 p-4 sm:p-6 lg:p-8 space-y-6">
-            <Head title={`Daftar Penugasan ${agency.code || agency.name} — JAGAIN`} />
+        <div className="min-h-screen space-y-6 bg-[#F8FAF9] p-4 text-neutral-900 sm:p-6 lg:p-8 dark:bg-[#0D120F] dark:text-neutral-100">
+            <Head
+                title={`Daftar Penugasan ${agency.code || agency.name} — JAGAIN`}
+            />
 
             {/* Header Bar */}
-            <div className="border-b border-neutral-200/80 dark:border-neutral-800 pb-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div className="flex flex-col justify-between gap-4 border-b border-neutral-200/80 pb-5 sm:flex-row sm:items-start dark:border-neutral-800">
                 <div className="space-y-1.5">
-                    <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#216B49] dark:text-emerald-400">
+                    <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-[#216B49] uppercase dark:text-emerald-400">
                         <Building className="size-3.5" />
                         <span>
                             {agency.name}
                             {agency.code ? ` (${agency.code})` : ''}
                         </span>
                     </div>
-                    <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#171C19] dark:text-white">
+                    <h1 className="text-2xl font-extrabold tracking-tight text-[#171C19] sm:text-3xl dark:text-white">
                         Daftar Penugasan Lapangan
                     </h1>
-                    <p className="text-xs sm:text-sm text-[#68716B] dark:text-neutral-400 max-w-2xl leading-relaxed">
-                        Tugas penanganan kebakaran hutan dan lahan yang didelegasikan kepada instansi Anda ({assignments.total} total penugasan).
+                    <p className="max-w-2xl text-xs leading-relaxed text-[#68716B] sm:text-sm dark:text-neutral-400">
+                        Tugas penanganan kebakaran hutan dan lahan yang
+                        didelegasikan kepada instansi Anda ({assignments.total}{' '}
+                        total penugasan).
                     </p>
                 </div>
 
                 <Link
                     href="/opd/dashboard"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-neutral-200 bg-white hover:bg-neutral-50 hover:border-neutral-300 text-xs font-semibold text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 transition-all shadow-2xs self-start shrink-0"
+                    className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl border border-neutral-200 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-700 shadow-2xs transition-all hover:border-neutral-300 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800"
                 >
                     <ArrowLeft className="size-3.5" />
                     <span>Kembali ke Dashboard OPD</span>
@@ -111,7 +137,7 @@ export default function OpdAssignmentsIndex({
 
             <div className="space-y-4">
                 {/* Filter Tabs (4 ringkas) */}
-                <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap text-xs">
+                <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 text-xs sm:flex-wrap">
                     {optionsToRender.map((opt) => {
                         const active = isOptionActive(opt);
                         return (
@@ -119,10 +145,10 @@ export default function OpdAssignmentsIndex({
                                 key={opt.value}
                                 type="button"
                                 onClick={() => handleFilterChange(opt.value)}
-                                className={`shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all border cursor-pointer ${
+                                className={`shrink-0 cursor-pointer rounded-xl border px-4 py-2 text-xs font-semibold transition-all ${
                                     active
-                                        ? 'bg-[#216B49] text-white border-[#216B49] shadow-xs'
-                                        : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-neutral-800 hover:bg-[#E8F1EB] hover:text-[#174B35]'
+                                        ? 'border-[#216B49] bg-[#216B49] text-white shadow-xs'
+                                        : 'border-neutral-200 bg-white text-neutral-700 hover:bg-[#E8F1EB] hover:text-[#174B35] dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
                                 }`}
                             >
                                 {opt.label}
@@ -132,91 +158,160 @@ export default function OpdAssignmentsIndex({
                 </div>
 
                 {/* Desktop Table View (>= lg) */}
-                <div className="hidden lg:block bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl overflow-hidden shadow-xs">
+                <div className="hidden overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xs lg:block dark:border-neutral-800 dark:bg-neutral-900">
                     <div className="w-full">
                         <table className="w-full text-xs">
-                            <thead className="bg-[#F3F7F4] dark:bg-neutral-800/70 border-b border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 uppercase tracking-wider text-[11px] font-bold">
+                            <thead className="border-b border-neutral-200 bg-[#F3F7F4] text-[11px] font-bold tracking-wider text-neutral-700 uppercase dark:border-neutral-800 dark:bg-neutral-800/70 dark:text-neutral-300">
                                 <tr>
-                                    <th scope="col" className="w-[15%] py-3.5 px-3 text-center">Kode Lacak</th>
-                                    <th scope="col" className="w-[29%] py-3.5 px-3 text-left">Judul Kejadian</th>
-                                    <th scope="col" className="w-[21%] py-3.5 px-3 text-left">Wilayah Operasi</th>
-                                    <th scope="col" className="w-[12%] py-3.5 px-2.5 text-center">Status</th>
-                                    <th scope="col" className="w-[11%] py-3.5 px-2.5 text-center">Ditugaskan</th>
-                                    <th scope="col" className="w-[12%] py-3.5 px-3 text-center">Aksi</th>
+                                    <th
+                                        scope="col"
+                                        className="w-[15%] px-3 py-3.5 text-center"
+                                    >
+                                        Kode Lacak
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        className="w-[29%] px-3 py-3.5 text-left"
+                                    >
+                                        Judul Kejadian
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        className="w-[21%] px-3 py-3.5 text-left"
+                                    >
+                                        Wilayah Operasi
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        className="w-[12%] px-2.5 py-3.5 text-center"
+                                    >
+                                        Status
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        className="w-[11%] px-2.5 py-3.5 text-center"
+                                    >
+                                        Ditugaskan
+                                    </th>
+                                    <th
+                                        scope="col"
+                                        className="w-[12%] px-3 py-3.5 text-center"
+                                    >
+                                        Aksi
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
                                 {assignments.data.length === 0 ? (
                                     <tr>
-                                        <td colSpan={6} className="py-12 text-center text-neutral-400 text-xs">
-                                            Tidak ada penugasan yang sesuai dengan kriteria filter ini.
+                                        <td
+                                            colSpan={6}
+                                            className="py-12 text-center text-xs text-neutral-400"
+                                        >
+                                            Tidak ada penugasan yang sesuai
+                                            dengan kriteria filter ini.
                                         </td>
                                     </tr>
                                 ) : (
                                     assignments.data.map((asg) => (
-                                        <tr key={asg.id} className="hover:bg-neutral-50/70 dark:hover:bg-neutral-800/50 transition-colors">
-                                            <td className="py-3.5 px-3 align-middle text-center font-mono">
-                                                <span className="inline-block px-2 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-200 dark:border-neutral-700 text-[11px] font-mono font-semibold tracking-wide select-all break-all">
+                                        <tr
+                                            key={asg.id}
+                                            className="transition-colors hover:bg-neutral-50/70 dark:hover:bg-neutral-800/50"
+                                        >
+                                            <td className="px-3 py-3.5 text-center align-middle font-mono">
+                                                <span className="inline-block rounded-md border border-neutral-200 bg-neutral-100 px-2 py-1 font-mono text-[11px] font-semibold tracking-wide break-all text-neutral-800 select-all dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
                                                     {asg.report.tracking_code}
                                                 </span>
                                             </td>
-                                            <td className="py-3.5 px-3 align-middle text-left break-words">
+                                            <td className="px-3 py-3.5 text-left align-middle break-words">
                                                 <div className="space-y-1">
-                                                    <div className="font-semibold text-xs text-neutral-900 dark:text-white leading-snug">
+                                                    <div className="text-xs leading-snug font-semibold text-neutral-900 dark:text-white">
                                                         {asg.report.title}
                                                     </div>
                                                     {asg.notes && (
-                                                        <div className="text-[11px] text-neutral-600 dark:text-neutral-300 leading-relaxed bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-md px-2.5 py-1.5 mt-1">
-                                                            <span className="font-semibold text-neutral-800 dark:text-white">Instruksi: </span>
-                                                            <span>{asg.notes}</span>
+                                                        <div className="mt-1 rounded-md border border-neutral-200 bg-neutral-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-neutral-600 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
+                                                            <span className="font-semibold text-neutral-800 dark:text-white">
+                                                                Instruksi:{' '}
+                                                            </span>
+                                                            <span>
+                                                                {asg.notes}
+                                                            </span>
                                                         </div>
                                                     )}
                                                 </div>
                                             </td>
-                                            <td className="py-3.5 px-3 align-middle text-left break-words">
+                                            <td className="px-3 py-3.5 text-left align-middle break-words">
                                                 {(() => {
-                                                    const region = [asg.report.regency_city, asg.report.province].filter(Boolean).join(', ');
-                                                    const desc = asg.report.location_description;
+                                                    const region = [
+                                                        asg.report.regency_city,
+                                                        asg.report.province,
+                                                    ]
+                                                        .filter(Boolean)
+                                                        .join(', ');
+                                                    const desc =
+                                                        asg.report
+                                                            .location_description;
                                                     if (region && desc) {
                                                         return (
                                                             <div className="space-y-0.5">
-                                                                <div className="font-medium text-xs text-neutral-900 dark:text-neutral-100">{region}</div>
-                                                                <div className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-snug">{desc}</div>
+                                                                <div className="text-xs font-medium text-neutral-900 dark:text-neutral-100">
+                                                                    {region}
+                                                                </div>
+                                                                <div className="text-[11px] leading-snug text-neutral-500 dark:text-neutral-400">
+                                                                    {desc}
+                                                                </div>
                                                             </div>
                                                         );
                                                     }
                                                     return (
-                                                        <div className="text-xs text-neutral-900 dark:text-neutral-100 font-medium leading-snug">
-                                                            {region || desc || 'Wilayah Terdata Lapangan'}
+                                                        <div className="text-xs leading-snug font-medium text-neutral-900 dark:text-neutral-100">
+                                                            {region ||
+                                                                desc ||
+                                                                'Wilayah Terdata Lapangan'}
                                                         </div>
                                                     );
                                                 })()}
                                             </td>
-                                            <td className="py-3.5 px-2.5 align-middle text-center">
+                                            <td className="px-2.5 py-3.5 text-center align-middle">
                                                 <div className="inline-flex justify-center">
-                                                    <StatusBadge status={asg.assignment_status} size="sm" />
+                                                    <StatusBadge
+                                                        status={
+                                                            asg.assignment_status
+                                                        }
+                                                        size="sm"
+                                                    />
                                                 </div>
                                             </td>
-                                            <td className="py-3.5 px-2.5 align-middle text-center font-mono text-xs text-neutral-900 dark:text-neutral-100">
+                                            <td className="px-2.5 py-3.5 text-center align-middle font-mono text-xs text-neutral-900 dark:text-neutral-100">
                                                 <div className="font-medium">
-                                                    {new Date(asg.assigned_at).toLocaleDateString('id-ID', {
-                                                        day: '2-digit',
-                                                        month: 'short',
-                                                        year: 'numeric',
-                                                    })}
+                                                    {new Date(
+                                                        asg.assigned_at,
+                                                    ).toLocaleDateString(
+                                                        'id-ID',
+                                                        {
+                                                            day: '2-digit',
+                                                            month: 'short',
+                                                            year: 'numeric',
+                                                        },
+                                                    )}
                                                 </div>
                                                 <div className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                                                    {new Date(asg.assigned_at).toLocaleTimeString('id-ID', {
-                                                        hour: '2-digit',
-                                                        minute: '2-digit',
-                                                    })}{' '}
+                                                    {new Date(
+                                                        asg.assigned_at,
+                                                    ).toLocaleTimeString(
+                                                        'id-ID',
+                                                        {
+                                                            hour: '2-digit',
+                                                            minute: '2-digit',
+                                                        },
+                                                    )}{' '}
                                                     WIB
                                                 </div>
                                             </td>
-                                            <td className="py-3.5 px-3 align-middle text-center whitespace-nowrap">
+                                            <td className="px-3 py-3.5 text-center align-middle whitespace-nowrap">
                                                 <Link
                                                     href={`/opd/tugas/${asg.id}`}
-                                                    className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 hover:bg-[#216B49] hover:text-white hover:border-[#216B49] text-xs font-semibold text-neutral-800 dark:text-neutral-200 shadow-2xs transition-all"
+                                                    className="inline-flex items-center justify-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-neutral-800 shadow-2xs transition-all hover:border-[#216B49] hover:bg-[#216B49] hover:text-white dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
                                                 >
                                                     <span>Tindak Lanjut</span>
                                                     <ArrowRight className="size-3.5" />
@@ -231,28 +326,32 @@ export default function OpdAssignmentsIndex({
                 </div>
 
                 {/* Tablet & Mobile Cards View (< lg) */}
-                <div className="block lg:hidden space-y-3">
+                <div className="block space-y-3 lg:hidden">
                     {assignments.data.length === 0 ? (
-                        <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-8 text-center text-neutral-500 dark:text-neutral-400 text-xs shadow-xs">
-                            Tidak ada penugasan yang sesuai dengan kriteria filter ini.
+                        <div className="rounded-2xl border border-neutral-200 bg-white p-8 text-center text-xs text-neutral-500 shadow-xs dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+                            Tidak ada penugasan yang sesuai dengan kriteria
+                            filter ini.
                         </div>
                     ) : (
                         assignments.data.map((asg) => (
                             <div
                                 key={asg.id}
-                                className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-4 space-y-3 shadow-xs"
+                                className="space-y-3 rounded-2xl border border-neutral-200 bg-white p-4 shadow-xs dark:border-neutral-800 dark:bg-neutral-900"
                             >
                                 <div className="flex items-center justify-between gap-2">
-                                    <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#E8F1EB] text-[#174B35] dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50">
+                                    <span className="rounded-lg border border-emerald-200 bg-[#E8F1EB] px-2.5 py-1 font-mono text-xs font-bold text-[#174B35] dark:border-emerald-800/50 dark:bg-emerald-950/60 dark:text-emerald-300">
                                         {asg.report.tracking_code}
                                     </span>
-                                    <StatusBadge status={asg.assignment_status} size="sm" />
+                                    <StatusBadge
+                                        status={asg.assignment_status}
+                                        size="sm"
+                                    />
                                 </div>
 
                                 <div>
                                     <Link
                                         href={`/opd/tugas/${asg.id}`}
-                                        className="font-bold text-sm text-[#171C19] dark:text-white leading-snug hover:text-[#216B49] dark:hover:text-emerald-400 transition-colors block"
+                                        className="block text-sm leading-snug font-bold text-[#171C19] transition-colors hover:text-[#216B49] dark:text-white dark:hover:text-emerald-400"
                                     >
                                         {asg.report.title}
                                     </Link>
@@ -260,36 +359,53 @@ export default function OpdAssignmentsIndex({
 
                                 <div className="space-y-1.5 text-xs text-neutral-600 dark:text-neutral-400">
                                     <div className="flex items-start gap-1.5">
-                                        <MapPin className="size-3.5 text-[#216B49] dark:text-emerald-400 shrink-0 mt-0.5" />
+                                        <MapPin className="mt-0.5 size-3.5 shrink-0 text-[#216B49] dark:text-emerald-400" />
                                         <span className="leading-snug">
-                                            {[asg.report.regency_city, asg.report.province].filter(Boolean).join(', ') || asg.report.location_description || 'Wilayah Terdata Lapangan'}
+                                            {[
+                                                asg.report.regency_city,
+                                                asg.report.province,
+                                            ]
+                                                .filter(Boolean)
+                                                .join(', ') ||
+                                                asg.report
+                                                    .location_description ||
+                                                'Wilayah Terdata Lapangan'}
                                         </span>
                                     </div>
                                     {asg.notes && (
-                                        <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-neutral-800/80 border border-neutral-200/80 dark:border-neutral-700/80 text-[11px] leading-relaxed text-neutral-700 dark:text-neutral-300">
-                                            <strong className="font-semibold text-neutral-900 dark:text-white">Instruksi: </strong>
+                                        <div className="rounded-xl border border-neutral-200/80 bg-neutral-50 p-2.5 text-[11px] leading-relaxed text-neutral-700 dark:border-neutral-700/80 dark:bg-neutral-800/80 dark:text-neutral-300">
+                                            <strong className="font-semibold text-neutral-900 dark:text-white">
+                                                Instruksi:{' '}
+                                            </strong>
                                             {asg.notes}
                                         </div>
                                     )}
                                 </div>
 
-                                <div className="pt-2.5 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-2">
+                                <div className="flex items-center justify-between gap-2 border-t border-neutral-100 pt-2.5 dark:border-neutral-800">
                                     <div className="flex items-center gap-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
                                         <Clock className="size-3 text-neutral-400" />
                                         <span>
-                                            {new Date(asg.assigned_at).toLocaleDateString('id-ID', {
+                                            {new Date(
+                                                asg.assigned_at,
+                                            ).toLocaleDateString('id-ID', {
                                                 day: '2-digit',
                                                 month: 'short',
-                                            })} • {new Date(asg.assigned_at).toLocaleTimeString('id-ID', {
+                                            })}{' '}
+                                            •{' '}
+                                            {new Date(
+                                                asg.assigned_at,
+                                            ).toLocaleTimeString('id-ID', {
                                                 hour: '2-digit',
                                                 minute: '2-digit',
-                                            })} WIB
+                                            })}{' '}
+                                            WIB
                                         </span>
                                     </div>
 
                                     <Link
                                         href={`/opd/tugas/${asg.id}`}
-                                        className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[#216B49] hover:bg-[#174B35] text-white text-xs font-semibold shadow-xs transition-all active:scale-95"
+                                        className="inline-flex items-center gap-1 rounded-xl bg-[#216B49] px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition-all hover:bg-[#174B35] active:scale-95"
                                     >
                                         <span>Tindak Lanjut</span>
                                         <ArrowRight className="size-3.5" />
@@ -301,30 +417,38 @@ export default function OpdAssignmentsIndex({
                 </div>
             </div>
 
-                {/* Pagination */}
-                {assignments.last_page > 1 && (
-                    <div className="p-3.5 border border-neutral-200 bg-white rounded-xl flex items-center justify-between text-xs">
-                        <span className="text-neutral-500 font-sans font-medium">
-                            Halaman {assignments.current_page} dari {assignments.last_page}
-                        </span>
-                        <div className="flex items-center gap-1">
-                            {assignments.links.map((link, idx) => (
-                                <button
-                                    key={idx}
-                                    type="button"
-                                    disabled={!link.url}
-                                    onClick={() => link.url && router.get(link.url, {}, { preserveState: true })}
-                                    className={`px-3 py-1 rounded-lg text-xs border font-sans transition-all ${
-                                        link.active
-                                            ? 'bg-neutral-900 text-white border-neutral-900 font-semibold shadow-xs'
-                                            : 'bg-white text-neutral-700 border-neutral-200 hover:bg-neutral-50 hover:border-neutral-300 disabled:opacity-40 font-medium'
-                                    }`}
-                                    dangerouslySetInnerHTML={{ __html: link.label }}
-                                />
-                            ))}
-                        </div>
+            {/* Pagination */}
+            {assignments.last_page > 1 && (
+                <div className="flex items-center justify-between rounded-xl border border-neutral-200 bg-white p-3.5 text-xs">
+                    <span className="font-sans font-medium text-neutral-500">
+                        Halaman {assignments.current_page} dari{' '}
+                        {assignments.last_page}
+                    </span>
+                    <div className="flex items-center gap-1">
+                        {assignments.links.map((link, idx) => (
+                            <button
+                                key={idx}
+                                type="button"
+                                disabled={!link.url}
+                                onClick={() =>
+                                    link.url &&
+                                    router.get(
+                                        link.url,
+                                        {},
+                                        { preserveState: true },
+                                    )
+                                }
+                                className={`rounded-lg border px-3 py-1 font-sans text-xs transition-all ${
+                                    link.active
+                                        ? 'border-neutral-900 bg-neutral-900 font-semibold text-white shadow-xs'
+                                        : 'border-neutral-200 bg-white font-medium text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50 disabled:opacity-40'
+                                }`}
+                                dangerouslySetInnerHTML={{ __html: link.label }}
+                            />
+                        ))}
                     </div>
-                )}
-            </div>
+                </div>
+            )}
+        </div>
     );
 }

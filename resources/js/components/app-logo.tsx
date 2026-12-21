@@ -33,8 +33,10 @@ export default function AppLogo({
                 />
                 {showTagline && (
                     <span
-                        className={`text-[10px] font-sans font-semibold tracking-tight border-l pl-2 leading-none ${
-                            dark ? 'border-neutral-700 text-neutral-400' : 'border-neutral-300 text-neutral-500'
+                        className={`border-l pl-2 font-sans text-[10px] leading-none font-semibold tracking-tight ${
+                            dark
+                                ? 'border-neutral-700 text-neutral-400'
+                                : 'border-neutral-300 text-neutral-500'
                         }`}
                     >
                         Pantau Karhutla
@@ -50,7 +52,7 @@ export default function AppLogo({
             <img
                 src="/images/logo-icon.png"
                 alt="jagain"
-                className="size-8 object-contain shrink-0 hidden group-data-[collapsible=icon]:block"
+                className="hidden size-8 shrink-0 object-contain group-data-[collapsible=icon]:block"
             />
             <img
                 src={dark ? '/images/logo-white.png' : '/images/logo.png'}
@@ -59,8 +61,10 @@ export default function AppLogo({
             />
             {showTagline && (
                 <span
-                    className={`text-[10px] font-sans font-semibold tracking-tight border-l pl-2 leading-none group-data-[collapsible=icon]:hidden ${
-                        dark ? 'border-neutral-700 text-neutral-400' : 'border-neutral-300 text-neutral-500'
+                    className={`border-l pl-2 font-sans text-[10px] leading-none font-semibold tracking-tight group-data-[collapsible=icon]:hidden ${
+                        dark
+                            ? 'border-neutral-700 text-neutral-400'
+                            : 'border-neutral-300 text-neutral-500'
                     }`}
                 >
                     Pantau Karhutla

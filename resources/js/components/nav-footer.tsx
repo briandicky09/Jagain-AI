@@ -30,7 +30,7 @@ export function NavFooter({
                         <SidebarMenuItem key={item.title}>
                             <SidebarMenuButton
                                 asChild
-                                className="rounded-xl px-3 py-2 text-xs font-medium text-[#68716B] hover:bg-neutral-100 hover:text-black dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white transition-colors"
+                                className="rounded-xl px-3 py-2 text-xs font-medium text-[#68716B] transition-colors hover:bg-neutral-100 hover:text-black dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
                             >
                                 <Link
                                     href={item.href}

@@ -30,45 +30,46 @@ Dokumen ini menjelaskan batas arsitektur, domain model, keamanan, alur data, API
 Arsitektur konseptual terdiri dari:
 
 1. **Web client**
-   - Landing/public pages.
-   - Peta dan daftar laporan.
-   - Formulir laporan dan pelacakan.
-   - Dashboard Admin dan OPD.
-   - Menampilkan state loading, empty, error, dan success.
+    - Landing/public pages.
+    - Peta dan daftar laporan.
+    - Formulir laporan dan pelacakan.
+    - Dashboard Admin dan OPD.
+    - Menampilkan state loading, empty, error, dan success.
 
 2. **Application/API layer**
-   - Autentikasi dan sesi.
-   - Otorisasi berbasis role dan permission.
-   - Validasi request.
-   - Logika bisnis laporan, review, penugasan, dan pembaruan.
-   - Endpoint publik dengan pembatasan data.
-   - Endpoint admin/OPD yang dilindungi.
+    - Autentikasi dan sesi.
+    - Otorisasi berbasis role dan permission.
+    - Validasi request.
+    - Logika bisnis laporan, review, penugasan, dan pembaruan.
+    - Endpoint publik dengan pembatasan data.
+    - Endpoint admin/OPD yang dilindungi.
 
 3. **Database**
-   - Pengguna, instansi, laporan, status history, penugasan, bukti, sumber data, dan audit log.
-   - Constraint dan indeks untuk integritas serta query umum.
+    - Pengguna, instansi, laporan, status history, penugasan, bukti, sumber data, dan audit log.
+    - Constraint dan indeks untuk integritas serta query umum.
 
 4. **Object/file storage**
-   - Bukti foto/video jika fitur upload diaktifkan.
-   - Akses privat secara default.
-   - URL akses terbatas/berumur pendek bila sesuai.
+    - Bukti foto/video jika fitur upload diaktifkan.
+    - Akses privat secara default.
+    - URL akses terbatas/berumur pendek bila sesuai.
 
 5. **External data adapters (opsional)**
-   - Adapter terpisah untuk setiap sumber.
-   - Normalisasi data ke skema internal.
-   - Logging waktu ingest dan status sinkronisasi.
-   - Penanganan timeout, retry, rate limit, dan perubahan skema.
+    - Adapter terpisah untuk setiap sumber.
+    - Normalisasi data ke skema internal.
+    - Logging waktu ingest dan status sinkronisasi.
+    - Penanganan timeout, retry, rate limit, dan perubahan skema.
 
 6. **Background jobs (opsional)**
-   - Sinkronisasi sumber eksternal.
-   - Pemrosesan file atau notifikasi.
-   - Job harus idempoten dan dapat dipantau.
+    - Sinkronisasi sumber eksternal.
+    - Pemrosesan file atau notifikasi.
+    - Job harus idempoten dan dapat dipantau.
 
 Arsitektur ini adalah rancangan logis. Jangan menyimpulkan bahwa layanan tertentu telah dipilih atau di-deploy tanpa bukti konfigurasi repository.
 
 ## 4. Pemilihan Stack
 
 Stack aktual harus mengikuti repository yang ada. Jika repository belum menetapkan stack, evaluasi pilihan berdasarkan:
+
 - Dukungan autentikasi dan authorization.
 - Ekosistem peta dan geospasial.
 - Kemudahan pengujian.
@@ -84,6 +85,7 @@ Catat versi runtime, framework, database, dan library utama di README atau manif
 Skema berikut adalah model konseptual; sesuaikan nama kolom dan tipe dengan database yang dipilih.
 
 ### 5.1 `users`
+
 - `id`
 - `display_name`
 - `email` atau identifier login yang dipilih
@@ -95,12 +97,14 @@ Skema berikut adalah model konseptual; sesuaikan nama kolom dan tipe dengan data
 Jangan pernah menyimpan password plaintext. Jika menggunakan penyedia identitas eksternal, simpan identifier provider yang diperlukan dan jangan mengelola password provider.
 
 ### 5.2 `roles` / `permissions`
+
 - Role: `PUBLIC`/unauthenticated, `COMMUNITY`, `ADMIN`, `AGENCY`
 - Permission granular seperti `report.review`, `assignment.create`, `assignment.update`, `agency.manage`, `source.manage`, `audit.read`, `report.export`
 
 Gunakan enum/constant yang konsisten dengan framework. Hindari pemeriksaan otorisasi hanya berdasarkan teks role di frontend.
 
 ### 5.3 `agencies`
+
 - `id`
 - `name`
 - `agency_type`
@@ -112,6 +116,7 @@ Gunakan enum/constant yang konsisten dengan framework. Hindari pemeriksaan otori
 Jangan menganggap nama atau kewenangan instansi telah diverifikasi sebelum dikonfirmasi.
 
 ### 5.4 `agency_memberships`
+
 - `id`
 - `user_id`
 - `agency_id`
@@ -122,6 +127,7 @@ Jangan menganggap nama atau kewenangan instansi telah diverifikasi sebelum dikon
 Pastikan pengguna tidak dapat mengganti `agency_id` sendiri melalui request.
 
 ### 5.5 `reports`
+
 - `id` atau ID publik yang tidak mudah ditebak
 - `created_by_user_id`
 - `title` atau ringkasan
@@ -140,6 +146,7 @@ Pastikan pengguna tidak dapat mengganti `agency_id` sendiri melalui request.
 Validasi koordinat pada rentang yang benar dan batasi presisi jika diperlukan. Jangan menyimpan informasi pribadi ke kolom publik tanpa kebutuhan.
 
 ### 5.6 `evidence`
+
 - `id`
 - `report_id`
 - `uploaded_by_user_id`
@@ -155,6 +162,7 @@ Validasi koordinat pada rentang yang benar dan batasi presisi jika diperlukan. J
 Simpan file di storage, bukan sebagai blob database kecuali ada alasan teknis kuat. Jangan mempercayai `Content-Type` dari klien tanpa pemeriksaan.
 
 ### 5.7 `report_status_history`
+
 - `id`
 - `report_id`
 - `from_status`
@@ -167,6 +175,7 @@ Simpan file di storage, bukan sebagai blob database kecuali ada alasan teknis ku
 Riwayat bersifat append-only dari perspektif aplikasi biasa.
 
 ### 5.8 `assignments`
+
 - `id`
 - `report_id`
 - `agency_id`
@@ -177,6 +186,7 @@ Riwayat bersifat append-only dari perspektif aplikasi biasa.
 - `updated_at`
 
 ### 5.9 `assignment_history`
+
 - `id`
 - `assignment_id`
 - `from_status`
@@ -187,6 +197,7 @@ Riwayat bersifat append-only dari perspektif aplikasi biasa.
 - `created_at`
 
 ### 5.10 `operational_updates`
+
 - `id`
 - `assignment_id`
 - `created_by_user_id`
@@ -196,6 +207,7 @@ Riwayat bersifat append-only dari perspektif aplikasi biasa.
 - `created_at`
 
 ### 5.11 `data_sources`
+
 - `id`
 - `name`
 - `source_type`
@@ -207,6 +219,7 @@ Riwayat bersifat append-only dari perspektif aplikasi biasa.
 - `updated_at`
 
 ### 5.12 `external_observations`
+
 - `id`
 - `data_source_id`
 - `external_record_id` nullable
@@ -221,6 +234,7 @@ Riwayat bersifat append-only dari perspektif aplikasi biasa.
 Data mentah dari sumber eksternal tidak boleh otomatis diperlakukan sebagai insiden terverifikasi.
 
 ### 5.13 `audit_logs`
+
 - `id`
 - `actor_user_id` nullable untuk sistem
 - `action`
@@ -237,6 +251,7 @@ Jangan menulis password, token, secret, atau data pribadi yang tidak diperlukan 
 ## 6. Status dan Transisi
 
 ### 6.1 Status laporan
+
 - `SUBMITTED`
 - `UNDER_REVIEW`
 - `NEEDS_INFORMATION`
@@ -247,6 +262,7 @@ Jangan menulis password, token, secret, atau data pribadi yang tidak diperlukan 
 - `CLOSED_WITH_REASON`
 
 ### 6.2 Status penugasan
+
 - `ASSIGNED`
 - `RECEIVED_BY_AGENCY`
 - `DECLINED_BY_AGENCY`
@@ -255,7 +271,9 @@ Jangan menulis password, token, secret, atau data pribadi yang tidak diperlukan 
 - `COMPLETED`
 
 ### 6.3 Kondisi kebakaran
+
 Jika disimpan, atribut ini terpisah dan selalu menyertakan provenance:
+
 - `UNKNOWN`
 - `REPORTED_ACTIVE`
 - `OBSERVED_ACTIVE`
@@ -265,6 +283,7 @@ Jika disimpan, atribut ini terpisah dan selalu menyertakan provenance:
 Nilai `OBSERVED_*` hanya boleh digunakan ketika sumber observasi dan waktunya tercatat. Jangan otomatis menyimpulkan kondisi api dari status administratif laporan.
 
 ### 6.4 Aturan implementasi
+
 - Implementasikan transisi melalui service/domain function tunggal, bukan dengan menerima status bebas dari klien.
 - Validasi status saat ini, status tujuan, peran aktor, assignment scope, dan field wajib.
 - Simpan perubahan status, history, dan audit log dalam transaksi database yang sama jika didukung.
@@ -275,9 +294,11 @@ Nilai `OBSERVED_*` hanya boleh digunakan ketika sumber observasi dan waktunya te
 ## 7. Otorisasi
 
 ### 7.1 Prinsip
+
 Gunakan RBAC ditambah pemeriksaan cakupan objek (object-level authorization). Role saja tidak cukup untuk mengizinkan akses ke semua laporan.
 
 ### 7.2 Contoh aturan
+
 - Pengunjung: hanya data yang ditetapkan publik.
 - Masyarakat: mengirim laporan; melihat dan melengkapi laporan miliknya.
 - Admin: akses sesuai permission admin; perubahan penting masuk audit.
@@ -290,24 +311,25 @@ Gunakan RBAC ditambah pemeriksaan cakupan objek (object-level authorization). Ro
 
 Endpoint berikut adalah kontrak konseptual, bukan klaim bahwa route tersebut sudah tersedia. Sesuaikan prefix, metode, dan format respons dengan framework.
 
-| Metode | Path konseptual | Akses | Tujuan |
-|---|---|---|---|
-| `GET` | `/api/public/reports` | Publik | Daftar laporan yang boleh ditampilkan |
-| `GET` | `/api/public/reports/:id` | Publik sesuai visibility | Detail laporan publik |
-| `POST` | `/api/reports` | Masyarakat login | Membuat laporan |
-| `GET` | `/api/me/reports` | Masyarakat login | Laporan milik sendiri |
-| `GET` | `/api/me/reports/:id` | Pemilik/role berizin | Detail dan kronologi |
-| `POST` | `/api/reports/:id/evidence` | Pemilik/role berizin | Unggah bukti |
-| `GET` | `/api/admin/reports` | Admin berizin | Antrean review |
-| `POST` | `/api/admin/reports/:id/transitions` | Admin berizin | Transisi status tervalidasi |
-| `POST` | `/api/admin/reports/:id/assignments` | Admin berizin | Membuat penugasan |
-| `GET` | `/api/agency/assignments` | OPD berizin | Daftar penugasan instansi |
-| `POST` | `/api/agency/assignments/:id/transitions` | OPD berizin | Terima/tolak/perbarui status |
-| `POST` | `/api/agency/assignments/:id/updates` | OPD berizin | Menambahkan update operasional |
-| `GET` | `/api/admin/audit-logs` | Admin dengan permission audit | Melihat audit log |
-| `GET` | `/api/admin/exports/reports` | Admin berizin | Ekspor sesuai cakupan akses |
+| Metode | Path konseptual                           | Akses                         | Tujuan                                |
+| ------ | ----------------------------------------- | ----------------------------- | ------------------------------------- |
+| `GET`  | `/api/public/reports`                     | Publik                        | Daftar laporan yang boleh ditampilkan |
+| `GET`  | `/api/public/reports/:id`                 | Publik sesuai visibility      | Detail laporan publik                 |
+| `POST` | `/api/reports`                            | Masyarakat login              | Membuat laporan                       |
+| `GET`  | `/api/me/reports`                         | Masyarakat login              | Laporan milik sendiri                 |
+| `GET`  | `/api/me/reports/:id`                     | Pemilik/role berizin          | Detail dan kronologi                  |
+| `POST` | `/api/reports/:id/evidence`               | Pemilik/role berizin          | Unggah bukti                          |
+| `GET`  | `/api/admin/reports`                      | Admin berizin                 | Antrean review                        |
+| `POST` | `/api/admin/reports/:id/transitions`      | Admin berizin                 | Transisi status tervalidasi           |
+| `POST` | `/api/admin/reports/:id/assignments`      | Admin berizin                 | Membuat penugasan                     |
+| `GET`  | `/api/agency/assignments`                 | OPD berizin                   | Daftar penugasan instansi             |
+| `POST` | `/api/agency/assignments/:id/transitions` | OPD berizin                   | Terima/tolak/perbarui status          |
+| `POST` | `/api/agency/assignments/:id/updates`     | OPD berizin                   | Menambahkan update operasional        |
+| `GET`  | `/api/admin/audit-logs`                   | Admin dengan permission audit | Melihat audit log                     |
+| `GET`  | `/api/admin/exports/reports`              | Admin berizin                 | Ekspor sesuai cakupan akses           |
 
 ### 8.1 Standar request/response
+
 - Gunakan JSON untuk API kecuali unggahan file.
 - Validasi tipe, panjang, format, dan rentang setiap field.
 - Gunakan kode HTTP yang tepat.
@@ -323,6 +345,7 @@ Endpoint berikut adalah kontrak konseptual, bukan klaim bahwa route tersebut sud
 Sumber potensial seperti layanan pemerintah atau meteorologi hanya boleh digunakan setelah akses, dokumentasi, atribusi, lisensi, dan skema diperiksa. Nama sumber potensial bukan bukti bahwa integrasi tersedia.
 
 Untuk setiap adapter:
+
 1. Dokumentasikan pemilik sumber dan URL dokumentasi resmi.
 2. Verifikasi cara akses dan ketentuan penggunaan.
 3. Petakan field sumber ke skema internal.
@@ -339,6 +362,7 @@ Jangan menampilkan “real-time” kecuali latensi dan frekuensi pembaruan benar
 ## 10. Keamanan
 
 ### 10.1 Autentikasi dan sesi
+
 - Gunakan library/provider yang terpelihara.
 - Hash password dengan algoritma modern yang direkomendasikan framework jika password dikelola sendiri.
 - Gunakan cookie sesi yang aman atau token dengan lifecycle dan storage yang sesuai.
@@ -346,6 +370,7 @@ Jangan menampilkan “real-time” kecuali latensi dan frekuensi pembaruan benar
 - Sediakan pembatasan percobaan login dan alur pemulihan akun yang aman.
 
 ### 10.2 Validasi input
+
 - Validasi di sisi server untuk semua field.
 - Sanitasi teks sesuai konteks rendering.
 - Validasi koordinat dan ukuran field.
@@ -353,6 +378,7 @@ Jangan menampilkan “real-time” kecuali latensi dan frekuensi pembaruan benar
 - Jangan membangun query database dari string input tanpa parameterisasi.
 
 ### 10.3 Upload file
+
 - Allowlist tipe file yang didukung.
 - Batasi ukuran dan jumlah file berdasarkan konfigurasi.
 - Periksa signature/magic bytes jika sesuai.
@@ -363,6 +389,7 @@ Jangan menampilkan “real-time” kecuali latensi dan frekuensi pembaruan benar
 - Jangan menjalankan file unggahan sebagai konten aktif.
 
 ### 10.4 Data pribadi dan audit
+
 - Minimalkan data pribadi.
 - Terapkan kebijakan retensi dan akses.
 - Redaksi data sensitif dari log.
@@ -370,6 +397,7 @@ Jangan menampilkan “real-time” kecuali latensi dan frekuensi pembaruan benar
 - Catat aksi sensitif tanpa merekam secret.
 
 ### 10.5 Konfigurasi
+
 - Simpan secret di environment/secret manager.
 - Sediakan `.env.example` hanya dengan placeholder non-rahasia.
 - Jangan commit `.env` atau kredensial.
@@ -391,6 +419,7 @@ Jangan menampilkan “real-time” kecuali latensi dan frekuensi pembaruan benar
 ## 12. Audit Trail
 
 Audit minimal untuk:
+
 - Perubahan status laporan.
 - Permintaan informasi tambahan.
 - Keputusan verifikasi atau penutupan.
@@ -416,6 +445,7 @@ Setiap record sebaiknya mencatat aktor, aksi, entitas, waktu, request ID, dan al
 ## 14. Strategi Pengujian
 
 ### Unit tests
+
 - Validasi field laporan.
 - Aturan transisi status.
 - Otorisasi berdasarkan role dan cakupan instansi.
@@ -423,6 +453,7 @@ Setiap record sebaiknya mencatat aktor, aksi, entitas, waktu, request ID, dan al
 - Aturan visibilitas publik.
 
 ### Integration tests
+
 - Pembuatan laporan dan history.
 - Transisi status beserta audit log.
 - Pembuatan penugasan dan pembatasan akses OPD.
@@ -431,6 +462,7 @@ Setiap record sebaiknya mencatat aktor, aksi, entitas, waktu, request ID, dan al
 - Kegagalan integrasi eksternal.
 
 ### End-to-end tests
+
 - Pengguna mengirim dan melacak laporan.
 - Admin meninjau dan menugaskan laporan.
 - OPD menerima/menolak dan memperbarui progres.
@@ -438,6 +470,7 @@ Setiap record sebaiknya mencatat aktor, aksi, entitas, waktu, request ID, dan al
 - Data simulasi tampil dengan label yang benar.
 
 ### Security checks
+
 - Uji akses langsung ke objek milik pengguna lain.
 - Uji privilege escalation.
 - Uji validasi upload.
@@ -457,11 +490,13 @@ Setiap record sebaiknya mencatat aktor, aksi, entitas, waktu, request ID, dan al
 ## 16. Deployment dan Environment
 
 Environment minimum:
+
 - `development`
 - `test`
 - `production`
 
 Ketentuan:
+
 - Pisahkan database dan storage per environment.
 - Gunakan konfigurasi environment dan secret manager.
 - Jangan memakai data pribadi produksi di development tanpa dasar dan perlindungan yang sesuai.
@@ -475,6 +510,7 @@ Ketentuan:
 ## 17. Variabel Konfigurasi
 
 Nama berikut contoh konseptual dan perlu disesuaikan dengan stack:
+
 - `APP_ENV`
 - `APP_BASE_URL`
 - `DATABASE_URL`
@@ -488,6 +524,7 @@ Jangan memasukkan nilai rahasia ke file contoh. Validasi konfigurasi wajib saat 
 ## 18. Penanganan Error
 
 Gunakan bentuk error konsisten, misalnya:
+
 - `code`: kode stabil untuk aplikasi.
 - `message`: pesan aman dan dapat dipahami.
 - `requestId`: identifier untuk dukungan teknis.
@@ -498,6 +535,7 @@ Jangan mengembalikan stack trace, query SQL, path server, secret, atau data priv
 ## 19. Kriteria Kesiapan Teknis
 
 Implementasi siap untuk review jika:
+
 - Otorisasi dilakukan di server dan diuji.
 - Transisi status terpusat dan divalidasi.
 - History dan audit log tercatat secara konsisten.

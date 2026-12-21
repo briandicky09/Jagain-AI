@@ -18,7 +18,7 @@ export interface MapReport {
     fire_condition_source?: string | null;
     reported_occurrence_at?: string | null;
     is_simulated?: boolean;
-    severity?: 'RINGAN' | 'SEDANG' | 'BERAT' | string;
+    severity?: 'RINGAN' | 'SEDANG' | 'BERAT' | (string & {});
     severity_label?: string;
 }
 
@@ -68,7 +68,6 @@ export default function KarhutlaMap({
     minHeight,
     showLegend = true,
     showFloatingLegend = true,
-    showSimulatedNotice = true,
     reportUrlPrefix,
 }: KarhutlaMapProps) {
     const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -83,7 +82,7 @@ export default function KarhutlaMap({
         let timer: any = null;
         let resizeObserver: ResizeObserver | null = null;
 
-        import('leaflet').then((leafletModule) => {
+        void import('leaflet').then((leafletModule) => {
             if (!isMounted || !mapContainerRef.current) return;
             const L = (leafletModule.default ||
                 leafletModule) as typeof LeafletType;
@@ -232,7 +231,7 @@ export default function KarhutlaMap({
             };
 
             // Invalidate map size after rendering to avoid blank/collapsed tiles
-            const timer = setTimeout(() => {
+            timer = setTimeout(() => {
                 map.invalidateSize();
             }, 200);
 

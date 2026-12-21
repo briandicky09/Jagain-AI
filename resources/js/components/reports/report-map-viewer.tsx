@@ -1,19 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import L from 'leaflet';
-import {
-    MapContainer,
-    TileLayer,
-    Marker,
-    Popup,
-    useMap,
-} from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import {
-    Compass,
-    ExternalLink,
-    LocateFixed,
-    MapPin,
-} from 'lucide-react';
+import { Compass, ExternalLink, LocateFixed, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 // Fix standard Leaflet default icon path issues in bundlers
@@ -131,7 +120,9 @@ export function ReportMapViewer({
                     <span className="font-semibold text-forest-green">
                         Peta Titik Kejadian Karhutla
                     </span>
-                    <span className="hidden text-gray-neutral sm:inline">•</span>
+                    <span className="hidden text-gray-neutral sm:inline">
+                        •
+                    </span>
                     <span className="font-mono text-[11px] font-semibold text-gray-neutral">
                         {hasValidCoords
                             ? `${latitude.toFixed(6)}°, ${longitude.toFixed(6)}°`
@@ -241,7 +232,7 @@ export function ReportMapViewer({
                                                     {locationDescription}
                                                 </div>
                                             )}
-                                            <div className="pt-1 font-mono text-[10px] text-gray-neutral border-t border-border-neutral">
+                                            <div className="border-t border-border-neutral pt-1 font-mono text-[10px] text-gray-neutral">
                                                 {latitude.toFixed(6)}°,{' '}
                                                 {longitude.toFixed(6)}°
                                             </div>
@@ -251,14 +242,17 @@ export function ReportMapViewer({
                             </MapContainer>
                         ) : (
                             <div className="flex h-full w-full items-center justify-center bg-pale-green/40 p-6 text-center text-xs text-gray-neutral dark:bg-[#151c17]">
-                                Koordinat lokasi tidak tersedia untuk laporan ini.
+                                Koordinat lokasi tidak tersedia untuk laporan
+                                ini.
                             </div>
                         )
                     ) : (
                         <div className="flex h-full w-full items-center justify-center bg-pale-green text-gray-neutral dark:bg-[#151c17]">
                             <div className="flex items-center gap-2 text-xs">
                                 <Compass className="size-4 animate-spin text-primary-green" />
-                                <span>Memuat peta titik lokasi karhutla...</span>
+                                <span>
+                                    Memuat peta titik lokasi karhutla...
+                                </span>
                             </div>
                         </div>
                     )}

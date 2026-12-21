@@ -3,7 +3,9 @@ import { AlertCircle, CheckCircle2, X } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 export function FlashMessage() {
-    const { flash } = usePage<{ flash?: { success?: string | null; error?: string | null } }>().props;
+    const { flash } = usePage<{
+        flash?: { success?: string | null; error?: string | null };
+    }>().props;
     const [dismissed, setDismissed] = useState(false);
 
     useEffect(() => {

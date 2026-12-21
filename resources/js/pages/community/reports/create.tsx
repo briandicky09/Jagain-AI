@@ -133,7 +133,7 @@ export default function ReportCreate() {
                 {/* Main Form */}
                 <form
                     onSubmit={handleSubmit}
-                    className="space-y-6 rounded-2xl border border-border-neutral bg-white p-5 shadow-xs dark:border-border-neutral dark:bg-card sm:p-7"
+                    className="space-y-6 rounded-2xl border border-border-neutral bg-white p-5 shadow-xs sm:p-7 dark:border-border-neutral dark:bg-card"
                 >
                     {/* Section 1: Ringkasan & Kategori */}
                     <div className="space-y-4">
@@ -218,7 +218,7 @@ export default function ReportCreate() {
                                                             cat.id,
                                                         )
                                                     }
-                                                    className="size-3.5 accent-blue-600 text-blue-600 focus:ring-blue-600"
+                                                    className="size-3.5 text-blue-600 accent-blue-600 focus:ring-blue-600"
                                                 />
                                             </div>
                                             <p className="mt-1 text-[11px] leading-normal text-gray-neutral">

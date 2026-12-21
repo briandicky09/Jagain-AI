@@ -14,6 +14,7 @@
 JAGAIN adalah platform transparansi dan akuntabilitas penanganan kebakaran hutan dan lahan (karhutla), dengan fokus wilayah Kalimantan. Desain harus membantu masyarakat memahami laporan, melihat perkembangan penanganan, dan membedakan informasi yang sudah diverifikasi dari informasi yang masih perlu diperiksa.
 
 Pengalaman pengguna harus terasa:
+
 - Profesional, tenang, jelas, dan dapat dipercaya.
 - Minimalis dengan ruang kosong yang cukup.
 - Mudah dipahami oleh masyarakat umum, petugas OPD, dan admin.
@@ -36,20 +37,21 @@ JAGAIN bukan sistem tanggap darurat resmi dan bukan pengganti layanan darurat at
 
 Gunakan hanya warna berikut sebagai fondasi antarmuka. Jangan menambahkan aksen warna lain di luar keluarga hijau, hitam, putih, dan netral tanpa keputusan desain yang terdokumentasi.
 
-| Token | Nama | Hex | Penggunaan |
-|---|---|---|---|
-| `forest-green` | Forest Green | `#174B35` | Warna identitas utama, header tertentu, fokus visual |
-| `primary-green` | Primary Green | `#216B49` | Tombol utama, tautan aktif, kontrol terpilih |
-| `leaf-green` | Leaf Green | `#39845C` | Aksen hijau sekunder, indikator visual terbatas |
-| `soft-green` | Soft Green | `#E8F1EB` | Latar lembut untuk panel atau status yang sesuai |
-| `pale-green` | Pale Green | `#F3F7F4` | Latar halaman atau bagian yang membutuhkan pemisahan halus |
-| `black` | Black | `#171C19` | Teks utama |
-| `dark-neutral` | Dark Neutral | `#343B36` | Teks sekunder yang kuat dan elemen struktur |
-| `gray-neutral` | Gray Neutral | `#68716B` | Metadata, label sekunder, teks bantuan |
-| `border-neutral` | Border Neutral | `#DDE3DE` | Garis batas, pemisah, outline |
-| `white` | White | `#FFFFFF` | Latar kartu, formulir, dan konten utama |
+| Token            | Nama           | Hex       | Penggunaan                                                 |
+| ---------------- | -------------- | --------- | ---------------------------------------------------------- |
+| `forest-green`   | Forest Green   | `#174B35` | Warna identitas utama, header tertentu, fokus visual       |
+| `primary-green`  | Primary Green  | `#216B49` | Tombol utama, tautan aktif, kontrol terpilih               |
+| `leaf-green`     | Leaf Green     | `#39845C` | Aksen hijau sekunder, indikator visual terbatas            |
+| `soft-green`     | Soft Green     | `#E8F1EB` | Latar lembut untuk panel atau status yang sesuai           |
+| `pale-green`     | Pale Green     | `#F3F7F4` | Latar halaman atau bagian yang membutuhkan pemisahan halus |
+| `black`          | Black          | `#171C19` | Teks utama                                                 |
+| `dark-neutral`   | Dark Neutral   | `#343B36` | Teks sekunder yang kuat dan elemen struktur                |
+| `gray-neutral`   | Gray Neutral   | `#68716B` | Metadata, label sekunder, teks bantuan                     |
+| `border-neutral` | Border Neutral | `#DDE3DE` | Garis batas, pemisah, outline                              |
+| `white`          | White          | `#FFFFFF` | Latar kartu, formulir, dan konten utama                    |
 
 ### 3.1 Aturan penggunaan warna
+
 - Latar utama sebaiknya putih atau `pale-green`.
 - Teks utama menggunakan `black`; jangan menggunakan hijau muda untuk teks isi.
 - Tombol utama menggunakan `primary-green` dengan teks putih.
@@ -60,6 +62,7 @@ Gunakan hanya warna berikut sebagai fondasi antarmuka. Jangan menambahkan aksen 
 - Hindari warna merah, oranye, kuning, biru, ungu, atau warna aksen lain sebagai elemen dekoratif UI. Jika ada kebutuhan operasional untuk menyampaikan bahaya, gunakan label teks yang eksplisit dan dokumentasikan pengecualiannya sebelum implementasi.
 
 ### 3.2 Gradien
+
 Gradien hijau boleh digunakan secara selektif, misalnya `forest-green` menuju `primary-green` lalu `leaf-green`. Gunakan hanya pada area besar yang memang membutuhkan penekanan, seperti hero halaman awal. Jangan menggunakan gradien pada setiap kartu, tombol, panel, atau bagian halaman. Hindari glow, neon, dan efek dekoratif berlebihan.
 
 ## 4. Tipografi dan Konten
@@ -78,22 +81,23 @@ Gradien hijau boleh digunakan secara selektif, misalnya `forest-green` menuju `p
 
 Gunakan sistem spasi yang konsisten berbasis kelipatan 4 atau 8 px.
 
-| Elemen | Panduan |
-|---|---|
-| Jarak antar kontrol dalam satu kelompok | 8–16 px |
-| Padding kartu | 20–24 px |
-| Jarak antar bagian dalam satu halaman | 32–48 px |
-| Jarak antar bagian utama desktop | 48–72 px |
-| Padding halaman desktop | 24–40 px |
-| Padding halaman mobile | 16–20 px |
-| Radius komponen | Konsisten dan moderat; hindari bentuk terlalu membulat secara berlebihan |
-| Bayangan | Halus dan jarang digunakan; prioritaskan batas netral |
+| Elemen                                  | Panduan                                                                  |
+| --------------------------------------- | ------------------------------------------------------------------------ |
+| Jarak antar kontrol dalam satu kelompok | 8–16 px                                                                  |
+| Padding kartu                           | 20–24 px                                                                 |
+| Jarak antar bagian dalam satu halaman   | 32–48 px                                                                 |
+| Jarak antar bagian utama desktop        | 48–72 px                                                                 |
+| Padding halaman desktop                 | 24–40 px                                                                 |
+| Padding halaman mobile                  | 16–20 px                                                                 |
+| Radius komponen                         | Konsisten dan moderat; hindari bentuk terlalu membulat secara berlebihan |
+| Bayangan                                | Halus dan jarang digunakan; prioritaskan batas netral                    |
 
 Jangan memadatkan dashboard dengan terlalu banyak kartu. Kelompokkan informasi berdasarkan tugas pengguna dan tampilkan prioritas tertinggi terlebih dahulu.
 
 ## 6. Komponen UI
 
 ### 6.1 Tombol
+
 - **Primary:** latar `primary-green`, teks putih; satu aksi utama yang jelas per konteks.
 - **Secondary:** latar putih/netral, outline `border-neutral`, teks `dark-neutral`.
 - **Tertiary/link:** tanpa kotak berat; gunakan gaya tautan yang konsisten.
@@ -101,6 +105,7 @@ Jangan memadatkan dashboard dengan terlalu banyak kartu. Kelompokkan informasi b
 - Semua tombol memiliki state default, hover, focus-visible, active, disabled, dan loading.
 
 ### 6.2 Formulir
+
 - Label selalu terlihat; jangan mengandalkan placeholder sebagai satu-satunya label.
 - Tandai kolom wajib dan opsional dengan jelas.
 - Validasi di sisi klien untuk kenyamanan dan di sisi server untuk keamanan.
@@ -109,21 +114,25 @@ Jangan memadatkan dashboard dengan terlalu banyak kartu. Kelompokkan informasi b
 - Pada laporan lokasi, sediakan pemilihan titik pada peta serta input alamat/deskripsi lokasi jika didukung.
 
 ### 6.3 Kartu dan panel
+
 - Gunakan latar putih dengan border netral.
 - Gunakan shadow hanya jika membantu membedakan tingkat permukaan.
 - Hindari menampilkan informasi sama di banyak kartu.
 - Setiap kartu harus memiliki tujuan yang jelas dan konten yang relevan.
 
 ### 6.4 Ikon
+
 - Gunakan satu keluarga ikon yang konsisten.
 - Pilih ikon yang mudah dikenali dan fungsional.
 - Jangan menggunakan emoji sebagai ikon.
 - Ikon dekoratif tidak boleh menggantikan label pada tindakan penting.
 
 ### 6.5 Badge dan status
+
 Badge harus ringkas, memiliki teks status yang eksplisit, dan menggunakan palet hijau/netral. Jangan menggunakan warna sebagai satu-satunya penanda. Status yang berbeda secara makna harus tetap dibedakan dengan label yang tepat.
 
 ### 6.6 Tabel
+
 - Sediakan judul kolom yang jelas, alignment konsisten, dan jarak baris yang cukup.
 - Di layar kecil, gunakan scroll horizontal yang terindikasi atau ubah menjadi daftar ringkas.
 - Sediakan state kosong, loading, dan error.
@@ -134,6 +143,7 @@ Badge harus ringkas, memiliki teks status yang eksplisit, dan menggunakan palet 
 Navigasi harus mencerminkan peran dan tugas pengguna. Jangan menampilkan menu yang tidak dapat diakses oleh peran aktif.
 
 ### 7.1 Halaman publik / landing
+
 - Header dengan identitas JAGAIN dan navigasi ringkas.
 - Hero berisi nama, tagline, penjelasan singkat, dan CTA untuk melihat peta atau membuat laporan.
 - Ringkasan data hanya jika tersedia dan sumbernya jelas.
@@ -143,6 +153,7 @@ Navigasi harus mencerminkan peran dan tugas pengguna. Jangan menampilkan menu ya
 - Footer dengan sumber data, kebijakan privasi, panduan keselamatan, dan kontak pengelola yang benar-benar tersedia.
 
 ### 7.2 Dashboard masyarakat
+
 - Ringkasan laporan milik pengguna dan perubahan status.
 - Akses cepat ke formulir laporan.
 - Riwayat laporan dengan filter status dan tanggal.
@@ -150,6 +161,7 @@ Navigasi harus mencerminkan peran dan tugas pengguna. Jangan menampilkan menu ya
 - Jangan menampilkan data pribadi pelapor kepada publik tanpa dasar dan persetujuan yang sesuai.
 
 ### 7.3 Peta karhutla
+
 - Legenda yang membedakan laporan masyarakat, titik panas satelit, insiden terverifikasi, dan data simulasi.
 - Setiap jenis data memiliki label sumber dan waktu pembaruan.
 - Filter wilayah, periode, sumber, dan status jika datanya tersedia.
@@ -158,6 +170,7 @@ Navigasi harus mencerminkan peran dan tugas pengguna. Jangan menampilkan menu ya
 - Data simulasi harus memiliki label yang terlihat dan tidak boleh bercampur tanpa penanda dengan data nyata.
 
 ### 7.4 Formulir laporan
+
 - Panduan singkat tentang informasi yang dibutuhkan.
 - Lokasi, waktu kejadian yang diketahui, deskripsi, kategori, dan unggahan bukti jika didukung.
 - Peringatan agar pengguna tidak mengambil risiko demi memperoleh bukti.
@@ -165,12 +178,14 @@ Navigasi harus mencerminkan peran dan tugas pengguna. Jangan menampilkan menu ya
 - Tampilkan nomor/kode laporan yang dapat digunakan untuk pelacakan, bila implementasi mendukungnya.
 
 ### 7.5 Pelacakan laporan
+
 - Tampilkan status terkini, kronologi perubahan status, dan pembaruan yang bisa dibagikan.
 - Bedakan status laporan, status penugasan, dan kondisi kebakaran aktual.
 - Jika informasi tambahan diperlukan, tampilkan apa yang perlu dilengkapi dan bagaimana mengirimkannya.
 - Status “selesai” administratif tidak otomatis berarti api telah padam.
 
 ### 7.6 Dashboard Admin
+
 - Ringkasan laporan berdasarkan status dan wilayah.
 - Antrean laporan untuk ditinjau, laporan duplikat, dan laporan yang membutuhkan informasi tambahan.
 - Detail laporan dengan bukti, riwayat perubahan, sumber, dan catatan verifikasi.
@@ -178,6 +193,7 @@ Navigasi harus mencerminkan peran dan tugas pengguna. Jangan menampilkan menu ya
 - Aksi penting harus tercatat dalam audit trail.
 
 ### 7.7 Dashboard OPD
+
 - Menampilkan laporan yang ditugaskan kepada instansi dan berada dalam wilayah kewenangannya.
 - Detail tugas, waktu penerimaan, status, bukti, catatan, dan riwayat.
 - Aksi menerima/menolak penugasan dengan alasan, pembaruan progres, dan unggah bukti tindak lanjut sesuai izin.
@@ -187,11 +203,13 @@ Navigasi harus mencerminkan peran dan tugas pengguna. Jangan menampilkan menu ya
 ## 8. Responsif
 
 ### Desktop
+
 - Manfaatkan lebar layar untuk peta dan panel detail berdampingan bila relevan.
 - Pertahankan hierarki dan ruang kosong yang cukup.
 - Tabel dapat digunakan jika memang paling sesuai untuk tugas operasional.
 
 ### Tablet dan mobile
+
 - Gunakan satu kolom untuk formulir dan konten utama.
 - Navigasi harus mudah dijangkau.
 - Peta harus memiliki kontrol yang dapat disentuh dan panel detail yang tidak menutupi konteks secara berlebihan.
@@ -201,6 +219,7 @@ Navigasi harus mencerminkan peran dan tugas pengguna. Jangan menampilkan menu ya
 ## 9. Aksesibilitas
 
 Targetkan praktik WCAG 2.2 AA:
+
 - Kontras teks yang memadai.
 - Navigasi keyboard yang lengkap.
 - Focus-visible yang jelas.
@@ -215,6 +234,7 @@ Targetkan praktik WCAG 2.2 AA:
 ## 10. State yang Wajib Dirancang
 
 Semua halaman dan komponen data harus memiliki state yang sesuai:
+
 - Loading.
 - Empty state dengan penjelasan dan langkah berikutnya.
 - Error dengan pesan yang dapat ditindaklanjuti.
@@ -248,31 +268,31 @@ Contoh token CSS yang dapat dijadikan dasar implementasi:
 
 ```css
 :root {
-  --color-forest-green: #174B35;
-  --color-primary-green: #216B49;
-  --color-leaf-green: #39845C;
-  --color-soft-green: #E8F1EB;
-  --color-pale-green: #F3F7F4;
-  --color-black: #171C19;
-  --color-dark-neutral: #343B36;
-  --color-gray-neutral: #68716B;
-  --color-border-neutral: #DDE3DE;
-  --color-white: #FFFFFF;
+    --color-forest-green: #174b35;
+    --color-primary-green: #216b49;
+    --color-leaf-green: #39845c;
+    --color-soft-green: #e8f1eb;
+    --color-pale-green: #f3f7f4;
+    --color-black: #171c19;
+    --color-dark-neutral: #343b36;
+    --color-gray-neutral: #68716b;
+    --color-border-neutral: #dde3de;
+    --color-white: #ffffff;
 
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
 }
 ```
 
@@ -281,6 +301,7 @@ Sesuaikan radius dan tipografi dengan implementasi, tetapi pertahankan konsisten
 ## 14. Kriteria Penerimaan Desain
 
 Desain dianggap siap diimplementasikan jika:
+
 - Warna identitas menggunakan palet yang ditentukan.
 - Tidak ada emoji dalam UI.
 - Tidak ada data simulasi yang tampil seolah data nyata.

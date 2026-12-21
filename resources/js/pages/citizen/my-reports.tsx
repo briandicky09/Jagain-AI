@@ -83,10 +83,14 @@ export default function MyReports({ reports, filters }: MyReportsProps) {
             {/* Status Filter Tabs */}
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                 {STATUS_FILTER_TABS.map((tab) => {
-                    const isActive = tab.key === '' ? !filters.status : filters.status === tab.key;
-                    const href = tab.key === '' || isActive
-                        ? '/laporan-saya'
-                        : `/laporan-saya?status=${tab.key}`;
+                    const isActive =
+                        tab.key === ''
+                            ? !filters.status
+                            : filters.status === tab.key;
+                    const href =
+                        tab.key === '' || isActive
+                            ? '/laporan-saya'
+                            : `/laporan-saya?status=${tab.key}`;
 
                     return (
                         <Link

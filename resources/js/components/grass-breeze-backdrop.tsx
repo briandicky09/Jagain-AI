@@ -6,37 +6,51 @@ interface GrassBreezeBackdropProps {
 
 /**
  * GrassBreezeBackdrop
- * 
+ *
  * Pure vector SVG tropical wild savanna grass, ilalang, and reeds
  * anchored along the bottom and outer edges of the green footer.
  * Features organic wind-breeze waving animations with cleanly anchored roots.
  */
-export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackdropProps) {
+export default function GrassBreezeBackdrop({
+    className = '',
+}: GrassBreezeBackdropProps) {
     return (
         <div
-            className={`absolute inset-0 pointer-events-none select-none overflow-hidden z-0 ${className}`}
+            className={`pointer-events-none absolute inset-0 z-0 overflow-hidden select-none ${className}`}
             aria-hidden="true"
         >
             {/* =========================================================================
                 1. CONTINUOUS BOTTOM BASELINE SOD & NATURAL TERRAIN RIDGES
                 Layered organic mounds with roots deeply anchored down to y=90
                 ========================================================================= */}
-            <div className="absolute inset-x-0 bottom-0 h-[60px] sm:h-[80px] opacity-95">
+            <div className="absolute inset-x-0 bottom-0 h-[60px] opacity-95 sm:h-[80px]">
                 <svg
                     viewBox="0 0 1440 90"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    className="w-full h-full"
+                    className="h-full w-full"
                     preserveAspectRatio="none"
                 >
                     <defs>
-                        <linearGradient id="grassBottomGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <linearGradient
+                            id="grassBottomGrad"
+                            x1="0%"
+                            y1="100%"
+                            x2="0%"
+                            y2="0%"
+                        >
                             <stop offset="0%" stopColor="#01240e" />
                             <stop offset="60%" stopColor="#023a17" />
                             <stop offset="100%" stopColor="#045624" />
                         </linearGradient>
 
-                        <linearGradient id="grassBackMoundGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <linearGradient
+                            id="grassBackMoundGrad"
+                            x1="0%"
+                            y1="100%"
+                            x2="0%"
+                            y2="0%"
+                        >
                             <stop offset="0%" stopColor="#011b0b" />
                             <stop offset="100%" stopColor="#02411a" />
                         </linearGradient>
@@ -52,7 +66,10 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
                     {/* Left Flank Anchored Grass Tufts (Roots at y=90, deeply buried behind front mound) */}
                     <g
                         className="animate-grass-1"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'bottom center' }}
+                        style={{
+                            transformBox: 'fill-box',
+                            transformOrigin: 'bottom center',
+                        }}
                         opacity="0.85"
                     >
                         <path
@@ -62,7 +79,10 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
                     </g>
                     <g
                         className="animate-grass-2"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'bottom center' }}
+                        style={{
+                            transformBox: 'fill-box',
+                            transformOrigin: 'bottom center',
+                        }}
                         opacity="0.9"
                     >
                         <path
@@ -74,7 +94,10 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
                     {/* Right Flank Anchored Grass Tufts (Roots at y=90, deeply buried behind front mound) */}
                     <g
                         className="animate-grass-1"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'bottom center' }}
+                        style={{
+                            transformBox: 'fill-box',
+                            transformOrigin: 'bottom center',
+                        }}
                         opacity="0.85"
                     >
                         <path
@@ -84,7 +107,10 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
                     </g>
                     <g
                         className="animate-grass-2"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'bottom center' }}
+                        style={{
+                            transformBox: 'fill-box',
+                            transformOrigin: 'bottom center',
+                        }}
                         opacity="0.9"
                     >
                         <path
@@ -114,18 +140,21 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
                 2. LEFT MEADOW REEDS & ILALANG CLUSTER (Lush Corner Accent)
                 Firmly anchored at bottom-left corner with local fill-box transform origin
                 ========================================================================= */}
-            <div className="absolute left-0 bottom-0 w-[140px] sm:w-[190px] md:w-[240px] lg:w-[290px] h-[140px] sm:h-[180px] md:h-[210px] opacity-90 transition-opacity">
+            <div className="absolute bottom-0 left-0 h-[140px] w-[140px] opacity-90 transition-opacity sm:h-[180px] sm:w-[190px] md:h-[210px] md:w-[240px] lg:w-[290px]">
                 <svg
                     viewBox="0 0 320 240"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    className="w-full h-full"
+                    className="h-full w-full"
                     preserveAspectRatio="xMinYMax meet"
                 >
                     {/* Layer 1: Background Misty Reeds */}
                     <g
                         className="animate-grass-3"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'bottom left' }}
+                        style={{
+                            transformBox: 'fill-box',
+                            transformOrigin: 'bottom left',
+                        }}
                         opacity="0.5"
                     >
                         {/* Tall Reeds / Ilalang */}
@@ -142,15 +171,39 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
                             fill="#066d34"
                         />
                         {/* Reed Fluff Seed-Heads */}
-                        <ellipse cx="70" cy="58" rx="5" ry="16" fill="#088440" transform="rotate(22 70 58)" />
-                        <ellipse cx="115" cy="48" rx="5.5" ry="18" fill="#088440" transform="rotate(32 115 48)" />
-                        <ellipse cx="175" cy="64" rx="5" ry="16" fill="#088440" transform="rotate(45 175 64)" />
+                        <ellipse
+                            cx="70"
+                            cy="58"
+                            rx="5"
+                            ry="16"
+                            fill="#088440"
+                            transform="rotate(22 70 58)"
+                        />
+                        <ellipse
+                            cx="115"
+                            cy="48"
+                            rx="5.5"
+                            ry="18"
+                            fill="#088440"
+                            transform="rotate(32 115 48)"
+                        />
+                        <ellipse
+                            cx="175"
+                            cy="64"
+                            rx="5"
+                            ry="16"
+                            fill="#088440"
+                            transform="rotate(45 175 64)"
+                        />
                     </g>
 
                     {/* Layer 2: Midground Arched Savanna Grass Blades */}
                     <g
                         className="animate-grass-1"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'bottom left' }}
+                        style={{
+                            transformBox: 'fill-box',
+                            transformOrigin: 'bottom left',
+                        }}
                         opacity="0.8"
                     >
                         {/* Leftward arching wild grass */}
@@ -167,15 +220,39 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
                             fill="#045627"
                         />
                         {/* Seed heads */}
-                        <ellipse cx="90" cy="93" rx="4.5" ry="14" fill="#067837" transform="rotate(35 90 93)" />
-                        <ellipse cx="145" cy="88" rx="4.5" ry="15" fill="#067837" transform="rotate(42 145 88)" />
-                        <ellipse cx="195" cy="103" rx="4" ry="14" fill="#067837" transform="rotate(52 195 103)" />
+                        <ellipse
+                            cx="90"
+                            cy="93"
+                            rx="4.5"
+                            ry="14"
+                            fill="#067837"
+                            transform="rotate(35 90 93)"
+                        />
+                        <ellipse
+                            cx="145"
+                            cy="88"
+                            rx="4.5"
+                            ry="15"
+                            fill="#067837"
+                            transform="rotate(42 145 88)"
+                        />
+                        <ellipse
+                            cx="195"
+                            cy="103"
+                            rx="4"
+                            ry="14"
+                            fill="#067837"
+                            transform="rotate(52 195 103)"
+                        />
                     </g>
 
                     {/* Layer 3: Foreground Crisp Dark Emerald Grass Tufts */}
                     <g
                         className="animate-grass-2"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'bottom left' }}
+                        style={{
+                            transformBox: 'fill-box',
+                            transformOrigin: 'bottom left',
+                        }}
                         opacity="0.95"
                     >
                         <path
@@ -203,7 +280,10 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
                     {/* Layer 4: Wild Pakis/Fern Frond Accent */}
                     <g
                         className="animate-grass-4"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'bottom left' }}
+                        style={{
+                            transformBox: 'fill-box',
+                            transformOrigin: 'bottom left',
+                        }}
                         opacity="0.9"
                     >
                         <path
@@ -227,18 +307,21 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
                 3. RIGHT MEADOW REEDS & ILALANG CLUSTER (Mirrored Corner Accent)
                 Firmly anchored at bottom-right corner with local fill-box transform origin
                 ========================================================================= */}
-            <div className="absolute right-0 bottom-0 w-[140px] sm:w-[190px] md:w-[240px] lg:w-[290px] h-[140px] sm:h-[180px] md:h-[210px] opacity-90 transition-opacity">
+            <div className="absolute right-0 bottom-0 h-[140px] w-[140px] opacity-90 transition-opacity sm:h-[180px] sm:w-[190px] md:h-[210px] md:w-[240px] lg:w-[290px]">
                 <svg
                     viewBox="0 0 320 240"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    className="w-full h-full"
+                    className="h-full w-full"
                     preserveAspectRatio="xMaxYMax meet"
                 >
                     {/* Layer 1: Background Misty Reeds */}
                     <g
                         className="animate-grass-3"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'bottom right' }}
+                        style={{
+                            transformBox: 'fill-box',
+                            transformOrigin: 'bottom right',
+                        }}
                         opacity="0.5"
                     >
                         <path
@@ -254,15 +337,39 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
                             fill="#066d34"
                         />
                         {/* Reed Fluff Seed-Heads */}
-                        <ellipse cx="250" cy="58" rx="5" ry="16" fill="#088440" transform="rotate(-22 250 58)" />
-                        <ellipse cx="205" cy="48" rx="5.5" ry="18" fill="#088440" transform="rotate(-32 205 48)" />
-                        <ellipse cx="145" cy="64" rx="5" ry="16" fill="#088440" transform="rotate(-45 145 64)" />
+                        <ellipse
+                            cx="250"
+                            cy="58"
+                            rx="5"
+                            ry="16"
+                            fill="#088440"
+                            transform="rotate(-22 250 58)"
+                        />
+                        <ellipse
+                            cx="205"
+                            cy="48"
+                            rx="5.5"
+                            ry="18"
+                            fill="#088440"
+                            transform="rotate(-32 205 48)"
+                        />
+                        <ellipse
+                            cx="145"
+                            cy="64"
+                            rx="5"
+                            ry="16"
+                            fill="#088440"
+                            transform="rotate(-45 145 64)"
+                        />
                     </g>
 
                     {/* Layer 2: Midground Savanna Grass Blades */}
                     <g
                         className="animate-grass-1"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'bottom right' }}
+                        style={{
+                            transformBox: 'fill-box',
+                            transformOrigin: 'bottom right',
+                        }}
                         opacity="0.8"
                     >
                         <path
@@ -278,15 +385,39 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
                             fill="#045627"
                         />
                         {/* Seed heads */}
-                        <ellipse cx="230" cy="93" rx="4.5" ry="14" fill="#067837" transform="rotate(-35 230 93)" />
-                        <ellipse cx="175" cy="88" rx="4.5" ry="15" fill="#067837" transform="rotate(-42 175 88)" />
-                        <ellipse cx="125" cy="103" rx="4" ry="14" fill="#067837" transform="rotate(-52 125 103)" />
+                        <ellipse
+                            cx="230"
+                            cy="93"
+                            rx="4.5"
+                            ry="14"
+                            fill="#067837"
+                            transform="rotate(-35 230 93)"
+                        />
+                        <ellipse
+                            cx="175"
+                            cy="88"
+                            rx="4.5"
+                            ry="15"
+                            fill="#067837"
+                            transform="rotate(-42 175 88)"
+                        />
+                        <ellipse
+                            cx="125"
+                            cy="103"
+                            rx="4"
+                            ry="14"
+                            fill="#067837"
+                            transform="rotate(-52 125 103)"
+                        />
                     </g>
 
                     {/* Layer 3: Foreground Crisp Dark Emerald Grass Tufts */}
                     <g
                         className="animate-grass-2"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'bottom right' }}
+                        style={{
+                            transformBox: 'fill-box',
+                            transformOrigin: 'bottom right',
+                        }}
                         opacity="0.95"
                     >
                         <path
@@ -314,7 +445,10 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
                     {/* Layer 4: Wild Pakis/Fern Frond Accent */}
                     <g
                         className="animate-grass-4"
-                        style={{ transformBox: 'fill-box', transformOrigin: 'bottom right' }}
+                        style={{
+                            transformBox: 'fill-box',
+                            transformOrigin: 'bottom right',
+                        }}
                         opacity="0.9"
                     >
                         <path
@@ -337,18 +471,40 @@ export default function GrassBreezeBackdrop({ className = '' }: GrassBreezeBackd
             {/* =========================================================================
                 4. FLOATING WIND DRIFT PARTICLES (Pollen / Grass Seed Tufts)
                 ========================================================================= */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                <div className="absolute left-[8%] bottom-[35%] animate-floating-leaf-1">
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                <div className="animate-floating-leaf-1 absolute bottom-[35%] left-[8%]">
                     <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                        <circle cx="8" cy="8" r="3" fill="#045624" opacity="0.6" />
-                        <path d="M8 2 L8 14 M2 8 L14 8 M4 4 L12 12 M4 12 L12 4" stroke="#087839" strokeWidth="0.8" opacity="0.5" />
+                        <circle
+                            cx="8"
+                            cy="8"
+                            r="3"
+                            fill="#045624"
+                            opacity="0.6"
+                        />
+                        <path
+                            d="M8 2 L8 14 M2 8 L14 8 M4 4 L12 12 M4 12 L12 4"
+                            stroke="#087839"
+                            strokeWidth="0.8"
+                            opacity="0.5"
+                        />
                     </svg>
                 </div>
 
-                <div className="absolute right-[12%] bottom-[40%] animate-floating-leaf-2">
+                <div className="animate-floating-leaf-2 absolute right-[12%] bottom-[40%]">
                     <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                        <circle cx="8" cy="8" r="2.5" fill="#045624" opacity="0.6" />
-                        <path d="M8 3 L8 13 M3 8 L13 8 M5 5 L11 11 M5 11 L11 5" stroke="#087839" strokeWidth="0.7" opacity="0.5" />
+                        <circle
+                            cx="8"
+                            cy="8"
+                            r="2.5"
+                            fill="#045624"
+                            opacity="0.6"
+                        />
+                        <path
+                            d="M8 3 L8 13 M3 8 L13 8 M5 5 L11 11 M5 11 L11 5"
+                            stroke="#087839"
+                            strokeWidth="0.7"
+                            opacity="0.5"
+                        />
                     </svg>
                 </div>
             </div>

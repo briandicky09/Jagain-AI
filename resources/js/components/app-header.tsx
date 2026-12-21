@@ -1,7 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
 import { LayoutGrid, Map, Menu, Search, Shield } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import AppLogoIcon from '@/components/app-logo-icon';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -104,7 +103,11 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                     Navigation menu
                                 </SheetTitle>
                                 <SheetHeader className="flex justify-start text-left">
-                                    <img src="/images/logo.png" alt="jagain" className="h-7 w-auto object-contain" />
+                                    <img
+                                        src="/images/logo.png"
+                                        alt="jagain"
+                                        className="h-7 w-auto object-contain"
+                                    />
                                 </SheetHeader>
                                 <div className="flex h-full flex-1 flex-col space-y-4 p-4">
                                     <div className="flex h-full flex-col justify-between text-sm">
@@ -246,7 +249,10 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                     </Avatar>
                                 </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent className="w-64 min-w-[260px] rounded-xl p-1.5" align="end">
+                            <DropdownMenuContent
+                                className="w-64 min-w-[260px] rounded-xl p-1.5"
+                                align="end"
+                            >
                                 {auth.user && (
                                     <UserMenuContent user={auth.user} />
                                 )}

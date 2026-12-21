@@ -83,4 +83,3 @@ export interface DashboardMetrics {
     closed?: number;
     needs_info: number;
 }
-

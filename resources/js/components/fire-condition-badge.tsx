@@ -7,7 +7,10 @@ interface FireConditionBadgeProps {
     className?: string;
 }
 
-const conditionConfig: Record<string, { label: string; bg: string; text: string; border: string; icon: any }> = {
+const conditionConfig: Record<
+    string,
+    { label: string; bg: string; text: string; border: string; icon: any }
+> = {
     UNKNOWN: {
         label: 'Kondisi Lapangan Belum Dicek',
         bg: 'bg-neutral-100',
@@ -57,14 +60,16 @@ export default function FireConditionBadge({
     return (
         <div className={`inline-flex flex-col gap-1 ${className}`}>
             <span
-                className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-sans font-medium rounded-full border backdrop-blur-md ${config.bg} ${config.text} ${config.border}`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-sans text-xs font-medium backdrop-blur-md ${config.bg} ${config.text} ${config.border}`}
             >
                 <Icon className="size-3.5 shrink-0" aria-hidden="true" />
                 <span>{config.label}</span>
             </span>
             {source && (
-                <span className="text-[10px] text-neutral-400 font-mono tracking-tight pl-1.5">
-                    Sumber: {source} {observedAt && `(${new Date(observedAt).toLocaleDateString('id-ID', { hour: '2-digit', minute: '2-digit' })})`}
+                <span className="pl-1.5 font-mono text-[10px] tracking-tight text-neutral-400">
+                    Sumber: {source}{' '}
+                    {observedAt &&
+                        `(${new Date(observedAt).toLocaleDateString('id-ID', { hour: '2-digit', minute: '2-digit' })})`}
                 </span>
             )}
         </div>

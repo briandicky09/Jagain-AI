@@ -25,9 +25,9 @@ export default function AuthSplitLayout({
     }, []);
 
     return (
-        <div className="relative min-h-screen w-full flex flex-col lg:grid lg:grid-cols-2 bg-white text-gray-900 overflow-x-hidden">
+        <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-gray-900 lg:grid lg:grid-cols-2">
             {/* LEFT COLUMN: Clean Full Visual Hero Image (Desktop) */}
-            <div className="relative hidden lg:flex h-full min-h-screen flex-col justify-between overflow-hidden p-6 lg:p-8 xl:p-10 text-white bg-black">
+            <div className="relative hidden h-full min-h-screen flex-col justify-between overflow-hidden bg-black p-6 text-white lg:flex lg:p-8 xl:p-10">
                 {/* Background Image: Kalimantan Karhutla / Peatland */}
                 <img
                     src="/images/karhutla-gambut.jpg"
@@ -36,13 +36,13 @@ export default function AuthSplitLayout({
                 />
 
                 {/* Subtle Gradient Overlays for High Photo Clarity & Top/Bottom Legibility */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45 pointer-events-none" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45" />
 
                 {/* Top Return Link */}
                 <div className="relative z-20">
                     <Link
                         href={home()}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white text-xs font-semibold tracking-wide transition-all group shadow-sm hover:border-[#10e57a]/60 hover:text-[#10e57a]"
+                        className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/50 px-4 py-2 text-xs font-semibold tracking-wide text-white shadow-sm backdrop-blur-md transition-all hover:border-[#10e57a]/60 hover:bg-black/70 hover:text-[#10e57a]"
                     >
                         <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
                         <span>Kembali ke Beranda</span>
@@ -50,10 +50,10 @@ export default function AuthSplitLayout({
                 </div>
 
                 {/* Spacer to keep flex justify-between alignment */}
-                <div className="flex-1 pointer-events-none" />
+                <div className="pointer-events-none flex-1" />
 
                 {/* Bottom Left Footer Info with Frosted Glass Pill */}
-                <div className="relative z-20 flex items-center justify-between text-xs text-white/90 backdrop-blur-md px-4 py-2.5 rounded-2xl bg-black/40 border border-white/15">
+                <div className="relative z-20 flex items-center justify-between rounded-2xl border border-white/15 bg-black/40 px-4 py-2.5 text-xs text-white/90 backdrop-blur-md">
                     <span>© 2026 Jagain Kalimantan. Hak cipta dilindungi.</span>
                     <span className="font-mono text-[11px] text-[#10e57a]">
                         Integritas & Pemulihan Ekosistem
@@ -62,12 +62,12 @@ export default function AuthSplitLayout({
             </div>
 
             {/* RIGHT COLUMN: Minimalist Clean Form Panel (Always Light & Bright) */}
-            <div className="w-full min-h-screen flex flex-col justify-between p-6 sm:p-8 lg:p-10 xl:p-14 bg-white text-gray-900">
+            <div className="flex min-h-screen w-full flex-col justify-between bg-white p-6 text-gray-900 sm:p-8 lg:p-10 xl:p-14">
                 {/* Mobile Top Back Link (Hidden on lg) */}
-                <div className="lg:hidden flex items-center justify-between pb-4 mb-2">
+                <div className="mb-2 flex items-center justify-between pb-4 lg:hidden">
                     <Link
                         href={home()}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-emerald-700 transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 transition-colors hover:text-emerald-700"
                     >
                         <ArrowLeft className="size-3.5" />
                         <span>Kembali ke Beranda</span>
@@ -75,11 +75,11 @@ export default function AuthSplitLayout({
                 </div>
 
                 {/* Center Form Wrapper */}
-                <div className="w-full max-w-[420px] sm:max-w-[450px] lg:max-w-[480px] mx-auto my-auto py-2 sm:py-3">
+                <div className="mx-auto my-auto w-full max-w-[420px] py-2 sm:max-w-[450px] sm:py-3 lg:max-w-[480px]">
                     {/* Fallback Title/Description if provided by layout and not inside children */}
                     {title && (
                         <div className="mb-6">
-                            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-950 tracking-tight">
+                            <h1 className="text-2xl font-extrabold tracking-tight text-gray-950 sm:text-3xl">
                                 {title}
                             </h1>
                             {description && (
@@ -94,8 +94,9 @@ export default function AuthSplitLayout({
                 </div>
 
                 {/* Bottom Right Footer Info */}
-                <div className="pt-6 text-center text-xs text-gray-400 font-sans">
-                    JAGAIN Kalimantan — Kolaborasi Warga & Aparatur Penegak Hukum
+                <div className="pt-6 text-center font-sans text-xs text-gray-400">
+                    JAGAIN Kalimantan — Kolaborasi Warga & Aparatur Penegak
+                    Hukum
                 </div>
             </div>
         </div>

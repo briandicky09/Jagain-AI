@@ -15,7 +15,6 @@ import {
     History,
     PlusCircle,
     LogIn,
-    Shield,
 } from 'lucide-react';
 import {
     DropdownMenu,
@@ -28,9 +27,13 @@ import {
 import type { User } from '@/types/auth';
 
 export default function Navbar() {
-    const { auth, url } = usePage().props as { auth?: { user?: User }; url?: string };
+    const { auth, url } = usePage().props as {
+        auth?: { user?: User };
+        url?: string;
+    };
     const user = auth?.user;
-    const currentPath = typeof window !== 'undefined' ? window.location.pathname : (url || '/');
+    const currentPath =
+        typeof window !== 'undefined' ? window.location.pathname : url || '/';
     const isHomePage = currentPath === '/' || currentPath === '';
     const headerRef = useRef<HTMLElement>(null);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -54,7 +57,10 @@ export default function Navbar() {
         };
 
         const handleClickOutside = (e: MouseEvent) => {
-            if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+            if (
+                headerRef.current &&
+                !headerRef.current.contains(e.target as Node)
+            ) {
                 setMobileMenuOpen(false);
             }
         };
@@ -91,7 +97,12 @@ export default function Navbar() {
     useEffect(() => {
         if (!isHomePage) return;
 
-        const sectionIds = ['beranda', 'peta-sebaran', 'panduan-keselamatan', 'transparansi'];
+        const sectionIds = [
+            'beranda',
+            'peta-sebaran',
+            'panduan-keselamatan',
+            'transparansi',
+        ];
 
         const handleScrollSpy = () => {
             const scrollPosition = window.scrollY + 140;
@@ -122,7 +133,10 @@ export default function Navbar() {
             if (target) {
                 const timer = setTimeout(() => {
                     const navHeight = 72;
-                    const top = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                    const top =
+                        target.getBoundingClientRect().top +
+                        window.pageYOffset -
+                        navHeight;
                     window.scrollTo({ top, behavior: 'smooth' });
                     setActiveSection(hashId);
                 }, 150);
@@ -137,13 +151,24 @@ export default function Navbar() {
             const target = document.getElementById(sectionId);
             if (target) {
                 const navHeight = scrolled ? 60 : 72;
-                const top = sectionId === 'beranda' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                const top =
+                    sectionId === 'beranda'
+                        ? 0
+                        : target.getBoundingClientRect().top +
+                          window.pageYOffset -
+                          navHeight;
                 window.scrollTo({
                     top,
                     behavior: 'smooth',
                 });
                 setActiveSection(sectionId);
-                window.history.pushState(null, '', sectionId === 'beranda' ? window.location.pathname : `#${sectionId}`);
+                window.history.pushState(
+                    null,
+                    '',
+                    sectionId === 'beranda'
+                        ? window.location.pathname
+                        : `#${sectionId}`,
+                );
             } else if (sectionId === 'beranda') {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 setActiveSection('beranda');
@@ -158,28 +183,28 @@ export default function Navbar() {
     return (
         <header
             ref={headerRef}
-            className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ease-out ${
+            className={`fixed top-0 right-0 left-0 z-50 w-full transition-all duration-300 ease-out ${
                 scrolled
-                    ? 'bg-white/85 backdrop-blur-2xl border-b border-neutral-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.04)]'
-                    : 'bg-transparent border-b border-transparent shadow-none'
+                    ? 'border-b border-neutral-200/80 bg-white/85 shadow-[0_4px_24px_rgba(0,0,0,0.04)] backdrop-blur-2xl'
+                    : 'border-b border-transparent bg-transparent shadow-none'
             }`}
         >
             <div
-                className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between transition-all duration-300 ease-out ${
+                className={`mx-auto flex max-w-7xl items-center justify-between px-4 transition-all duration-300 ease-out sm:px-6 lg:px-8 ${
                     scrolled ? 'h-14 sm:h-[60px]' : 'h-16 sm:h-[72px]'
                 }`}
             >
                 {/* Left Column: Brand Logo */}
-                <div className="flex items-center justify-start shrink-0">
+                <div className="flex shrink-0 items-center justify-start">
                     <Link
                         href="/"
-                        className="flex items-center gap-2.5 focus:outline-none group select-none"
+                        className="group flex items-center gap-2.5 select-none focus:outline-none"
                         aria-label="Beranda Jagain"
                     >
                         <img
                             src="/images/logo.png"
                             alt="jagain"
-                            className="h-8 sm:h-8.5 w-auto object-contain group-hover:scale-105 transition-transform"
+                            className="h-8 w-auto object-contain transition-transform group-hover:scale-105 sm:h-8.5"
                         />
                     </Link>
                 </div>
@@ -187,23 +212,27 @@ export default function Navbar() {
                 {/* Center Column: Desktop Navigation (Single-Page Anchor Scroll) */}
                 <nav
                     aria-label="Navigasi Utama"
-                    className="hidden lg:flex items-center gap-1 xl:gap-1.5 font-sans border-0 outline-none flex-1 justify-center min-w-0 px-2"
+                    className="hidden min-w-0 flex-1 items-center justify-center gap-1 border-0 px-2 font-sans outline-none lg:flex xl:gap-1.5"
                 >
                     {navItems.map((item) => {
-                        const active = isHomePage ? activeSection === item.id : false;
+                        const active = isHomePage
+                            ? activeSection === item.id
+                            : false;
                         return (
                             <a
                                 key={item.id}
-                                href={isHomePage ? `#${item.id}` : `/#${item.id}`}
+                                href={
+                                    isHomePage ? `#${item.id}` : `/#${item.id}`
+                                }
                                 onClick={(e) => handleNavClick(e, item.id)}
-                                className={`h-8.5 px-3 xl:px-3.5 text-xs xl:text-sm font-semibold rounded-xl inline-flex items-center justify-center transition-all duration-200 select-none whitespace-nowrap cursor-pointer border-0 outline-none focus:outline-none focus:ring-0 ${
+                                className={`inline-flex h-8.5 cursor-pointer items-center justify-center rounded-xl border-0 px-3 text-xs font-semibold whitespace-nowrap transition-all duration-200 outline-none select-none focus:ring-0 focus:outline-none xl:px-3.5 xl:text-sm ${
                                     active
                                         ? scrolled || !isHomePage
-                                            ? 'bg-neutral-950 text-white font-bold shadow-xs'
-                                            : 'bg-black text-white font-bold shadow-xs'
+                                            ? 'bg-neutral-950 font-bold text-white shadow-xs'
+                                            : 'bg-black font-bold text-white shadow-xs'
                                         : scrolled || !isHomePage
-                                        ? 'text-neutral-600 hover:text-black hover:bg-neutral-100'
-                                        : 'text-black/85 hover:text-black hover:bg-black/10'
+                                          ? 'text-neutral-600 hover:bg-neutral-100 hover:text-black'
+                                          : 'text-black/85 hover:bg-black/10 hover:text-black'
                                 }`}
                             >
                                 {item.label}
@@ -213,90 +242,122 @@ export default function Navbar() {
                 </nav>
 
                 {/* Right Column: Masuk & Actions */}
-                <div className="hidden md:flex items-center justify-end shrink-0 gap-2 xl:gap-2.5 font-sans">
+                <div className="hidden shrink-0 items-center justify-end gap-2 font-sans md:flex xl:gap-2.5">
                     {user ? (
                         <DropdownMenu>
                             <DropdownMenuTrigger
-                                className={`h-9 inline-flex items-center gap-2 px-3 text-xs xl:text-sm text-neutral-800 rounded-xl transition-all border-0 outline-none focus:outline-none focus:ring-0 shrink-0 ${
+                                className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-xl border-0 px-3 text-xs text-neutral-800 transition-all outline-none focus:ring-0 focus:outline-none xl:text-sm ${
                                     scrolled
                                         ? 'bg-neutral-100 hover:bg-neutral-200/70'
-                                        : 'bg-black/10 hover:bg-black/15 backdrop-blur-sm'
+                                        : 'bg-black/10 backdrop-blur-sm hover:bg-black/15'
                                 }`}
                             >
-                                <div className="size-5.5 rounded-lg bg-[#10e57a] text-black flex items-center justify-center text-[11px] font-black shrink-0">
-                                    {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
+                                <div className="flex size-5.5 shrink-0 items-center justify-center rounded-lg bg-[#10e57a] text-[11px] font-black text-black">
+                                    {user.name
+                                        ? user.name.charAt(0).toUpperCase()
+                                        : 'U'}
                                 </div>
-                                <span className="max-w-[100px] xl:max-w-[130px] truncate font-semibold text-xs xl:text-sm">{user.name}</span>
-                                <ChevronDown className="size-3.5 text-neutral-500 shrink-0" />
+                                <span className="max-w-[100px] truncate text-xs font-semibold xl:max-w-[130px] xl:text-sm">
+                                    {user.name}
+                                </span>
+                                <ChevronDown className="size-3.5 shrink-0 text-neutral-500" />
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-56 mt-2 bg-white border border-neutral-200 rounded-2xl text-neutral-900 shadow-2xl p-2 backdrop-blur-xl">
-                                <DropdownMenuLabel className="font-normal px-3 py-2">
-                                    <p className="text-xs font-bold text-neutral-900">{user.name}</p>
-                                    <p className="text-[11px] text-neutral-500 truncate">{user.email}</p>
+                            <DropdownMenuContent
+                                align="end"
+                                className="mt-2 w-56 rounded-2xl border border-neutral-200 bg-white p-2 text-neutral-900 shadow-2xl backdrop-blur-xl"
+                            >
+                                <DropdownMenuLabel className="px-3 py-2 font-normal">
+                                    <p className="text-xs font-bold text-neutral-900">
+                                        {user.name}
+                                    </p>
+                                    <p className="truncate text-[11px] text-neutral-500">
+                                        {user.email}
+                                    </p>
                                 </DropdownMenuLabel>
-                                <DropdownMenuSeparator className="bg-neutral-100 my-1" />
+                                <DropdownMenuSeparator className="my-1 bg-neutral-100" />
 
                                 {user.is_admin && (
                                     <>
                                         <DropdownMenuItem asChild>
-                                            <Link href="/admin/dashboard" className="cursor-pointer text-xs flex items-center gap-2 px-3 py-2 rounded-xl text-neutral-700 hover:text-black hover:bg-neutral-100">
+                                            <Link
+                                                href="/admin/dashboard"
+                                                className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-xs text-neutral-700 hover:bg-neutral-100 hover:text-black"
+                                            >
                                                 <LayoutDashboard className="size-3.5 text-emerald-600" />
                                                 <span>Pusat Kendali Admin</span>
                                             </Link>
                                         </DropdownMenuItem>
                                         <DropdownMenuItem asChild>
-                                            <Link href="/admin/reports" className="cursor-pointer text-xs flex items-center gap-2 px-3 py-2 rounded-xl text-neutral-700 hover:text-black hover:bg-neutral-100">
+                                            <Link
+                                                href="/admin/reports"
+                                                className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-xs text-neutral-700 hover:bg-neutral-100 hover:text-black"
+                                            >
                                                 <Flame className="size-3.5 text-neutral-700" />
                                                 <span>Antrean Verifikasi</span>
                                             </Link>
                                         </DropdownMenuItem>
                                         <DropdownMenuItem asChild>
-                                            <Link href="/admin/agencies" className="cursor-pointer text-xs flex items-center gap-2 px-3 py-2 rounded-xl text-neutral-700 hover:text-black hover:bg-neutral-100">
+                                            <Link
+                                                href="/admin/agencies"
+                                                className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-xs text-neutral-700 hover:bg-neutral-100 hover:text-black"
+                                            >
                                                 <Building2 className="size-3.5 text-neutral-500" />
                                                 <span>Kelola Instansi</span>
                                             </Link>
                                         </DropdownMenuItem>
-                                        <DropdownMenuSeparator className="bg-neutral-100 my-1" />
+                                        <DropdownMenuSeparator className="my-1 bg-neutral-100" />
                                     </>
                                 )}
 
                                 {user.is_agency && (
                                     <>
                                         <DropdownMenuItem asChild>
-                                            <Link href="/opd/dashboard" className="cursor-pointer text-xs flex items-center gap-2 px-3 py-2 rounded-xl text-neutral-700 hover:text-black hover:bg-neutral-100">
+                                            <Link
+                                                href="/opd/dashboard"
+                                                className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-xs text-neutral-700 hover:bg-neutral-100 hover:text-black"
+                                            >
                                                 <LayoutDashboard className="size-3.5 text-emerald-600" />
                                                 <span>Beranda OPD</span>
                                             </Link>
                                         </DropdownMenuItem>
                                         <DropdownMenuItem asChild>
-                                            <Link href="/opd/tugas" className="cursor-pointer text-xs flex items-center gap-2 px-3 py-2 rounded-xl text-neutral-700 hover:text-black hover:bg-neutral-100">
+                                            <Link
+                                                href="/opd/tugas"
+                                                className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-xs text-neutral-700 hover:bg-neutral-100 hover:text-black"
+                                            >
                                                 <FileText className="size-3.5 text-neutral-500" />
                                                 <span>Daftar Penugasan</span>
                                             </Link>
                                         </DropdownMenuItem>
-                                        <DropdownMenuSeparator className="bg-neutral-100 my-1" />
+                                        <DropdownMenuSeparator className="my-1 bg-neutral-100" />
                                     </>
                                 )}
 
                                 <DropdownMenuItem asChild>
-                                    <Link href="/laporan-saya" className="cursor-pointer text-xs flex items-center gap-2 px-3 py-2 rounded-xl text-neutral-700 hover:text-black hover:bg-neutral-100">
+                                    <Link
+                                        href="/laporan-saya"
+                                        className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-xs text-neutral-700 hover:bg-neutral-100 hover:text-black"
+                                    >
                                         <FileText className="size-3.5 text-neutral-500" />
                                         <span>Laporan Saya</span>
                                     </Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
-                                    <Link href="/settings/profile" className="cursor-pointer text-xs flex items-center gap-2 px-3 py-2 rounded-xl text-neutral-700 hover:text-black hover:bg-neutral-100">
+                                    <Link
+                                        href="/settings/profile"
+                                        className="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-xs text-neutral-700 hover:bg-neutral-100 hover:text-black"
+                                    >
                                         <UserIcon className="size-3.5 text-neutral-500" />
                                         <span>Profil & Keamanan</span>
                                     </Link>
                                 </DropdownMenuItem>
-                                <DropdownMenuSeparator className="bg-neutral-100 my-1" />
+                                <DropdownMenuSeparator className="my-1 bg-neutral-100" />
                                 <DropdownMenuItem asChild>
                                     <Link
                                         href="/logout"
                                         method="post"
                                         as="button"
-                                        className="w-full text-left text-xs text-neutral-800 hover:bg-neutral-100 px-3 py-2 cursor-pointer flex items-center gap-2 rounded-xl transition-colors font-medium"
+                                        className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium text-neutral-800 transition-colors hover:bg-neutral-100"
                                     >
                                         <LogOut className="size-3.5 text-neutral-600" />
                                         <span>Keluar</span>
@@ -308,17 +369,17 @@ export default function Navbar() {
                         <div className="flex items-center gap-2">
                             <Link
                                 href="/login"
-                                className={`h-9 px-4 text-xs xl:text-sm font-bold rounded-full inline-flex items-center justify-center transition-all duration-200 border hover:scale-105 active:scale-95 shadow-2xs ${
+                                className={`inline-flex h-9 items-center justify-center rounded-full border px-4 text-xs font-bold shadow-2xs transition-all duration-200 hover:scale-105 active:scale-95 xl:text-sm ${
                                     scrolled
-                                        ? 'text-neutral-900 hover:text-black bg-white/80 hover:bg-neutral-100 border-neutral-200/90'
-                                        : 'text-neutral-950 hover:text-black bg-black/5 hover:bg-black/10 border-black/20 backdrop-blur-xs'
+                                        ? 'border-neutral-200/90 bg-white/80 text-neutral-900 hover:bg-neutral-100 hover:text-black'
+                                        : 'border-black/20 bg-black/5 text-neutral-950 backdrop-blur-xs hover:bg-black/10 hover:text-black'
                                 }`}
                             >
                                 Masuk
                             </Link>
                             <Link
                                 href="/register"
-                                className="h-9 px-4.5 text-xs xl:text-sm font-bold rounded-full inline-flex items-center justify-center transition-all duration-200 bg-black text-white hover:bg-neutral-800 hover:scale-105 active:scale-95 shadow-sm hover:shadow-md"
+                                className="inline-flex h-9 items-center justify-center rounded-full bg-black px-4.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:scale-105 hover:bg-neutral-800 hover:shadow-md active:scale-95 xl:text-sm"
                             >
                                 Daftar
                             </Link>
@@ -327,14 +388,14 @@ export default function Navbar() {
                 </div>
 
                 {/* Mobile Menu Action Area */}
-                <div className="flex md:hidden items-center gap-2">
+                <div className="flex items-center gap-2 md:hidden">
                     {!user && (
                         <Link
                             href="/login"
-                            className={`h-8 px-3 text-xs font-bold rounded-full inline-flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 border ${
+                            className={`inline-flex h-8 items-center justify-center rounded-full border px-3 text-xs font-bold transition-all duration-200 hover:scale-105 active:scale-95 ${
                                 scrolled
-                                    ? 'bg-neutral-100 text-neutral-900 border-neutral-200'
-                                    : 'bg-black/10 text-neutral-950 border-black/20 backdrop-blur-xs'
+                                    ? 'border-neutral-200 bg-neutral-100 text-neutral-900'
+                                    : 'border-black/20 bg-black/10 text-neutral-950 backdrop-blur-xs'
                             }`}
                         >
                             Masuk
@@ -343,12 +404,20 @@ export default function Navbar() {
                     <button
                         type="button"
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className="p-2 text-neutral-800 hover:bg-neutral-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#10e57a]/50 transition-colors select-none min-h-[44px] min-w-[44px] flex items-center justify-center"
-                        aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl p-2 text-neutral-800 transition-colors select-none hover:bg-neutral-100 focus:ring-2 focus:ring-[#10e57a]/50 focus:outline-none"
+                        aria-label={
+                            mobileMenuOpen
+                                ? 'Tutup menu navigasi'
+                                : 'Buka menu navigasi'
+                        }
                         aria-expanded={mobileMenuOpen}
                         aria-controls="mobile-navigation"
                     >
-                        {mobileMenuOpen ? <X className="size-6 text-emerald-600" /> : <Menu className="size-6 text-neutral-900" />}
+                        {mobileMenuOpen ? (
+                            <X className="size-6 text-emerald-600" />
+                        ) : (
+                            <Menu className="size-6 text-neutral-900" />
+                        )}
                     </button>
                 </div>
             </div>
@@ -359,45 +428,60 @@ export default function Navbar() {
                     id="mobile-navigation"
                     role="navigation"
                     aria-label="Navigasi Utama Mobile"
-                    className="md:hidden w-full max-w-full overflow-x-hidden bg-white/98 backdrop-blur-3xl border-b border-neutral-200/90 px-4 sm:px-6 py-5 shadow-2xl space-y-4 text-neutral-900 max-h-[calc(100vh-4rem)] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200"
+                    className="max-h-[calc(100vh-4rem)] w-full max-w-full animate-in space-y-4 overflow-x-hidden overflow-y-auto border-b border-neutral-200/90 bg-white/98 px-4 py-5 text-neutral-900 shadow-2xl backdrop-blur-3xl duration-200 fade-in slide-in-from-top-2 sm:px-6 md:hidden"
                 >
                     {/* User Role Card (If Logged In) */}
                     {user && (
-                        <div className="p-3.5 rounded-2xl bg-neutral-50/90 border border-neutral-200/80 flex items-center justify-between gap-3">
-                            <div className="flex items-center gap-3 min-w-0">
-                                <div className="size-10 rounded-xl bg-[#10e57a] text-black font-black text-sm flex items-center justify-center shrink-0 shadow-xs">
-                                    {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
+                        <div className="flex items-center justify-between gap-3 rounded-2xl border border-neutral-200/80 bg-neutral-50/90 p-3.5">
+                            <div className="flex min-w-0 items-center gap-3">
+                                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#10e57a] text-sm font-black text-black shadow-xs">
+                                    {user.name
+                                        ? user.name.charAt(0).toUpperCase()
+                                        : 'U'}
                                 </div>
                                 <div className="min-w-0">
-                                    <div className="font-bold text-xs text-neutral-950 truncate">{user.name}</div>
-                                    <div className="text-[11px] text-neutral-500 truncate">{user.email}</div>
+                                    <div className="truncate text-xs font-bold text-neutral-950">
+                                        {user.name}
+                                    </div>
+                                    <div className="truncate text-[11px] text-neutral-500">
+                                        {user.email}
+                                    </div>
                                 </div>
                             </div>
-                            <span className="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-neutral-200/80 text-neutral-800">
-                                {user.is_admin ? 'Admin' : user.is_agency ? 'OPD' : 'Masyarakat'}
+                            <span className="shrink-0 rounded-full bg-neutral-200/80 px-2 py-0.5 text-[10px] font-bold text-neutral-800">
+                                {user.is_admin
+                                    ? 'Admin'
+                                    : user.is_agency
+                                      ? 'OPD'
+                                      : 'Masyarakat'}
                             </span>
                         </div>
                     )}
 
                     {/* On-Page Navigation Links */}
                     <div className="space-y-1">
-                        <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                        <div className="px-3 py-1 text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
                             Navigasi Konten
                         </div>
                         {navItems.map((item) => {
-                            const active = isHomePage && activeSection === item.id;
+                            const active =
+                                isHomePage && activeSection === item.id;
                             return (
                                 <a
                                     key={item.id}
-                                    href={isHomePage ? `#${item.id}` : `/#${item.id}`}
+                                    href={
+                                        isHomePage
+                                            ? `#${item.id}`
+                                            : `/#${item.id}`
+                                    }
                                     onClick={(e) => {
                                         setMobileMenuOpen(false);
                                         handleNavClick(e, item.id);
                                     }}
-                                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
+                                    className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-colors ${
                                         active
-                                            ? 'bg-[#10e57a] text-black font-bold'
-                                            : 'text-neutral-700 hover:text-black hover:bg-neutral-100'
+                                            ? 'bg-[#10e57a] font-bold text-black'
+                                            : 'text-neutral-700 hover:bg-neutral-100 hover:text-black'
                                     }`}
                                 >
                                     <span>{item.label}</span>
@@ -409,15 +493,15 @@ export default function Navbar() {
 
                     {/* Role-Specific Navigation Links */}
                     {user?.is_admin && (
-                        <div className="space-y-1 pt-2 border-t border-neutral-100">
-                            <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+                        <div className="space-y-1 border-t border-neutral-100 pt-2">
+                            <div className="flex items-center gap-1.5 px-3 py-1 text-[10px] font-bold tracking-wider text-emerald-800 uppercase">
                                 <LayoutDashboard className="size-3" />
                                 <span>Pusat Kendali Admin</span>
                             </div>
                             <Link
                                 href="/admin/dashboard"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
+                                className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
                             >
                                 <LayoutDashboard className="size-3.5 text-emerald-600" />
                                 <span>Pusat Kendali Admin</span>
@@ -425,7 +509,7 @@ export default function Navbar() {
                             <Link
                                 href="/admin/reports"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
+                                className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
                             >
                                 <Flame className="size-3.5 text-neutral-700" />
                                 <span>Antrean & Laporan Karhutla</span>
@@ -433,7 +517,7 @@ export default function Navbar() {
                             <Link
                                 href="/admin/agencies"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
+                                className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
                             >
                                 <Building2 className="size-3.5 text-neutral-600" />
                                 <span>Instansi & OPD</span>
@@ -441,7 +525,7 @@ export default function Navbar() {
                             <Link
                                 href="/admin/categories"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
+                                className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
                             >
                                 <Tags className="size-3.5 text-neutral-600" />
                                 <span>Kategori Karhutla</span>
@@ -449,7 +533,7 @@ export default function Navbar() {
                             <Link
                                 href="/admin/audit-logs"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
+                                className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
                             >
                                 <History className="size-3.5 text-neutral-600" />
                                 <span>Riwayat Aktivitas</span>
@@ -458,15 +542,15 @@ export default function Navbar() {
                     )}
 
                     {user?.is_agency && (
-                        <div className="space-y-1 pt-2 border-t border-neutral-100">
-                            <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
+                        <div className="space-y-1 border-t border-neutral-100 pt-2">
+                            <div className="flex items-center gap-1.5 px-3 py-1 text-[10px] font-bold tracking-wider text-emerald-800 uppercase">
                                 <Building2 className="size-3" />
                                 <span>Operasional Petugas OPD</span>
                             </div>
                             <Link
                                 href="/opd/dashboard"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
+                                className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
                             >
                                 <LayoutDashboard className="size-3.5 text-emerald-600" />
                                 <span>Beranda OPD</span>
@@ -474,7 +558,7 @@ export default function Navbar() {
                             <Link
                                 href="/opd/tugas"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
+                                className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
                             >
                                 <FileText className="size-3.5 text-neutral-600" />
                                 <span>Daftar Penugasan Lapangan</span>
@@ -484,14 +568,14 @@ export default function Navbar() {
 
                     {/* Citizen & Account Links */}
                     {user ? (
-                        <div className="space-y-1 pt-2 border-t border-neutral-100">
-                            <div className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                        <div className="space-y-1 border-t border-neutral-100 pt-2">
+                            <div className="px-3 py-1 text-[10px] font-bold tracking-wider text-neutral-400 uppercase">
                                 Akun & Pengaturan
                             </div>
                             <Link
                                 href="/laporan-saya"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
+                                className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
                             >
                                 <FileText className="size-3.5 text-neutral-600" />
                                 <span>Laporan Saya</span>
@@ -499,7 +583,7 @@ export default function Navbar() {
                             <Link
                                 href="/settings/profile"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
+                                className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-neutral-800 hover:bg-neutral-100"
                             >
                                 <UserIcon className="size-3.5 text-neutral-600" />
                                 <span>Profil & Keamanan Akun</span>
@@ -508,18 +592,18 @@ export default function Navbar() {
                                 href="/logout"
                                 method="post"
                                 as="button"
-                                className="w-full text-left flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-semibold text-rose-700 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer"
+                                className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-50"
                             >
                                 <LogOut className="size-3.5" />
                                 <span>Keluar dari Akun</span>
                             </Link>
                         </div>
                     ) : (
-                        <div className="space-y-2 pt-3 border-t border-neutral-100">
+                        <div className="space-y-2 border-t border-neutral-100 pt-3">
                             <Link
                                 href="/login"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="w-full py-2.5 px-4 text-xs font-bold text-center text-neutral-900 bg-neutral-100 hover:bg-neutral-200/80 rounded-full flex items-center justify-center gap-2 transition-all duration-200 active:scale-95"
+                                className="flex w-full items-center justify-center gap-2 rounded-full bg-neutral-100 px-4 py-2.5 text-center text-xs font-bold text-neutral-900 transition-all duration-200 hover:bg-neutral-200/80 active:scale-95"
                             >
                                 <LogIn className="size-3.5" />
                                 <span>Masuk</span>
@@ -527,7 +611,7 @@ export default function Navbar() {
                             <Link
                                 href="/register"
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="w-full py-2.5 px-4 text-xs font-bold text-center text-white bg-black hover:bg-neutral-900 rounded-full flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 shadow-xs"
+                                className="flex w-full items-center justify-center gap-2 rounded-full bg-black px-4 py-2.5 text-center text-xs font-bold text-white shadow-xs transition-all duration-200 hover:bg-neutral-900 active:scale-95"
                             >
                                 <PlusCircle className="size-3.5" />
                                 <span>Daftar</span>

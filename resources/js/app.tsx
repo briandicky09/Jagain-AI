@@ -25,7 +25,9 @@ function AppRoot({ children }: { children: ReactNode }) {
 void createInertiaApp({
     title: (title) => {
         if (!title) return appName;
-        return title.toLowerCase().includes(appName.toLowerCase()) ? title : `${title} - ${appName}`;
+        return title.toLowerCase().includes(appName.toLowerCase())
+            ? title
+            : `${title} - ${appName}`;
     },
     layout: (name) => {
         switch (true) {

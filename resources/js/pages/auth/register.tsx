@@ -19,7 +19,7 @@ export default function Register({ passwordRules }: Props) {
             <div className="mb-6">
                 <Link
                     href={home()}
-                    className="inline-block group focus:outline-hidden"
+                    className="group inline-block focus:outline-hidden"
                 >
                     <img
                         src="/images/logo.png"
@@ -32,15 +32,19 @@ export default function Register({ passwordRules }: Props) {
             {/* Title & Subtitle Header */}
             <div className="mb-5">
                 <div className="mb-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 border border-emerald-200/80">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
                         Khusus Warga Pelapor
                     </span>
                 </div>
-                <h1 className="text-2xl sm:text-[28px] font-bold text-gray-900 tracking-tight flex items-center gap-1.5">
-                    Daftar Akun Warga<span className="inline-block hover:rotate-12 transition-transform">👋</span>
+                <h1 className="flex items-center gap-1.5 text-2xl font-bold tracking-tight text-gray-900 sm:text-[28px]">
+                    Daftar Akun Warga
+                    <span className="inline-block transition-transform hover:rotate-12">
+                        👋
+                    </span>
                 </h1>
-                <p className="mt-1 text-sm text-gray-500 font-normal">
-                    Lengkapi data diri untuk mendaftar sebagai warga pemantau karhutla.
+                <p className="mt-1 text-sm font-normal text-gray-500">
+                    Lengkapi data diri untuk mendaftar sebagai warga pemantau
+                    karhutla.
                 </p>
             </div>
 
@@ -50,8 +54,10 @@ export default function Register({ passwordRules }: Props) {
                     <ShieldCheck className="size-4 shrink-0 text-emerald-700" />
                     <span>Pendaftaran Khusus Warga (Masyarakat)</span>
                 </div>
-                <p className="mt-1 text-[11px] leading-relaxed text-emerald-800 pl-6">
-                    Pendaftaran mandiri diperuntukkan bagi warga pelapor. Akun petugas instansi (OPD) dibuat langsung oleh Administrator sistem.
+                <p className="mt-1 pl-6 text-[11px] leading-relaxed text-emerald-800">
+                    Pendaftaran mandiri diperuntukkan bagi warga pelapor. Akun
+                    petugas instansi (OPD) dibuat langsung oleh Administrator
+                    sistem.
                 </p>
             </div>
 
@@ -81,7 +87,7 @@ export default function Register({ passwordRules }: Props) {
                                     tabIndex={1}
                                     autoComplete="name"
                                     placeholder="Budi Santoso"
-                                    className="h-11 sm:h-12 w-full px-4 rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus:bg-white focus:border-[#10e57a] focus:ring-2 focus:ring-[#10e57a]/20 text-sm transition-all outline-hidden text-gray-900 placeholder:text-gray-400 shadow-2xs"
+                                    className="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 shadow-2xs outline-hidden transition-all placeholder:text-gray-400 hover:border-gray-300 focus:border-[#10e57a] focus:bg-white focus:ring-2 focus:ring-[#10e57a]/20 sm:h-12"
                                 />
                                 <InputError message={errors.name} />
                             </div>
@@ -102,7 +108,7 @@ export default function Register({ passwordRules }: Props) {
                                     tabIndex={2}
                                     autoComplete="email"
                                     placeholder="nama@email.com"
-                                    className="h-11 sm:h-12 w-full px-4 rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus:bg-white focus:border-[#10e57a] focus:ring-2 focus:ring-[#10e57a]/20 text-sm transition-all outline-hidden text-gray-900 placeholder:text-gray-400 shadow-2xs"
+                                    className="h-11 w-full rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 shadow-2xs outline-hidden transition-all placeholder:text-gray-400 hover:border-gray-300 focus:border-[#10e57a] focus:bg-white focus:ring-2 focus:ring-[#10e57a]/20 sm:h-12"
                                 />
                                 <InputError message={errors.email} />
                             </div>
@@ -123,7 +129,7 @@ export default function Register({ passwordRules }: Props) {
                                     autoComplete="new-password"
                                     placeholder="Minimal 8 karakter"
                                     passwordrules={passwordRules}
-                                    className="h-11 sm:h-12 px-4 rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus:bg-white focus:border-[#10e57a] focus:ring-2 focus:ring-[#10e57a]/20 text-sm transition-all text-gray-900 placeholder:text-gray-400 shadow-2xs"
+                                    className="h-11 rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 shadow-2xs transition-all placeholder:text-gray-400 hover:border-gray-300 focus:border-[#10e57a] focus:bg-white focus:ring-2 focus:ring-[#10e57a]/20 sm:h-12"
                                 />
                                 <InputError message={errors.password} />
                             </div>
@@ -144,9 +150,11 @@ export default function Register({ passwordRules }: Props) {
                                     autoComplete="new-password"
                                     placeholder="Ulangi kata sandi"
                                     passwordrules={passwordRules}
-                                    className="h-11 sm:h-12 px-4 rounded-xl border border-gray-200 bg-white hover:border-gray-300 focus:bg-white focus:border-[#10e57a] focus:ring-2 focus:ring-[#10e57a]/20 text-sm transition-all text-gray-900 placeholder:text-gray-400 shadow-2xs"
+                                    className="h-11 rounded-xl border border-gray-200 bg-white px-4 text-sm text-gray-900 shadow-2xs transition-all placeholder:text-gray-400 hover:border-gray-300 focus:border-[#10e57a] focus:bg-white focus:ring-2 focus:ring-[#10e57a]/20 sm:h-12"
                                 />
-                                <InputError message={errors.password_confirmation} />
+                                <InputError
+                                    message={errors.password_confirmation}
+                                />
                             </div>
 
                             {/* Action Buttons Row */}
@@ -156,7 +164,7 @@ export default function Register({ passwordRules }: Props) {
                                     tabIndex={5}
                                     disabled={processing}
                                     data-test="register-user-button"
-                                    className="h-11 sm:h-12 rounded-xl bg-gradient-to-r from-[#10e57a] to-[#05d96c] hover:brightness-105 active:scale-[0.99] text-gray-950 font-bold text-sm tracking-normal transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer shadow-xs border-0"
+                                    className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border-0 bg-gradient-to-r from-[#10e57a] to-[#05d96c] text-sm font-bold tracking-normal text-gray-950 shadow-xs transition-all hover:brightness-105 active:scale-[0.99] disabled:opacity-60 sm:h-12"
                                 >
                                     {processing ? (
                                         <Spinner className="size-4 text-gray-950" />
@@ -168,7 +176,7 @@ export default function Register({ passwordRules }: Props) {
                                 <Link
                                     href={login()}
                                     tabIndex={6}
-                                    className="h-11 sm:h-12 rounded-xl border border-gray-300 bg-white hover:bg-gray-50 text-gray-800 font-bold text-sm tracking-normal transition-all flex items-center justify-center text-center shadow-xs active:scale-[0.99]"
+                                    className="flex h-11 items-center justify-center rounded-xl border border-gray-300 bg-white text-center text-sm font-bold tracking-normal text-gray-800 shadow-xs transition-all hover:bg-gray-50 active:scale-[0.99] sm:h-12"
                                 >
                                     Masuk
                                 </Link>

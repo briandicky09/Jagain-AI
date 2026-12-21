@@ -16,7 +16,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
 
     return (
         <SidebarGroup className="px-2 py-0">
-            <SidebarGroupLabel className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80 px-2 mb-1">
+            <SidebarGroupLabel className="mb-1 px-2 text-[11px] font-bold tracking-wider text-muted-foreground/80 uppercase">
                 Menu Utama
             </SidebarGroupLabel>
             <SidebarMenu className="gap-1">
@@ -53,7 +53,9 @@ export function NavMain({ items }: { items: NavItem[] }) {
                                             }`}
                                         />
                                     )}
-                                    <span className="truncate">{item.title}</span>
+                                    <span className="truncate">
+                                        {item.title}
+                                    </span>
                                 </Link>
                             </SidebarMenuButton>
                         </SidebarMenuItem>

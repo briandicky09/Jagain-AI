@@ -3,6 +3,7 @@
 ## 1. Architecture Summary
 
 JAGAIN consists of two independently deployable runtimes:
+
 1. **Laravel 13 + Inertia/React 19 Web Application** (Vercel serverless via `vercel.json` + `api/index.php`, or standard PHP 8.3+ FPM host)
 2. **Python 3.11 FastAPI AI Microservice** (`ai-service/`, containerized via `ai-service/Dockerfile` and `docker-compose.ai.yml`)
 
@@ -25,45 +26,47 @@ openssl rand -hex 32
 
 ### Laravel Production Environment Variables (Vercel / Server)
 
-| Variable | Required Value / Notes |
-|---|---|
-| `APP_ENV` | `production` |
-| `APP_DEBUG` | `false` |
-| `DEV_AUTO_LOGIN` | `false` |
-| `APP_KEY` | Output of `php artisan key:generate --show` (freshly rotated) |
-| `APP_URL` | Canonical HTTPS URL (e.g. `https://jagain.example.org`) |
-| `SESSION_SECURE_COOKIE` | `true` |
-| `SESSION_ENCRYPT` | `true` |
-| `DB_CONNECTION` | `pgsql` |
-| `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSLMODE` | PostgreSQL / Supabase connection credentials (use rotated password) |
-| `AI_SERVICE_ENABLED` | `true` |
-| `AI_SERVICE_URL` | Internal/private TLS URL of the `ai-service` container (never expose unproxied to browsers) |
-| `AI_SERVICE_SECRET` | Identical 32+ char secret from `openssl rand -hex 32` |
+| Variable                                                                        | Required Value / Notes                                                                      |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `APP_ENV`                                                                       | `production`                                                                                |
+| `APP_DEBUG`                                                                     | `false`                                                                                     |
+| `DEV_AUTO_LOGIN`                                                                | `false`                                                                                     |
+| `APP_KEY`                                                                       | Output of `php artisan key:generate --show` (freshly rotated)                               |
+| `APP_URL`                                                                       | Canonical HTTPS URL (e.g. `https://jagain.example.org`)                                     |
+| `SESSION_SECURE_COOKIE`                                                         | `true`                                                                                      |
+| `SESSION_ENCRYPT`                                                               | `true`                                                                                      |
+| `DB_CONNECTION`                                                                 | `pgsql`                                                                                     |
+| `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_SSLMODE` | PostgreSQL / Supabase connection credentials (use rotated password)                         |
+| `AI_SERVICE_ENABLED`                                                            | `true`                                                                                      |
+| `AI_SERVICE_URL`                                                                | Internal/private TLS URL of the `ai-service` container (never expose unproxied to browsers) |
+| `AI_SERVICE_SECRET`                                                             | Identical 32+ char secret from `openssl rand -hex 32`                                       |
 
 ### FastAPI AI Service Environment Variables (`ai-service/.env` / Container Env)
 
-| Variable | Required Value / Notes |
-|---|---|
-| `AI_ENV` | `production` |
-| `AI_LOG_LEVEL` | `INFO` |
-| `AI_SERVICE_SECRET` | Identical 32+ char secret (startup refuses default or `<32` char secrets when `AI_ENV=production`) |
-| `AI_EMBEDDING_BACKEND` | `sentence_transformer` |
-| `AI_VISION_BACKEND` | `clip` (or `siglip`) |
-| `AI_PRELOAD_MODELS` | `true` |
-| `AI_MAX_IMAGE_BYTES` | `5242880` (5 MB) |
-| `AI_MAX_REQUEST_BYTES` | `10485760` (10 MB) |
-| `AI_RATE_LIMIT_PER_MINUTE` | `120` |
+| Variable                   | Required Value / Notes                                                                             |
+| -------------------------- | -------------------------------------------------------------------------------------------------- |
+| `AI_ENV`                   | `production`                                                                                       |
+| `AI_LOG_LEVEL`             | `INFO`                                                                                             |
+| `AI_SERVICE_SECRET`        | Identical 32+ char secret (startup refuses default or `<32` char secrets when `AI_ENV=production`) |
+| `AI_EMBEDDING_BACKEND`     | `sentence_transformer`                                                                             |
+| `AI_VISION_BACKEND`        | `clip` (or `siglip`)                                                                               |
+| `AI_PRELOAD_MODELS`        | `true`                                                                                             |
+| `AI_MAX_IMAGE_BYTES`       | `5242880` (5 MB)                                                                                   |
+| `AI_MAX_REQUEST_BYTES`     | `10485760` (10 MB)                                                                                 |
+| `AI_RATE_LIMIT_PER_MINUTE` | `120`                                                                                              |
 
 ---
 
 ## 3. Deploying the AI Microservice with Docker
 
 ### Host Requirements
+
 - **CPU:** >= 2 vCPU
 - **RAM:** >= 2 GB (for CPU PyTorch + `paraphrase-multilingual-MiniLM-L12-v2` + `openai/clip-vit-base-patch32`)
 - **Storage:** Persistent volume for Hugging Face model cache (`ai_hf_cache:/app/.cache/huggingface`)
 
 ### Security Hardening Included in `ai-service/Dockerfile` & `docker-compose.ai.yml`
+
 - Multi-stage build using `ai-service/requirements-prod.txt` (excludes `pytest`/`ruff`) and `ai-service/.dockerignore` (excludes `.env*`, `.venv`, tests).
 - Runs as non-root `appuser` (`uid 10001`).
 - Read-only root filesystem (`read_only: true`) with ephemeral `/tmp` tmpfs, `no-new-privileges:true`, `cap_drop: [ALL]`, and `pids_limit: 256`.
@@ -89,20 +92,20 @@ docker compose -f docker-compose.ai.yml logs -f ai-service
 ## 4. Deploying the Laravel Application
 
 1. Patch PHP dependency advisories in an online CI/build environment and run tests:
-   ```bash
-   composer update --with-dependencies
-   composer audit
-   php artisan test
-   ```
+    ```bash
+    composer update --with-dependencies
+    composer audit
+    php artisan test
+    ```
 2. Build production frontend assets:
-   ```bash
-   npm ci --omit=dev
-   npm run build
-   ```
+    ```bash
+    npm ci --omit=dev
+    npm run build
+    ```
 3. Run database migrations against PostgreSQL:
-   ```bash
-   php artisan migrate --force
-   ```
+    ```bash
+    php artisan migrate --force
+    ```
 4. For Vercel deployments, configure all secrets in the Vercel Project Environment Variables UI and deploy (`vercel --prod`). Never store database credentials or `APP_KEY` in `vercel.json`.
 
 ---
