@@ -213,7 +213,7 @@ class ReportController extends Controller
                     'reason' => $history->reason,
                     'note' => $history->note,
                     'actor_name' => $history->actor !== null ? $history->actor->name : 'Sistem',
-                    'created_at' => $history->created_at?->toISOString() ?? now()->toISOString(),
+                    'created_at' => $history->created_at->toISOString(),
                 ]),
             ],
         ]);

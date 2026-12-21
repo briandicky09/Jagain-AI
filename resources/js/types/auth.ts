@@ -3,7 +3,7 @@ export type User = {
     name: string;
     email: string;
     avatar?: string;
-    role?: 'ADMIN' | 'AGENCY' | 'COMMUNITY' | string;
+    role?: 'ADMIN' | 'AGENCY' | 'COMMUNITY' | (string & {});
     role_label?: string;
     phone?: string | null;
     is_admin?: boolean;

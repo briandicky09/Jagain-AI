@@ -3,7 +3,6 @@ import type { ReportStatus } from './report';
 
 export type { ReportStatus };
 
-
 export type AssignmentStatus =
     | 'ASSIGNED'
     | 'RECEIVED_BY_AGENCY'

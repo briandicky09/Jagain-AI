@@ -24,6 +24,7 @@ use Illuminate\Support\Carbon;
  * @property array<string, mixed>|null $raw_metadata
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
+ * @property-read DataSource|null $dataSource
  */
 class ExternalObservation extends Model
 {

@@ -1,40 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
-    Activity,
     AlertCircle,
     ArrowUpRight,
-    BarChart3,
-    Building2,
     Calendar,
     CheckCircle2,
     ChevronDown,
     Clock,
-    Compass,
-    Download,
-    Droplets,
-    Eye,
-    FileText,
-    Filter,
     Flame,
-    Globe,
-    History,
-    Info,
-    Layers,
     MapPin,
     Maximize2,
-    PieChart,
-    Plus,
     Search,
     Send,
-    Shield,
-    ShieldAlert,
-    ShieldCheck,
-    Sparkles,
-    TreePine,
-    Trees,
-    TrendingUp,
-    Users,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/reports/status-badge';
@@ -44,15 +21,11 @@ import KarhutlaMap, {
 } from '@/components/karhutla-map';
 import {
     Banner,
-    BannerIcon,
     BannerTitle,
     BannerAction,
     BannerClose,
 } from '@/components/kibo-ui/banner';
-import { dashboard as adminDashboard } from '@/routes/admin';
 import { index as agenciesIndex } from '@/routes/admin/agencies';
-import { index as auditLogsIndex } from '@/routes/admin/audit-logs';
-import { index as categoriesIndex } from '@/routes/admin/categories';
 import {
     index as reportsIndex,
     show as reportShow,
@@ -151,10 +124,7 @@ type DashboardProps = {
 
 export default function AdminDashboard({
     statusCounts,
-    priorityQueue = [],
-    recentAuditLogs = [],
-    activeAssignments = [],
-    agencyStats = [],
+    priorityQueue,
     mapReports = [],
     mapObservations = [],
     forestryMetrics,
@@ -163,9 +133,7 @@ export default function AdminDashboard({
     const flash = (page.props as any).flash;
 
     const [period, setPeriod] = useState<'bulan' | 'minggu' | 'tahun'>('bulan');
-    const [chartMode, setChartMode] = useState<'monthly' | 'yearly'>('monthly');
     const [searchQuery, setSearchQuery] = useState('');
-    const [activeBar, setActiveBar] = useState<number>(6); // Default July (index 6)
 
     // Forestry Geospatial & Analytics State
     const [selectedForestProvince, setSelectedForestProvince] =
@@ -380,17 +348,6 @@ export default function AdminDashboard({
                 .includes(searchQuery.toLowerCase())
         );
     });
-
-    // Sample data for monthly chart
-    const monthlyData = [
-        { month: 'Jan', count: 18, resolved: 14, height: '36%' },
-        { month: 'Feb', count: 24, resolved: 20, height: '48%' },
-        { month: 'Mar', count: 42, resolved: 36, height: '78%' },
-        { month: 'Apr', count: 28, resolved: 26, height: '54%' },
-        { month: 'Mei', count: 32, resolved: 29, height: '62%' },
-        { month: 'Jun', count: 35, resolved: 31, height: '68%' },
-        { month: 'Jul', count: 38, resolved: 32, height: '74%' },
-    ];
 
     // Dummy reports categorized by severity: BERAT (Red), SEDANG (Orange), RINGAN (Yellow)
     const defaultMapReports: MapReport[] = [
@@ -726,9 +683,10 @@ export default function AdminDashboard({
                                         </BannerTitle>
                                         <p className="text-xs text-neutral-500 sm:text-[13px]">
                                             {statusCounts.submitted} laporan
-                                            baru &amp; {statusCounts.under_review}{' '}
-                                            sedang diperiksa untuk validasi lokasi
-                                            dan penugasan OPD.
+                                            baru &amp;{' '}
+                                            {statusCounts.under_review} sedang
+                                            diperiksa untuk validasi lokasi dan
+                                            penugasan OPD.
                                         </p>
                                     </div>
                                 </div>
@@ -1841,7 +1799,10 @@ export default function AdminDashboard({
                                                     />
                                                 </div>
                                                 <Link
-                                                    href={reportShow(report.id).url}
+                                                    href={
+                                                        reportShow(report.id)
+                                                            .url
+                                                    }
                                                     className="block text-sm font-bold text-neutral-900 hover:text-[#0c4e33]"
                                                 >
                                                     {report.title.replace(
@@ -1859,7 +1820,9 @@ export default function AdminDashboard({
                                                 </div>
                                                 <div className="flex items-center justify-between border-t border-neutral-200/70 pt-2">
                                                     <span className="font-mono text-[11px] text-neutral-500">
-                                                        {formatDate(report.created_at)}
+                                                        {formatDate(
+                                                            report.created_at,
+                                                        )}
                                                     </span>
                                                     <Button
                                                         asChild
@@ -1867,7 +1830,13 @@ export default function AdminDashboard({
                                                         variant="outline"
                                                         className="h-8 rounded-lg border-emerald-200 px-3 text-xs font-semibold text-[#0c4e33]"
                                                     >
-                                                        <Link href={reportShow(report.id).url}>
+                                                        <Link
+                                                            href={
+                                                                reportShow(
+                                                                    report.id,
+                                                                ).url
+                                                            }
+                                                        >
                                                             Tinjau
                                                         </Link>
                                                     </Button>
@@ -1915,7 +1884,7 @@ export default function AdminDashboard({
                                                     >
                                                         <td className="px-2.5 py-3.5 text-left break-words">
                                                             <div className="flex items-start gap-2.5 text-left">
-                                                                <div className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-emerald-200/60 bg-emerald-50 text-emerald-800 mt-0.5">
+                                                                <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl border border-emerald-200/60 bg-emerald-50 text-emerald-800">
                                                                     <Flame className="size-4" />
                                                                 </div>
                                                                 <div className="min-w-0">
@@ -1923,7 +1892,8 @@ export default function AdminDashboard({
                                                                         href={
                                                                             reportShow(
                                                                                 report.id,
-                                                                            ).url
+                                                                            )
+                                                                                .url
                                                                         }
                                                                         className="block leading-snug font-bold text-neutral-900 transition-colors hover:text-[#0c4e33]"
                                                                     >
@@ -1946,12 +1916,12 @@ export default function AdminDashboard({
                                                                 {code}
                                                             </span>
                                                         </td>
-                                                        <td className="px-2.5 py-3.5 text-center text-neutral-500 leading-snug">
+                                                        <td className="px-2.5 py-3.5 text-center leading-snug text-neutral-500">
                                                             {formatDate(
                                                                 report.created_at,
                                                             )}
                                                         </td>
-                                                        <td className="px-2.5 py-3.5 text-left text-neutral-700 break-words">
+                                                        <td className="px-2.5 py-3.5 text-left break-words text-neutral-700">
                                                             <div className="flex items-start gap-1.5 text-left leading-snug">
                                                                 <MapPin className="mt-0.5 size-3.5 shrink-0 text-emerald-700" />
                                                                 <span className="text-xs">
@@ -1983,7 +1953,8 @@ export default function AdminDashboard({
                                                                         href={
                                                                             reportShow(
                                                                                 report.id,
-                                                                            ).url
+                                                                            )
+                                                                                .url
                                                                         }
                                                                     >
                                                                         Tinjau

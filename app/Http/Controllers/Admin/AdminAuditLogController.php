@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\ReportStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Agency;
 use App\Models\Assignment;
@@ -10,6 +11,7 @@ use App\Models\Category;
 use App\Models\OperationalUpdate;
 use App\Models\Report;
 use App\Models\User;
+use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Inertia\Inertia;
@@ -301,7 +303,9 @@ class AdminAuditLogController extends Controller
                             'name' => "Laporan: {$report->tracking_code}",
                             'subtext' => $report->title,
                             'url' => route('admin.reports.show', $report->id),
-                            'badge' => $report->report_status?->label() ?? (string) $report->report_status,
+                            'badge' => $report->report_status instanceof ReportStatus
+                                ? $report->report_status->label()
+                                : (ReportStatus::tryFrom((string) $report->report_status)?->label() ?? (string) $report->report_status),
                         ];
                     } else {
                         $entitySummary = [
@@ -314,9 +318,9 @@ class AdminAuditLogController extends Controller
                 } elseif ($log->entity_type === 'Assignment') {
                     $assignment = $assignmentsMap->get($log->entity_id);
                     if ($assignment) {
-                        $agencyName = $assignment->agency?->name ?? 'Instansi OPD';
-                        $reportCode = $assignment->report?->tracking_code ?? "Laporan #{$assignment->report_id}";
-                        $reportTitle = $assignment->report?->title ?? '';
+                        $agencyName = $assignment->agency->name;
+                        $reportCode = $assignment->report->tracking_code;
+                        $reportTitle = $assignment->report->title;
                         $entitySummary = [
                             'name' => "Penugasan: {$agencyName}",
                             'subtext' => $reportTitle ? "{$reportCode} • {$reportTitle}" : $reportCode,
@@ -335,9 +339,9 @@ class AdminAuditLogController extends Controller
                 } elseif ($log->entity_type === 'OperationalUpdate') {
                     $opUpdate = $operationalUpdatesMap->get($log->entity_id);
                     if ($opUpdate && $opUpdate->assignment) {
-                        $agencyName = $opUpdate->assignment->agency?->name ?? 'Petugas Lapangan';
-                        $reportCode = $opUpdate->assignment->report?->tracking_code ?? "Laporan #{$opUpdate->assignment->report_id}";
-                        $reportTitle = $opUpdate->assignment->report?->title ?? '';
+                        $agencyName = $opUpdate->assignment->agency->name;
+                        $reportCode = $opUpdate->assignment->report->tracking_code;
+                        $reportTitle = $opUpdate->assignment->report->title;
                         $entitySummary = [
                             'name' => "Giat Lapangan: {$agencyName}",
                             'subtext' => $reportTitle ? "{$reportCode} • {$reportTitle}" : $reportCode,
@@ -354,29 +358,29 @@ class AdminAuditLogController extends Controller
                     }
                 } elseif ($log->entity_type === 'User') {
                     $userObj = $usersMap->get($log->entity_id);
-                    $agencyName = $userObj?->agencyMemberships?->first()?->agency?->name
+                    $agencyName = $userObj->agencyMemberships->first()?->agency->name
                         ?? $log->after_snapshot['agency_name']
                         ?? null;
-                    $userName = $userObj?->name ?? $log->after_snapshot['name'] ?? 'Petugas';
+                    $userName = $userObj->name ?? $log->after_snapshot['name'] ?? 'Petugas';
                     $entitySummary = [
                         'name' => "Akun: {$userName}",
-                        'subtext' => $agencyName ? "Petugas {$agencyName}" : ($userObj?->email ?? $log->after_snapshot['email'] ?? 'Pengguna Sistem'),
+                        'subtext' => $agencyName ? "Petugas {$agencyName}" : ($userObj->email ?? $log->after_snapshot['email'] ?? 'Pengguna Sistem'),
                         'url' => route('admin.agencies.index'),
                         'badge' => 'AKUN OPD',
                     ];
                 } elseif ($log->entity_type === 'Agency') {
                     $agency = $agenciesMap->get($log->entity_id);
                     $entitySummary = [
-                        'name' => $agency?->name ?? 'Instansi OPD',
-                        'subtext' => $agency?->jurisdiction ?? 'Wilayah Tugas Daerah',
+                        'name' => $agency->name ?? 'Instansi OPD',
+                        'subtext' => $agency->jurisdiction ?? 'Wilayah Tugas Daerah',
                         'url' => route('admin.agencies.index'),
                         'badge' => 'OPD',
                     ];
                 } elseif ($log->entity_type === 'Category') {
                     $category = $categoriesMap->get($log->entity_id);
                     $entitySummary = [
-                        'name' => $category?->name ?? 'Kategori Karhutla',
-                        'subtext' => $category?->slug ?? 'Tipe Kawasan',
+                        'name' => $category->name ?? 'Kategori Karhutla',
+                        'subtext' => $category->slug ?? 'Tipe Kawasan',
                         'url' => route('admin.categories.index'),
                         'badge' => 'KATEGORI',
                     ];
@@ -443,17 +447,19 @@ class AdminAuditLogController extends Controller
                     },
                     'entity_id' => $log->entity_id,
                     'entity_summary' => $entitySummary,
-                    'actor_name' => $log->actor?->name ?? 'Sistem Otomatis',
-                    'actor_role' => $log->actor?->role ?? 'SYSTEM',
+                    'actor_name' => $log->actor->name ?? 'Sistem Otomatis',
+                    'actor_role' => $log->actor->role ?? 'SYSTEM',
                     'actor_email' => $log->actor?->email,
                     'reason' => $humanReason,
                     'raw_reason' => $log->reason,
                     'before_snapshot' => $this->humanizeSnapshot($log->before_snapshot),
                     'after_snapshot' => $this->humanizeSnapshot($log->after_snapshot),
                     'has_snapshot' => $hasSnapshot,
-                    'created_at' => $log->created_at?->toIso8601String(),
-                    'created_at_formatted' => $log->created_at?->translatedFormat('d M Y, H.i.s').' WIB',
-                    'created_at_human' => $log->created_at?->locale('id')->diffForHumans(),
+                    'created_at' => $log->created_at->toIso8601String(),
+                    'created_at_formatted' => $log->created_at->translatedFormat('d M Y, H.i.s').' WIB',
+                    'created_at_human' => ($localized = $log->created_at->locale('id')) instanceof CarbonInterface
+                        ? $localized->diffForHumans()
+                        : $log->created_at->diffForHumans(),
                 ];
             })
         );
@@ -577,6 +583,9 @@ class AdminAuditLogController extends Controller
     /**
      * Transform raw database snapshots into clean, human-readable Indonesian key-values.
      * Strips away unnecessary developer metadata (IDs, lock versions, tokens).
+     *
+     * @param  array<string, mixed>|null  $snapshot
+     * @return array<string, mixed>|null
      */
     private function humanizeSnapshot(?array $snapshot): ?array
     {

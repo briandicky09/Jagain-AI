@@ -11,13 +11,19 @@ import {
 import type { AssignmentStatus, ReportStatus } from '@/types';
 
 type StatusBadgeProps = {
-    status: ReportStatus | AssignmentStatus | string;
+    status: ReportStatus | AssignmentStatus | (string & {});
     className?: string;
 };
 
 const statusConfig: Record<
     string,
-    { label: string; bg: string; text: string; border: string; icon: typeof Clock }
+    {
+        label: string;
+        bg: string;
+        text: string;
+        border: string;
+        icon: typeof Clock;
+    }
 > = {
     // Report statuses
     SUBMITTED: {

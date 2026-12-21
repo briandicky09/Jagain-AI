@@ -7,46 +7,64 @@ interface ForestBreezeBackdropProps {
 
 /**
  * ForestBreezeBackdrop
- * 
+ *
  * Handcrafted pure vector SVG Kalimantan rainforest trees for the Hero section:
  * - Left Tree: Pohon Beringin/Gaharu Kalimantan (shorter, layered horizontal foliage tiers, buttress roots & hanging lianas).
  * - Right Tree: Pohon Tualang / Kayu Raja (much taller emergent giant with towering slender trunk & high majestic umbrella canopy).
  * - Organic wind breeze animations with floating leaf drift.
  */
-export default function ForestBreezeBackdrop({ className = '' }: ForestBreezeBackdropProps) {
+export default function ForestBreezeBackdrop({
+    className = '',
+}: ForestBreezeBackdropProps) {
     return (
         <div
-            className={`absolute inset-0 pointer-events-none select-none overflow-hidden z-0 ${className}`}
+            className={`pointer-events-none absolute inset-0 z-0 overflow-hidden select-none ${className}`}
             aria-hidden="true"
         >
             {/* =========================================================================
                 LEFT TREE: POHON BERINGIN / GAHARU RIMBUN (LEBIH RENDAH & MELEBAR)
                 Stature: ~60-65% height, layered horizontal shelves, buttress root base, hanging vines
                 ========================================================================= */}
-            <div
-                className="absolute left-0 bottom-0 h-[68%] max-h-[540px] sm:max-h-[580px] w-[150px] sm:w-[210px] md:w-[280px] lg:w-[350px] xl:w-[400px] opacity-90 transition-opacity duration-300"
-            >
+            <div className="absolute bottom-0 left-0 h-[68%] max-h-[540px] w-[150px] opacity-90 transition-opacity duration-300 sm:max-h-[580px] sm:w-[210px] md:w-[280px] lg:w-[350px] xl:w-[400px]">
                 <svg
                     viewBox="0 0 380 500"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    className="w-full h-full"
+                    className="h-full w-full"
                     preserveAspectRatio="xMinYMax meet"
                 >
                     <defs>
-                        <linearGradient id="banyanTrunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <linearGradient
+                            id="banyanTrunkGrad"
+                            x1="0%"
+                            y1="0%"
+                            x2="100%"
+                            y2="0%"
+                        >
                             <stop offset="0%" stopColor="#01240f" />
                             <stop offset="50%" stopColor="#03481f" />
                             <stop offset="100%" stopColor="#01240f" />
                         </linearGradient>
 
-                        <linearGradient id="leafShelfGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient
+                            id="leafShelfGrad1"
+                            x1="0%"
+                            y1="0%"
+                            x2="100%"
+                            y2="100%"
+                        >
                             <stop offset="0%" stopColor="#045624" />
                             <stop offset="70%" stopColor="#023717" />
                             <stop offset="100%" stopColor="#01210d" />
                         </linearGradient>
 
-                        <linearGradient id="leafShelfGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <linearGradient
+                            id="leafShelfGrad2"
+                            x1="0%"
+                            y1="0%"
+                            x2="100%"
+                            y2="100%"
+                        >
                             <stop offset="0%" stopColor="#067032" />
                             <stop offset="60%" stopColor="#03461e" />
                             <stop offset="100%" stopColor="#01240f" />
@@ -158,9 +176,30 @@ export default function ForestBreezeBackdrop({ className = '' }: ForestBreezeBac
                                 opacity="0.45"
                             />
                             {/* Botanical leaf lobes */}
-                            <ellipse cx="170" cy="70" rx="22" ry="14" fill="#03451e" transform="rotate(-12 170 70)" />
-                            <ellipse cx="230" cy="65" rx="26" ry="16" fill="#03451e" transform="rotate(8 230 65)" />
-                            <ellipse cx="290" cy="85" rx="24" ry="15" fill="#03451e" transform="rotate(22 290 85)" />
+                            <ellipse
+                                cx="170"
+                                cy="70"
+                                rx="22"
+                                ry="14"
+                                fill="#03451e"
+                                transform="rotate(-12 170 70)"
+                            />
+                            <ellipse
+                                cx="230"
+                                cy="65"
+                                rx="26"
+                                ry="16"
+                                fill="#03451e"
+                                transform="rotate(8 230 65)"
+                            />
+                            <ellipse
+                                cx="290"
+                                cy="85"
+                                rx="24"
+                                ry="15"
+                                fill="#03451e"
+                                transform="rotate(22 290 85)"
+                            />
                         </g>
 
                         {/* Dangling Aerial Vine Lianas (Akar Gantung Berayun) */}
@@ -172,9 +211,30 @@ export default function ForestBreezeBackdrop({ className = '' }: ForestBreezeBac
                                 strokeLinecap="round"
                                 fill="none"
                             />
-                            <ellipse cx="140" cy="210" rx="4" ry="7" fill="#088440" transform="rotate(-20 140 210)" />
-                            <ellipse cx="152" cy="285" rx="4" ry="7" fill="#088440" transform="rotate(25 152 285)" />
-                            <ellipse cx="146" cy="360" rx="3.5" ry="6" fill="#088440" transform="rotate(-15 146 360)" />
+                            <ellipse
+                                cx="140"
+                                cy="210"
+                                rx="4"
+                                ry="7"
+                                fill="#088440"
+                                transform="rotate(-20 140 210)"
+                            />
+                            <ellipse
+                                cx="152"
+                                cy="285"
+                                rx="4"
+                                ry="7"
+                                fill="#088440"
+                                transform="rotate(25 152 285)"
+                            />
+                            <ellipse
+                                cx="146"
+                                cy="360"
+                                rx="3.5"
+                                ry="6"
+                                fill="#088440"
+                                transform="rotate(-15 146 360)"
+                            />
                         </g>
 
                         <g className="animate-vine-2 origin-[220px_130px]">
@@ -185,9 +245,30 @@ export default function ForestBreezeBackdrop({ className = '' }: ForestBreezeBac
                                 strokeLinecap="round"
                                 fill="none"
                             />
-                            <ellipse cx="212" cy="190" rx="3.5" ry="6.5" fill="#067838" transform="rotate(18 212 190)" />
-                            <ellipse cx="222" cy="270" rx="3.5" ry="6.5" fill="#067838" transform="rotate(-25 222 270)" />
-                            <ellipse cx="208" cy="350" rx="3" ry="5.5" fill="#067838" transform="rotate(15 208 350)" />
+                            <ellipse
+                                cx="212"
+                                cy="190"
+                                rx="3.5"
+                                ry="6.5"
+                                fill="#067838"
+                                transform="rotate(18 212 190)"
+                            />
+                            <ellipse
+                                cx="222"
+                                cy="270"
+                                rx="3.5"
+                                ry="6.5"
+                                fill="#067838"
+                                transform="rotate(-25 222 270)"
+                            />
+                            <ellipse
+                                cx="208"
+                                cy="350"
+                                rx="3"
+                                ry="5.5"
+                                fill="#067838"
+                                transform="rotate(15 208 350)"
+                            />
                         </g>
 
                         {/* Undergrowth Wild Ferns (Pakis Sarang Burung / Paku Harimau) */}
@@ -218,24 +299,34 @@ export default function ForestBreezeBackdrop({ className = '' }: ForestBreezeBac
                 RIGHT TREE: POHON TUALANG / KAYU RAJA (LEBIH TINGGI MENJULANG TINGGI)
                 Stature: ~95% height, massive emergent columnar trunk, high umbrella canopy in the sky
                 ========================================================================= */}
-            <div
-                className="absolute right-0 bottom-0 h-[96%] max-h-[750px] sm:max-h-[840px] lg:max-h-[920px] w-[160px] sm:w-[230px] md:w-[310px] lg:w-[390px] xl:w-[450px] opacity-92 transition-opacity duration-300"
-            >
+            <div className="absolute right-0 bottom-0 h-[96%] max-h-[750px] w-[160px] opacity-92 transition-opacity duration-300 sm:max-h-[840px] sm:w-[230px] md:w-[310px] lg:max-h-[920px] lg:w-[390px] xl:w-[450px]">
                 <svg
                     viewBox="0 0 420 700"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    className="w-full h-full"
+                    className="h-full w-full"
                     preserveAspectRatio="xMaxYMax meet"
                 >
                     <defs>
-                        <linearGradient id="tualangTrunkGrad" x1="100%" y1="0%" x2="0%" y2="0%">
+                        <linearGradient
+                            id="tualangTrunkGrad"
+                            x1="100%"
+                            y1="0%"
+                            x2="0%"
+                            y2="0%"
+                        >
                             <stop offset="0%" stopColor="#01230e" />
                             <stop offset="45%" stopColor="#03481f" />
                             <stop offset="100%" stopColor="#01230e" />
                         </linearGradient>
 
-                        <linearGradient id="tualangCanopyGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                        <linearGradient
+                            id="tualangCanopyGrad"
+                            x1="50%"
+                            y1="0%"
+                            x2="50%"
+                            y2="100%"
+                        >
                             <stop offset="0%" stopColor="#067838" />
                             <stop offset="50%" stopColor="#034a20" />
                             <stop offset="100%" stopColor="#01240e" />
@@ -343,10 +434,38 @@ export default function ForestBreezeBackdrop({ className = '' }: ForestBreezeBac
                             />
 
                             {/* Foliage lobes */}
-                            <ellipse cx="230" cy="45" rx="36" ry="20" fill="#023415" transform="rotate(-6 230 45)" />
-                            <ellipse cx="140" cy="65" rx="32" ry="18" fill="#023415" transform="rotate(-16 140 65)" />
-                            <ellipse cx="295" cy="55" rx="34" ry="19" fill="#023415" transform="rotate(12 295 55)" />
-                            <ellipse cx="80" cy="90" rx="26" ry="16" fill="#023415" transform="rotate(-24 80 90)" />
+                            <ellipse
+                                cx="230"
+                                cy="45"
+                                rx="36"
+                                ry="20"
+                                fill="#023415"
+                                transform="rotate(-6 230 45)"
+                            />
+                            <ellipse
+                                cx="140"
+                                cy="65"
+                                rx="32"
+                                ry="18"
+                                fill="#023415"
+                                transform="rotate(-16 140 65)"
+                            />
+                            <ellipse
+                                cx="295"
+                                cy="55"
+                                rx="34"
+                                ry="19"
+                                fill="#023415"
+                                transform="rotate(12 295 55)"
+                            />
+                            <ellipse
+                                cx="80"
+                                cy="90"
+                                rx="26"
+                                ry="16"
+                                fill="#023415"
+                                transform="rotate(-24 80 90)"
+                            />
                         </g>
 
                         {/* Companion Rainforest Sapling at Base (Anakan Pohon Hutan) */}
@@ -393,26 +512,48 @@ export default function ForestBreezeBackdrop({ className = '' }: ForestBreezeBac
             {/* =========================================================================
                 FLOATING WIND DRIFT PARTICLES (Canopy Leaves in Breeze)
                 ========================================================================= */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                <div className="absolute left-[6%] top-[22%] animate-floating-leaf-1">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="rotate-12">
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+                <div className="animate-floating-leaf-1 absolute top-[22%] left-[6%]">
+                    <svg
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="rotate-12"
+                    >
                         <path
                             d="M3 12C7 6 17 4 21 3C20 7 18 17 12 21C6 17 4 7 3 12Z"
                             fill="#023a17"
                             opacity="0.75"
                         />
-                        <path d="M3 12C12 12 18 6 21 3" stroke="#10e57a" strokeWidth="1" opacity="0.45" />
+                        <path
+                            d="M3 12C12 12 18 6 21 3"
+                            stroke="#10e57a"
+                            strokeWidth="1"
+                            opacity="0.45"
+                        />
                     </svg>
                 </div>
 
-                <div className="absolute right-[8%] top-[15%] animate-floating-leaf-2">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="rotate-45">
+                <div className="animate-floating-leaf-2 absolute top-[15%] right-[8%]">
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="rotate-45"
+                    >
                         <path
                             d="M3 12C7 6 17 4 21 3C20 7 18 17 12 21C6 17 4 7 3 12Z"
                             fill="#03481f"
                             opacity="0.75"
                         />
-                        <path d="M3 12C12 12 18 6 21 3" stroke="#10e57a" strokeWidth="0.9" opacity="0.4" />
+                        <path
+                            d="M3 12C12 12 18 6 21 3"
+                            stroke="#10e57a"
+                            strokeWidth="0.9"
+                            opacity="0.4"
+                        />
                     </svg>
                 </div>
             </div>

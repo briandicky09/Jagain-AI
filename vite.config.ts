@@ -63,9 +63,17 @@ export default defineConfig({
         htmlWhitespaceSensitivity: 'css',
         ignorePatterns: [
             '.github/**',
+            'ai-service/**',
+            'bootstrap/ssr/**',
             'composer.json',
+            'node_modules/**',
+            'public/**',
+            'resources/js/actions/**',
             'resources/js/components/ui/*',
+            'resources/js/routes/**',
+            'resources/js/wayfinder/**',
             'resources/views/mail/*',
+            'vendor/**',
         ],
         sortTailwindcss: {
             functions: ['clsx', 'cn', 'cva'],

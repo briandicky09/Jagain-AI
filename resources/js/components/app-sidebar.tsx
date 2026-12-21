@@ -61,7 +61,11 @@ export function AppSidebar() {
                 href: '/admin/categories',
                 icon: Tags,
             },
-            { title: 'Riwayat Aktivitas', href: '/admin/audit-logs', icon: History },
+            {
+                title: 'Riwayat Aktivitas',
+                href: '/admin/audit-logs',
+                icon: History,
+            },
             { title: 'Peta Karhutla', href: '/admin/map', icon: Map },
         );
     } else if (isAgency) {
@@ -97,7 +101,11 @@ export function AppSidebar() {
     }
 
     const footerNavItems: NavItem[] = [
-        { title: 'Panduan Keselamatan', href: '/panduan-keselamatan', icon: FileText },
+        {
+            title: 'Panduan Keselamatan',
+            href: '/panduan-keselamatan',
+            icon: FileText,
+        },
         { title: 'Peta Publik', href: '/peta', icon: Map },
         { title: 'Transparansi', href: '/tentang-kami', icon: ShieldCheck },
     ];

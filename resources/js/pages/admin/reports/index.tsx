@@ -1,22 +1,15 @@
 import { Head, Link, router } from '@inertiajs/react';
-import {
-    Download,
-    FileText,
-    Filter,
-    MapPin,
-    RotateCcw,
-    Search,
-    Shield,
-} from 'lucide-react';
+import { Download, FileText, MapPin, RotateCcw, Search } from 'lucide-react';
 import { useState } from 'react';
 import { EmptyState } from '@/components/jagain/empty-state';
 import { FlashMessage } from '@/components/jagain/flash-message';
 import { StatusBadge } from '@/components/jagain/status-badge';
-import { dashboard as adminDashboard } from '@/routes/admin';
-
 import { reports as reportsExport } from '@/routes/admin/exports';
-import { index as reportsIndex, show as reportShow } from '@/routes/admin/reports';
-import type { BreadcrumbItem, Category, PaginatedResponse, Report, ReportStatus } from '@/types';
+import {
+    index as reportsIndex,
+    show as reportShow,
+} from '@/routes/admin/reports';
+import type { Category, PaginatedResponse, Report } from '@/types';
 
 type ReportsIndexProps = {
     reports: PaginatedResponse<Report>;
@@ -56,21 +49,14 @@ export default function ReportsIndex({
     const [search, setSearch] = useState(filters.search ?? '');
     const [status, setStatus] = useState(filters.status ?? '');
     const [categoryId, setCategoryId] = useState<string>(
-        filters.category_id ? String(filters.category_id) : ''
+        filters.category_id ? String(filters.category_id) : '',
     );
 
-    const breadcrumbs: BreadcrumbItem[] = [
-        {
-            title: 'Admin JAGAIN',
-            href: adminDashboard(),
-        },
-        {
-            title: 'Antrean & Laporan Karhutla',
-            href: reportsIndex(),
-        },
-    ];
-
-    const applyFilters = (newStatus?: string, newCategory?: string, newSearch?: string) => {
+    const applyFilters = (
+        newStatus?: string,
+        newCategory?: string,
+        newSearch?: string,
+    ) => {
         const query: Record<string, string | number> = {};
 
         const s = newStatus !== undefined ? newStatus : status;
@@ -81,7 +67,11 @@ export default function ReportsIndex({
         if (c) query.category_id = Number(c);
         if (q) query.search = q;
 
-        router.get(reportsIndex.url({ query }), {}, { preserveState: true, replace: true });
+        router.get(
+            reportsIndex.url({ query }),
+            {},
+            { preserveState: true, replace: true },
+        );
     };
 
     const handleSearchSubmit = (e: React.FormEvent) => {
@@ -121,7 +111,8 @@ export default function ReportsIndex({
                             Antrean & Daftar Laporan Karhutla
                         </h1>
                         <p className="mt-1 text-sm text-[#68716B] dark:text-neutral-400">
-                            Pemeriksaan validitas, permintaan klarifikasi tambahan, dan koordinasi penugasan instansi.
+                            Pemeriksaan validitas, permintaan klarifikasi
+                            tambahan, dan koordinasi penugasan instansi.
                         </p>
                     </div>
 
@@ -144,18 +135,22 @@ export default function ReportsIndex({
                 {/* Status Tab Filter Bar */}
                 <div className="flex gap-2 overflow-x-auto border-b border-[#DDE3DE] pb-2 dark:border-neutral-800">
                     {statusTabs.map((tab) => {
-                        const count =
-                            (!tab.key
-                                ? (statusCounts.all ?? statusCounts.ALL ?? 0)
-                                : (statusCounts[tab.key] !== undefined
-                                    ? statusCounts[tab.key]
-                                    : (tab.subStatuses
-                                        ? tab.subStatuses.reduce((acc, curr) => acc + (statusCounts[curr] ?? 0), 0)
-                                        : 0)));
+                        const count = !tab.key
+                            ? (statusCounts.all ?? statusCounts.ALL ?? 0)
+                            : statusCounts[tab.key] !== undefined
+                              ? statusCounts[tab.key]
+                              : tab.subStatuses
+                                ? tab.subStatuses.reduce(
+                                      (acc, curr) =>
+                                          acc + (statusCounts[curr] ?? 0),
+                                      0,
+                                  )
+                                : 0;
 
                         const isActive = !tab.key
-                            ? (!status || status === 'ALL')
-                            : (status === tab.key || (tab.subStatuses?.includes(status) ?? false));
+                            ? !status || status === 'ALL'
+                            : status === tab.key ||
+                              (tab.subStatuses?.includes(status) ?? false);
 
                         return (
                             <button
@@ -185,7 +180,10 @@ export default function ReportsIndex({
 
                 {/* Search & Category Filter Section */}
                 <div className="flex flex-col gap-3 rounded-xl border border-[#DDE3DE] bg-white p-4 shadow-xs sm:flex-row sm:items-center dark:border-neutral-800 dark:bg-neutral-900">
-                    <form onSubmit={handleSearchSubmit} className="relative flex-1">
+                    <form
+                        onSubmit={handleSearchSubmit}
+                        className="relative flex-1"
+                    >
                         <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#68716B] dark:text-neutral-500" />
                         <input
                             type="text"
@@ -219,7 +217,9 @@ export default function ReportsIndex({
                                 title="Atur ulang filter"
                             >
                                 <RotateCcw className="size-3.5" />
-                                <span className="hidden sm:inline">Atur Ulang</span>
+                                <span className="hidden sm:inline">
+                                    Atur Ulang
+                                </span>
                             </button>
                         )}
                     </div>
@@ -234,7 +234,7 @@ export default function ReportsIndex({
                                 title="Tidak ada laporan yang sesuai kriteria"
                                 description="Ubah kata kunci pencarian atau atur ulang filter untuk menampilkan data lainnya."
                                 action={
-                                    (search || status || categoryId) ? (
+                                    search || status || categoryId ? (
                                         <button
                                             type="button"
                                             onClick={handleReset}
@@ -250,16 +250,46 @@ export default function ReportsIndex({
                     ) : (
                         <>
                             {/* Desktop Table View (>= lg) */}
-                            <div className="hidden lg:block w-full">
+                            <div className="hidden w-full lg:block">
                                 <table className="w-full text-sm">
-                                    <thead className="border-b border-[#DDE3DE] bg-[#F3F7F4] text-xs font-semibold uppercase tracking-wider text-[#343B36] dark:border-neutral-800 dark:bg-neutral-800/60 dark:text-neutral-300">
+                                    <thead className="border-b border-[#DDE3DE] bg-[#F3F7F4] text-xs font-semibold tracking-wider text-[#343B36] uppercase dark:border-neutral-800 dark:bg-neutral-800/60 dark:text-neutral-300">
                                         <tr>
-                                            <th scope="col" className="w-[26%] px-3 py-3.5 text-left">Judul Laporan</th>
-                                            <th scope="col" className="w-[14%] px-3 py-3.5 text-center">Kategori</th>
-                                            <th scope="col" className="w-[23%] px-3 py-3.5 text-left">Lokasi</th>
-                                            <th scope="col" className="w-[13%] px-3 py-3.5 text-center">Status Laporan</th>
-                                            <th scope="col" className="w-[16%] px-3 py-3.5 text-center">Penugasan OPD</th>
-                                            <th scope="col" className="w-[8%] px-3 py-3.5 text-center">Aksi</th>
+                                            <th
+                                                scope="col"
+                                                className="w-[26%] px-3 py-3.5 text-left"
+                                            >
+                                                Judul Laporan
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="w-[14%] px-3 py-3.5 text-center"
+                                            >
+                                                Kategori
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="w-[23%] px-3 py-3.5 text-left"
+                                            >
+                                                Lokasi
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="w-[13%] px-3 py-3.5 text-center"
+                                            >
+                                                Status Laporan
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="w-[16%] px-3 py-3.5 text-center"
+                                            >
+                                                Penugasan OPD
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="w-[8%] px-3 py-3.5 text-center"
+                                            >
+                                                Aksi
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-[#DDE3DE] dark:divide-neutral-800">
@@ -268,63 +298,90 @@ export default function ReportsIndex({
                                                 key={report.id}
                                                 className="transition-colors hover:bg-[#F3F7F4]/40 dark:hover:bg-neutral-800/40"
                                             >
-                                                <td className="px-3 py-4 align-middle text-left break-words">
+                                                <td className="px-3 py-4 text-left align-middle break-words">
                                                     <Link
-                                                        href={reportShow(report.id)}
-                                                        className="text-xs font-bold text-neutral-900 dark:text-neutral-100 hover:text-[#216B49] dark:hover:text-emerald-400 transition-colors leading-snug block"
+                                                        href={reportShow(
+                                                            report.id,
+                                                        )}
+                                                        className="block text-xs leading-snug font-bold text-neutral-900 transition-colors hover:text-[#216B49] dark:text-neutral-100 dark:hover:text-emerald-400"
                                                     >
-                                                        {report.title.replace(/^\[(BERAT|SEDANG|RINGAN)\]\s*/i, '')}
+                                                        {report.title.replace(
+                                                            /^\[(BERAT|SEDANG|RINGAN)\]\s*/i,
+                                                            '',
+                                                        )}
                                                     </Link>
                                                 </td>
 
-                                                <td className="px-3 py-4 align-middle text-center">
-                                                    <span className="inline-block rounded-lg bg-neutral-100 dark:bg-neutral-800 px-2.5 py-1 text-xs font-semibold text-neutral-800 dark:text-neutral-200 leading-snug text-center break-words">
-                                                        {report.category?.name ?? 'Umum'}
+                                                <td className="px-3 py-4 text-center align-middle">
+                                                    <span className="inline-block rounded-lg bg-neutral-100 px-2.5 py-1 text-center text-xs leading-snug font-semibold break-words text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200">
+                                                        {report.category
+                                                            ?.name ?? 'Umum'}
                                                     </span>
                                                 </td>
 
-                                                <td className="px-3 py-4 align-middle text-left break-words">
+                                                <td className="px-3 py-4 text-left align-middle break-words">
                                                     <div className="inline-flex items-start gap-2 text-left">
-                                                        <MapPin className="size-4 shrink-0 text-[#216B49] dark:text-emerald-400 mt-0.5" />
-                                                        <div className="space-y-1 min-w-0">
-                                                            <div className="text-xs font-medium text-[#171C19] dark:text-neutral-200 leading-snug break-words">
-                                                                {report.location_description ?? `${report.latitude}, ${report.longitude}`}
+                                                        <MapPin className="mt-0.5 size-4 shrink-0 text-[#216B49] dark:text-emerald-400" />
+                                                        <div className="min-w-0 space-y-1">
+                                                            <div className="text-xs leading-snug font-medium break-words text-[#171C19] dark:text-neutral-200">
+                                                                {report.location_description ??
+                                                                    `${report.latitude}, ${report.longitude}`}
                                                             </div>
                                                             <div className="font-mono text-[11px] text-neutral-400 dark:text-neutral-500">
-                                                                {report.latitude.toFixed(4)}, {report.longitude.toFixed(4)}
+                                                                {report.latitude.toFixed(
+                                                                    4,
+                                                                )}
+                                                                ,{' '}
+                                                                {report.longitude.toFixed(
+                                                                    4,
+                                                                )}
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </td>
 
-                                                <td className="px-3 py-4 align-middle text-center">
+                                                <td className="px-3 py-4 text-center align-middle">
                                                     <div className="flex justify-center">
-                                                        <StatusBadge status={report.report_status} />
+                                                        <StatusBadge
+                                                            status={
+                                                                report.report_status
+                                                            }
+                                                        />
                                                     </div>
                                                 </td>
 
-                                                <td className="px-3 py-4 align-middle text-center text-xs break-words">
+                                                <td className="px-3 py-4 text-center align-middle text-xs break-words">
                                                     {report.latest_assignment ? (
-                                                        <div className="space-y-1.5 mx-auto flex flex-col items-center">
-                                                            <span className="font-semibold text-[#171C19] dark:text-white leading-snug block">
-                                                                {report.latest_assignment.agency?.name ?? 'Instansi'}
+                                                        <div className="mx-auto flex flex-col items-center space-y-1.5">
+                                                            <span className="block leading-snug font-semibold text-[#171C19] dark:text-white">
+                                                                {report
+                                                                    .latest_assignment
+                                                                    .agency
+                                                                    ?.name ??
+                                                                    'Instansi'}
                                                             </span>
                                                             <StatusBadge
-                                                                status={report.latest_assignment.assignment_status}
-                                                                className="text-[10px] px-2 py-0.5"
+                                                                status={
+                                                                    report
+                                                                        .latest_assignment
+                                                                        .assignment_status
+                                                                }
+                                                                className="px-2 py-0.5 text-[10px]"
                                                             />
                                                         </div>
                                                     ) : (
-                                                        <span className="text-neutral-400 dark:text-neutral-500 italic text-xs leading-normal inline-block">
+                                                        <span className="inline-block text-xs leading-normal text-neutral-400 italic dark:text-neutral-500">
                                                             Belum ditugaskan
                                                         </span>
                                                     )}
                                                 </td>
 
-                                                <td className="px-3 py-4 align-middle text-center whitespace-nowrap">
+                                                <td className="px-3 py-4 text-center align-middle whitespace-nowrap">
                                                     <Link
-                                                        href={reportShow(report.id)}
-                                                        className="inline-flex items-center justify-center rounded-xl bg-[#216B49] px-3 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#174B35] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#216B49]/40"
+                                                        href={reportShow(
+                                                            report.id,
+                                                        )}
+                                                        className="inline-flex items-center justify-center rounded-xl bg-[#216B49] px-3 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#174B35] focus:ring-2 focus:ring-[#216B49]/40 focus:outline-none active:scale-[0.98]"
                                                     >
                                                         <span>Periksa</span>
                                                     </Link>
@@ -336,44 +393,66 @@ export default function ReportsIndex({
                             </div>
 
                             {/* Tablet & Mobile Card List View (< lg) */}
-                            <div className="block lg:hidden divide-y divide-[#DDE3DE] dark:divide-neutral-800">
+                            <div className="block divide-y divide-[#DDE3DE] lg:hidden dark:divide-neutral-800">
                                 {reports.data.map((report) => (
-                                    <div key={report.id} className="p-4 space-y-3">
+                                    <div
+                                        key={report.id}
+                                        className="space-y-3 p-4"
+                                    >
                                         <div className="flex items-center justify-between gap-2">
-                                            <span className="inline-block rounded-lg bg-neutral-100 dark:bg-neutral-800 px-2.5 py-1 text-[11px] font-semibold text-neutral-800 dark:text-neutral-200">
-                                                {report.category?.name ?? 'Umum'}
+                                            <span className="inline-block rounded-lg bg-neutral-100 px-2.5 py-1 text-[11px] font-semibold text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200">
+                                                {report.category?.name ??
+                                                    'Umum'}
                                             </span>
-                                            <StatusBadge status={report.report_status} />
+                                            <StatusBadge
+                                                status={report.report_status}
+                                            />
                                         </div>
 
                                         <div>
                                             <Link
                                                 href={reportShow(report.id)}
-                                                className="text-sm font-bold text-neutral-900 dark:text-white hover:text-[#216B49] transition-colors leading-snug block"
+                                                className="block text-sm leading-snug font-bold text-neutral-900 transition-colors hover:text-[#216B49] dark:text-white"
                                             >
-                                                {report.title.replace(/^\[(BERAT|SEDANG|RINGAN)\]\s*/i, '')}
+                                                {report.title.replace(
+                                                    /^\[(BERAT|SEDANG|RINGAN)\]\s*/i,
+                                                    '',
+                                                )}
                                             </Link>
                                         </div>
 
                                         <div className="flex items-start gap-2 text-xs text-neutral-600 dark:text-neutral-400">
-                                            <MapPin className="size-3.5 text-[#216B49] shrink-0 mt-0.5" />
+                                            <MapPin className="mt-0.5 size-3.5 shrink-0 text-[#216B49]" />
                                             <span className="leading-snug break-words">
-                                                {report.location_description ?? `${report.latitude.toFixed(4)}, ${report.longitude.toFixed(4)}`}
+                                                {report.location_description ??
+                                                    `${report.latitude.toFixed(4)}, ${report.longitude.toFixed(4)}`}
                                             </span>
                                         </div>
 
-                                        <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between gap-2">
+                                        <div className="flex items-center justify-between gap-2 border-t border-neutral-100 pt-2 dark:border-neutral-800">
                                             <div className="text-[11px] text-neutral-500">
-                                                {report.latest_assignment?.agency?.name ? (
-                                                    <span>OPD: <strong className="text-neutral-700 dark:text-neutral-300 font-semibold">{report.latest_assignment.agency.name}</strong></span>
+                                                {report.latest_assignment
+                                                    ?.agency?.name ? (
+                                                    <span>
+                                                        OPD:{' '}
+                                                        <strong className="font-semibold text-neutral-700 dark:text-neutral-300">
+                                                            {
+                                                                report
+                                                                    .latest_assignment
+                                                                    .agency.name
+                                                            }
+                                                        </strong>
+                                                    </span>
                                                 ) : (
-                                                    <span className="italic text-neutral-400">Belum ada OPD</span>
+                                                    <span className="text-neutral-400 italic">
+                                                        Belum ada OPD
+                                                    </span>
                                                 )}
                                             </div>
 
                                             <Link
                                                 href={reportShow(report.id)}
-                                                className="inline-flex items-center justify-center rounded-xl bg-[#216B49] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-[#174B35] transition"
+                                                className="inline-flex items-center justify-center rounded-xl bg-[#216B49] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#174B35]"
                                             >
                                                 <span>Periksa</span>
                                             </Link>
@@ -388,9 +467,19 @@ export default function ReportsIndex({
                     {reports.links.length > 3 && (
                         <div className="flex items-center justify-between border-t border-[#DDE3DE] px-6 py-3.5 dark:border-neutral-800">
                             <div className="text-xs text-[#68716B] dark:text-neutral-400">
-                                Menampilkan <span className="font-medium text-[#171C19] dark:text-white">{reports.from ?? 0}</span> sampai{' '}
-                                <span className="font-medium text-[#171C19] dark:text-white">{reports.to ?? 0}</span> dari{' '}
-                                <span className="font-medium text-[#171C19] dark:text-white">{reports.total}</span> laporan
+                                Menampilkan{' '}
+                                <span className="font-medium text-[#171C19] dark:text-white">
+                                    {reports.from ?? 0}
+                                </span>{' '}
+                                sampai{' '}
+                                <span className="font-medium text-[#171C19] dark:text-white">
+                                    {reports.to ?? 0}
+                                </span>{' '}
+                                dari{' '}
+                                <span className="font-medium text-[#171C19] dark:text-white">
+                                    {reports.total}
+                                </span>{' '}
+                                laporan
                             </div>
 
                             <div className="flex items-center gap-1">
@@ -403,10 +492,12 @@ export default function ReportsIndex({
                                             link.active
                                                 ? 'bg-[#216B49] text-white'
                                                 : link.url
-                                                ? 'text-[#343B36] hover:bg-[#F3F7F4] dark:text-neutral-300 dark:hover:bg-neutral-800'
-                                                : 'text-neutral-400 cursor-not-allowed'
+                                                  ? 'text-[#343B36] hover:bg-[#F3F7F4] dark:text-neutral-300 dark:hover:bg-neutral-800'
+                                                  : 'cursor-not-allowed text-neutral-400'
                                         }`}
-                                        dangerouslySetInnerHTML={{ __html: link.label }}
+                                        dangerouslySetInnerHTML={{
+                                            __html: link.label,
+                                        }}
                                     />
                                 ))}
                             </div>

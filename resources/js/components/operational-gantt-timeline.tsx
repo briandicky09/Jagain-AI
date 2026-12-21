@@ -32,15 +32,27 @@ interface OperationalGanttTimelineProps {
 
 const STATUS_CONFIG: Record<string, GanttStatus> = {
     ASSIGNED: { id: 'assigned', name: 'Penugasan Masuk', color: '#87867f' },
-    IN_PROGRESS: { id: 'in_progress', name: 'Penanganan Aktif', color: '#d97757' },
-    REVIEW: { id: 'review', name: 'Menunggu Konfirmasi Selesai', color: '#3d3d3a' },
-    COMPLETED: { id: 'completed', name: 'Selesai Terverifikasi', color: '#141413' },
+    IN_PROGRESS: {
+        id: 'in_progress',
+        name: 'Penanganan Aktif',
+        color: '#d97757',
+    },
+    REVIEW: {
+        id: 'review',
+        name: 'Menunggu Konfirmasi Selesai',
+        color: '#3d3d3a',
+    },
+    COMPLETED: {
+        id: 'completed',
+        name: 'Selesai Terverifikasi',
+        color: '#141413',
+    },
 };
 
 export default function OperationalGanttTimeline({
     assignedAt,
     status,
-    updates = [],
+    updates,
     completedAt,
     title = 'Jadwal & Kronologi Penanganan Lapangan',
 }: OperationalGanttTimelineProps) {
@@ -52,12 +64,16 @@ export default function OperationalGanttTimeline({
         const now = new Date();
 
         // 1. Initial Assignment Phase
-        const firstUpdateDate = updates.length > 0 ? new Date(updates[0].created_at) : now;
+        const firstUpdateDate =
+            updates.length > 0 ? new Date(updates[0].created_at) : now;
         list.push({
             id: 'feat-assigned',
             name: '1. Penugasan & Mobilisasi Tim',
             startAt: baseDate,
-            endAt: firstUpdateDate > baseDate ? firstUpdateDate : new Date(baseDate.getTime() + 4 * 3600 * 1000),
+            endAt:
+                firstUpdateDate > baseDate
+                    ? firstUpdateDate
+                    : new Date(baseDate.getTime() + 4 * 3600 * 1000),
             status: STATUS_CONFIG.ASSIGNED,
         });
 
@@ -69,21 +85,28 @@ export default function OperationalGanttTimeline({
                 const updateEnd = nextUpdate
                     ? new Date(nextUpdate.created_at)
                     : completedAt
-                        ? new Date(completedAt)
-                        : new Date(updateStart.getTime() + 6 * 3600 * 1000);
+                      ? new Date(completedAt)
+                      : new Date(updateStart.getTime() + 6 * 3600 * 1000);
 
                 list.push({
                     id: `feat-update-${u.id}`,
                     name: `${index + 2}. ${getOperationalUpdateTypeLabel(u.update_type)}`,
                     startAt: updateStart,
-                    endAt: updateEnd > updateStart ? updateEnd : new Date(updateStart.getTime() + 2 * 3600 * 1000),
+                    endAt:
+                        updateEnd > updateStart
+                            ? updateEnd
+                            : new Date(updateStart.getTime() + 2 * 3600 * 1000),
                     status: STATUS_CONFIG.IN_PROGRESS,
                 });
             });
         }
 
         // 3. Final Verification / Completion Phase if available
-        if (completedAt || status === 'COMPLETED' || status === 'RESOLVED_VERIFIED') {
+        if (
+            completedAt ||
+            status === 'COMPLETED' ||
+            status === 'RESOLVED_VERIFIED'
+        ) {
             const compDate = completedAt ? new Date(completedAt) : now;
             list.push({
                 id: 'feat-completed',
@@ -98,28 +121,30 @@ export default function OperationalGanttTimeline({
     }, [assignedAt, updates, completedAt, status]);
 
     return (
-        <div className="bg-[#faf9f5] border border-[#cccbc8] rounded-2xl p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#cccbc8] gap-2">
+        <div className="space-y-4 rounded-2xl border border-[#cccbc8] bg-[#faf9f5] p-6">
+            <div className="flex flex-col justify-between gap-2 border-b border-[#cccbc8] pb-3 sm:flex-row sm:items-center">
                 <div>
-                    <h3 className="text-xs font-sans font-semibold uppercase tracking-wider text-[#141413] flex items-center gap-2">
+                    <h3 className="flex items-center gap-2 font-sans text-xs font-semibold tracking-wider text-[#141413] uppercase">
                         <Layers className="size-4 text-[#141413]" />
                         <span>{title}</span>
                     </h3>
-                    <p className="text-xs font-serif text-[#87867f] mt-0.5">
-                        Visualisasi kronologi durasi respons, penanganan lapangan, dan verifikasi akhir.
+                    <p className="mt-0.5 font-serif text-xs text-[#87867f]">
+                        Visualisasi kronologi durasi respons, penanganan
+                        lapangan, dan verifikasi akhir.
                     </p>
                 </div>
 
-                <div className="flex items-center gap-1 self-start sm:self-auto bg-[#e3dacc]/40 p-1 rounded-lg border border-[#cccbc8]">
+                <div className="flex items-center gap-1 self-start rounded-lg border border-[#cccbc8] bg-[#e3dacc]/40 p-1 sm:self-auto">
                     {(['daily', 'monthly'] as Range[]).map((r) => (
                         <button
                             key={r}
                             type="button"
                             onClick={() => setRange(r)}
-                            className={`px-3 py-1 text-[11px] font-sans font-medium rounded-md transition-colors capitalize ${range === r
+                            className={`rounded-md px-3 py-1 font-sans text-[11px] font-medium capitalize transition-colors ${
+                                range === r
                                     ? 'bg-[#141413] text-[#faf9f5]'
                                     : 'text-[#87867f] hover:text-[#141413]'
-                                }`}
+                            }`}
                         >
                             {r === 'daily' ? 'Harian' : 'Bulanan'}
                         </button>
@@ -128,17 +153,24 @@ export default function OperationalGanttTimeline({
             </div>
 
             {features.length === 0 ? (
-                <div className="text-center py-8 text-xs font-serif text-[#87867f]">
+                <div className="py-8 text-center font-serif text-xs text-[#87867f]">
                     Belum ada data linimasa penanganan untuk laporan ini.
                 </div>
             ) : (
-                <div className="border border-[#cccbc8] rounded-xl overflow-hidden bg-[#faf9f5]">
+                <div className="overflow-hidden rounded-xl border border-[#cccbc8] bg-[#faf9f5]">
                     <div className="h-[280px] w-full overflow-hidden">
-                        <GanttProvider range={range} zoom={100} className="h-full w-full">
-                            <GanttSidebar className="w-[240px] text-xs font-sans">
+                        <GanttProvider
+                            range={range}
+                            zoom={100}
+                            className="h-full w-full"
+                        >
+                            <GanttSidebar className="w-[240px] font-sans text-xs">
                                 <GanttSidebarGroup name="Aktivitas Penanganan">
                                     {features.map((feature) => (
-                                        <GanttSidebarItem key={feature.id} feature={feature} />
+                                        <GanttSidebarItem
+                                            key={feature.id}
+                                            feature={feature}
+                                        />
                                     ))}
                                 </GanttSidebarGroup>
                             </GanttSidebar>
@@ -149,12 +181,16 @@ export default function OperationalGanttTimeline({
                                 <GanttFeatureList>
                                     <GanttFeatureRow features={features}>
                                         {(feature) => (
-                                            <div className="flex items-center gap-1.5 px-2 text-xs truncate font-sans">
+                                            <div className="flex items-center gap-1.5 truncate px-2 font-sans text-xs">
                                                 <div
-                                                    className="size-2 rounded-full shrink-0"
-                                                    style={{ backgroundColor: feature.status.color }}
+                                                    className="size-2 shrink-0 rounded-full"
+                                                    style={{
+                                                        backgroundColor:
+                                                            feature.status
+                                                                .color,
+                                                    }}
                                                 />
-                                                <span className="truncate font-medium text-[11px] text-[#141413]">
+                                                <span className="truncate text-[11px] font-medium text-[#141413]">
                                                     {feature.name}
                                                 </span>
                                             </div>
@@ -167,7 +203,7 @@ export default function OperationalGanttTimeline({
                 </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] font-sans text-[#87867f]">
+            <div className="flex flex-wrap items-center gap-4 pt-1 font-sans text-[11px] text-[#87867f]">
                 <div className="flex items-center gap-1.5">
                     <span className="size-2 rounded-full bg-[#87867f]" />
                     <span>Penugasan Masuk</span>

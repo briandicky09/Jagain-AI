@@ -9,7 +9,6 @@ import {
     Clock,
     FileText,
     Info,
-    Map,
     MapPin,
     PlusCircle,
     Shield,
@@ -131,7 +130,7 @@ export default function Dashboard({
                 {metrics.needs_info > 0 && (
                     <Banner
                         inset
-                        className="border-leaf-green/40 bg-soft-green/90 p-4 text-dark-neutral shadow-xs transition-all duration-200 hover:border-leaf-green/60 dark:border-leaf-green/50 dark:bg-card sm:p-5"
+                        className="border-leaf-green/40 bg-soft-green/90 p-4 text-dark-neutral shadow-xs transition-all duration-200 hover:border-leaf-green/60 sm:p-5 dark:border-leaf-green/50 dark:bg-card"
                     >
                         <div className="flex w-full flex-col justify-between gap-4 sm:flex-row sm:items-center">
                             <div className="flex items-start gap-3.5">
@@ -291,10 +290,10 @@ export default function Dashboard({
                                                         2. Koordinasi Satuan OPD
                                                     </strong>
                                                     <p className="text-gray-neutral">
-                                                        Data laporan yang
-                                                        valid diteruskan ke
-                                                        BPBD, Manggala Agni,
-                                                        atau Damkar setempat.
+                                                        Data laporan yang valid
+                                                        diteruskan ke BPBD,
+                                                        Manggala Agni, atau
+                                                        Damkar setempat.
                                                     </p>
                                                 </div>
                                             </div>
@@ -464,7 +463,7 @@ export default function Dashboard({
 
                     <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                         {/* Metric 1: Total Reports */}
-                        <div className="group rounded-xl border border-border-neutral bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-border-neutral dark:bg-card sm:p-5">
+                        <div className="group rounded-xl border border-border-neutral bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5 dark:border-border-neutral dark:bg-card">
                             <div className="flex items-center justify-between">
                                 <span className="text-[11px] font-semibold tracking-wider text-gray-neutral uppercase">
                                     Total Laporan
@@ -487,7 +486,7 @@ export default function Dashboard({
                         </div>
 
                         {/* Metric 2: Submitted & In Review */}
-                        <div className="group rounded-xl border border-border-neutral bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-border-neutral dark:bg-card sm:p-5">
+                        <div className="group rounded-xl border border-border-neutral bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5 dark:border-border-neutral dark:bg-card">
                             <div className="flex items-center justify-between">
                                 <span className="text-[11px] font-semibold tracking-wider text-gray-neutral uppercase">
                                     Dalam Telaah
@@ -523,7 +522,7 @@ export default function Dashboard({
                         </div>
 
                         {/* Metric 3: Verified & Dispatched */}
-                        <div className="group rounded-xl border border-border-neutral bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-border-neutral dark:bg-card sm:p-5">
+                        <div className="group rounded-xl border border-border-neutral bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5 dark:border-border-neutral dark:bg-card">
                             <div className="flex items-center justify-between">
                                 <span className="text-[11px] font-semibold tracking-wider text-gray-neutral uppercase">
                                     Terverifikasi
@@ -546,7 +545,7 @@ export default function Dashboard({
                         </div>
 
                         {/* Metric 4: Resolved / Closed */}
-                        <div className="group rounded-xl border border-border-neutral bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-border-neutral dark:bg-card sm:p-5">
+                        <div className="group rounded-xl border border-border-neutral bg-white p-4 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5 dark:border-border-neutral dark:bg-card">
                             <div className="flex items-center justify-between">
                                 <span className="text-[11px] font-semibold tracking-wider text-gray-neutral uppercase">
                                     Selesai Ditangani
@@ -598,10 +597,11 @@ export default function Dashboard({
                     </Link>
                     <Link
                         href="/reports?status=NEEDS_INFORMATION"
-                        className={`shrink-0 rounded-lg border px-3 py-1.5 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:outline-hidden ${metrics.needs_info > 0
+                        className={`shrink-0 rounded-lg border px-3 py-1.5 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:outline-hidden ${
+                            metrics.needs_info > 0
                                 ? 'border-leaf-green/50 bg-soft-green font-semibold text-forest-green dark:border-leaf-green/60 dark:bg-soft-green'
                                 : 'border-border-neutral bg-white text-dark-neutral hover:bg-pale-green dark:border-border-neutral dark:bg-card dark:hover:bg-[#1c2620]'
-                            }`}
+                        }`}
                     >
                         Perlu Klarifikasi ({metrics.needs_info})
                     </Link>
@@ -657,7 +657,7 @@ export default function Dashboard({
 
                     {/* Empty State */}
                     {recentReports.length === 0 ? (
-                        <div className="rounded-xl border border-dashed border-border-neutral bg-white p-8 text-center shadow-xs dark:border-border-neutral dark:bg-card sm:p-12">
+                        <div className="rounded-xl border border-dashed border-border-neutral bg-white p-8 text-center shadow-xs sm:p-12 dark:border-border-neutral dark:bg-card">
                             <div className="mx-auto flex size-12 items-center justify-center rounded-full border border-border-neutral/70 bg-pale-green text-gray-neutral dark:bg-[#1c2620]">
                                 <FileText className="size-6 text-gray-neutral" />
                             </div>
@@ -691,7 +691,7 @@ export default function Dashboard({
                             {recentReports.map((report) => (
                                 <article
                                     key={report.id}
-                                    className="group rounded-xl border border-border-neutral bg-white p-4 shadow-xs transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-gray-neutral/30 hover:shadow-md dark:border-border-neutral dark:bg-card dark:hover:border-leaf-green/40 dark:hover:bg-[#17201a] sm:p-5"
+                                    className="group rounded-xl border border-border-neutral bg-white p-4 shadow-xs transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-gray-neutral/30 hover:shadow-md sm:p-5 dark:border-border-neutral dark:bg-card dark:hover:border-leaf-green/40 dark:hover:bg-[#17201a]"
                                 >
                                     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                                         {/* Report Core Details */}
@@ -716,7 +716,9 @@ export default function Dashboard({
 
                                                 {/* Category Tag */}
                                                 <span className="badge badge-light">
-                                                    {formatCategory(report.category)}
+                                                    {formatCategory(
+                                                        report.category,
+                                                    )}
                                                 </span>
 
                                                 {/* Evidence Counter */}
@@ -734,7 +736,7 @@ export default function Dashboard({
                                             </div>
 
                                             {/* Title */}
-                                            <h3 className="line-clamp-1 text-base font-semibold text-dark-neutral transition-colors group-hover:text-primary-green dark:group-hover:text-leaf-green sm:line-clamp-2">
+                                            <h3 className="line-clamp-1 text-base font-semibold text-dark-neutral transition-colors group-hover:text-primary-green sm:line-clamp-2 dark:group-hover:text-leaf-green">
                                                 <Link
                                                     href={`/reports/${report.id}`}
                                                 >
@@ -788,7 +790,7 @@ export default function Dashboard({
                 </section>
 
                 {/* Transparency, Safety Guidelines & Civic Notice */}
-                <footer className="rounded-xl border border-border-neutral bg-pale-green/60 p-5 shadow-xs dark:border-border-neutral dark:bg-card/70 sm:p-6 lg:p-7">
+                <footer className="rounded-xl border border-border-neutral bg-pale-green/60 p-5 shadow-xs sm:p-6 lg:p-7 dark:border-border-neutral dark:bg-card/70">
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
                         {/* Column 1: Safety Protocol */}
                         <div className="space-y-3">
@@ -836,7 +838,7 @@ export default function Dashboard({
                         </div>
 
                         {/* Column 2: Platform Transparency & Boundaries */}
-                        <div className="space-y-3 border-t border-border-neutral/80 pt-4 dark:border-border-neutral md:border-t-0 md:border-l md:pt-0 md:pl-6 lg:pl-8">
+                        <div className="space-y-3 border-t border-border-neutral/80 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6 lg:pl-8 dark:border-border-neutral">
                             <div className="flex items-center gap-2 text-forest-green">
                                 <Info className="size-4 shrink-0 text-primary-green" />
                                 <h3 className="text-sm font-bold tracking-tight text-dark-neutral">

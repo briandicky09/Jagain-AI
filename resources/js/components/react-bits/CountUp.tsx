@@ -40,7 +40,9 @@ export default function CountUp({
 }: CountUpProps) {
     const [displayValue, setDisplayValue] = useState<string>(() => {
         const initial = decimals > 0 ? from.toFixed(decimals) : from.toString();
-        const formatted = separator ? initial.replace(/\B(?=(\d{3})+(?!\d))/g, separator) : initial;
+        const formatted = separator
+            ? initial.replace(/\B(?=(\d{3})+(?!\d))/g, separator)
+            : initial;
         return `${prefix}${formatted}${suffix}`;
     });
 
@@ -50,8 +52,11 @@ export default function CountUp({
     const currentValue = useRef(from);
 
     const formatNumber = (val: number): string => {
-        const rounded = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
-        const formatted = separator ? rounded.replace(/\B(?=(\d{3})+(?!\d))/g, separator) : rounded;
+        const rounded =
+            decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString();
+        const formatted = separator
+            ? rounded.replace(/\B(?=(\d{3})+(?!\d))/g, separator)
+            : rounded;
         return `${prefix}${formatted}${suffix}`;
     };
 
@@ -60,7 +65,9 @@ export default function CountUp({
             tweenRef.current.kill();
         }
 
-        const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        const reduce = window.matchMedia?.(
+            '(prefers-reduced-motion: reduce)',
+        ).matches;
         if (reduce) {
             currentValue.current = to;
             setDisplayValue(formatNumber(to));
@@ -112,7 +119,7 @@ export default function CountUp({
                     setDisplayValue(formatNumber(from));
                 }
             },
-            { threshold }
+            { threshold },
         );
 
         observer.observe(element);
@@ -123,12 +130,24 @@ export default function CountUp({
                 tweenRef.current.kill();
             }
         };
-    }, [to, from, duration, delay, ease, decimals, separator, prefix, suffix, threshold, once]);
+    }, [
+        to,
+        from,
+        duration,
+        delay,
+        ease,
+        decimals,
+        separator,
+        prefix,
+        suffix,
+        threshold,
+        once,
+    ]);
 
     return (
         <span
             ref={ref}
-            className={`tabular-nums font-mono ${className}`}
+            className={`font-mono tabular-nums ${className}`}
             style={{ fontVariantNumeric: 'tabular-nums', ...style }}
         >
             {displayValue}

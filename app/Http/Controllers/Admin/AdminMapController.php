@@ -58,9 +58,9 @@ class AdminMapController extends Controller
                 'observed_at' => $obs->observed_at->toIso8601String(),
                 'is_simulated' => $obs->is_simulated,
                 'data_source' => [
-                    'name' => $obs->dataSource?->name ?? 'NASA FIRMS / BMKG',
-                    'attribution' => $obs->dataSource?->attribution_text ?? 'Satelit Penginderaan Jauh',
-                    'source_type' => $obs->dataSource?->source_type ?? 'SATELLITE_HOTSPOT',
+                    'name' => $obs->dataSource->name,
+                    'attribution' => $obs->dataSource->attribution_text,
+                    'source_type' => $obs->dataSource->source_type,
                 ],
             ]);
 

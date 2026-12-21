@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
-    Activity,
     AlertCircle,
     ArrowRight,
     Building2,
@@ -109,7 +108,7 @@ function AssignmentStatusBadge({ status }: { status: string }) {
 export default function OpdDashboard({
     agency,
     statusCounts,
-    pendingTasks = [],
+    pendingTasks,
 }: OpdDashboardProps) {
     const page = usePage();
     const flash = (page.props as any).flash;
@@ -180,10 +179,16 @@ export default function OpdDashboard({
                                 />
                                 <div className="space-y-0.5">
                                     <BannerTitle className="text-sm font-semibold text-forest-green">
-                                        Tindakan Diperlukan: {statusCounts.assigned} Penugasan Baru Menunggu Konfirmasi Lapangan
+                                        Tindakan Diperlukan:{' '}
+                                        {statusCounts.assigned} Penugasan Baru
+                                        Menunggu Konfirmasi Lapangan
                                     </BannerTitle>
                                     <p className="text-xs leading-relaxed text-dark-neutral/85">
-                                        Laporan kebakaran hutan & lahan telah diverifikasi admin dan dialokasikan ke {agency.name}. Segera konfirmasi penerimaan penugasan dan kerahkan tim satgas ke lokasi.
+                                        Laporan kebakaran hutan & lahan telah
+                                        diverifikasi admin dan dialokasikan ke{' '}
+                                        {agency.name}. Segera konfirmasi
+                                        penerimaan penugasan dan kerahkan tim
+                                        satgas ke lokasi.
                                     </p>
                                 </div>
                             </div>
@@ -230,13 +235,22 @@ export default function OpdDashboard({
                         <div className="max-w-2xl space-y-2">
                             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-emerald-100 backdrop-blur-xs">
                                 <Building2 className="size-3.5 shrink-0 text-emerald-200" />
-                                <span>Posko Operasional Lapangan {agency.code ? `• ${agency.code}` : ''}</span>
+                                <span>
+                                    Posko Operasional Lapangan{' '}
+                                    {agency.code ? `• ${agency.code}` : ''}
+                                </span>
                             </div>
                             <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
                                 {agency.name}
                             </h1>
                             <p className="text-sm leading-relaxed text-white/90 sm:text-base sm:leading-relaxed">
-                                Wilayah Tugas: <strong className="text-white font-semibold">{agency.jurisdiction}</strong>. Kendalikan penanganan titik api di lapangan, koordinasikan tim pemadam, dan perbarui perkembangan penanganan secara terbuka.
+                                Wilayah Tugas:{' '}
+                                <strong className="font-semibold text-white">
+                                    {agency.jurisdiction}
+                                </strong>
+                                . Kendalikan penanganan titik api di lapangan,
+                                koordinasikan tim pemadam, dan perbarui
+                                perkembangan penanganan secara terbuka.
                             </p>
                         </div>
 
@@ -265,7 +279,10 @@ export default function OpdDashboard({
                                     className="flex items-center gap-2"
                                 >
                                     <Flame className="size-4 shrink-0 text-emerald-200" />
-                                    <span>Tugas Aktif Berjalan ({statusCounts.in_progress})</span>
+                                    <span>
+                                        Tugas Aktif Berjalan (
+                                        {statusCounts.in_progress})
+                                    </span>
                                 </Link>
                             </Button>
                         </div>
@@ -303,7 +320,10 @@ export default function OpdDashboard({
                                 </p>
                                 {statusCounts.assigned > 0 && (
                                     <Pill className="border-leaf-green/40 bg-soft-green/90 px-2 py-0.5 text-[10px] text-forest-green">
-                                        <PillIndicator variant="warning" pulse />
+                                        <PillIndicator
+                                            variant="warning"
+                                            pulse
+                                        />
                                         <span className="font-semibold text-forest-green">
                                             perlu konfirmasi
                                         </span>
@@ -370,14 +390,16 @@ export default function OpdDashboard({
                             </div>
                             <div className="mt-3 flex items-baseline gap-2">
                                 <span className="text-xl font-bold tracking-tight text-forest-green tabular-nums sm:text-2xl lg:text-3xl">
-                                    {statusCounts.completed + statusCounts.submitted_for_review}
+                                    {statusCounts.completed +
+                                        statusCounts.submitted_for_review}
                                 </span>
                                 <span className="text-lg font-bold tracking-tight text-dark-neutral sm:text-xl lg:text-2xl">
                                     tuntas
                                 </span>
                             </div>
                             <p className="mt-1 text-xs leading-tight text-gray-neutral/90">
-                                {statusCounts.submitted_for_review} menunggu konfirmasi, {statusCounts.completed} selesai
+                                {statusCounts.submitted_for_review} menunggu
+                                konfirmasi, {statusCounts.completed} selesai
                             </p>
                         </div>
                     </div>
@@ -423,7 +445,8 @@ export default function OpdDashboard({
                         href="/opd/tugas?status=SUBMITTED_FOR_REVIEW"
                         className="shrink-0 rounded-lg border border-border-neutral bg-white px-3 py-1.5 font-medium text-dark-neutral transition-colors hover:border-gray-neutral/40 hover:bg-pale-green focus-visible:ring-2 focus-visible:ring-primary-green focus-visible:outline-hidden"
                     >
-                        Menunggu Konfirmasi ({statusCounts.submitted_for_review})
+                        Menunggu Konfirmasi ({statusCounts.submitted_for_review}
+                        )
                     </Link>
                     <Link
                         href="/opd/tugas?status=COMPLETED"
@@ -447,7 +470,9 @@ export default function OpdDashboard({
                                 Antrean Tugas Lapangan Butuh Tindakan
                             </h2>
                             <p className="text-xs text-gray-neutral">
-                                Konfirmasi penerimaan tugas, laporkan perkembangan operasi lapangan, dan ajukan peninjauan tuntas
+                                Konfirmasi penerimaan tugas, laporkan
+                                perkembangan operasi lapangan, dan ajukan
+                                peninjauan tuntas
                             </p>
                         </div>
                         {pendingTasks.length > 0 && (
@@ -478,7 +503,9 @@ export default function OpdDashboard({
                                 Tidak Ada Tugas Menunggu Tindakan
                             </h3>
                             <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-gray-neutral">
-                                Seluruh penugasan pemadaman dan pemantauan karhutla yang dialokasikan ke instansi Anda telah direspon atau diselesaikan.
+                                Seluruh penugasan pemadaman dan pemantauan
+                                karhutla yang dialokasikan ke instansi Anda
+                                telah direspon atau diselesaikan.
                             </p>
                             <div className="mt-5">
                                 <Button
@@ -508,21 +535,31 @@ export default function OpdDashboard({
                                             {/* Meta & Badges Row */}
                                             <div className="flex flex-wrap items-center gap-2">
                                                 <span className="badge badge-light font-mono font-bold">
-                                                    {asg.report.tracking_code || asg.report.report_number || `#${asg.report.id}`}
+                                                    {asg.report.tracking_code ||
+                                                        asg.report
+                                                            .report_number ||
+                                                        `#${asg.report.id}`}
                                                 </span>
                                                 <AssignmentStatusBadge
-                                                    status={asg.assignment_status}
+                                                    status={
+                                                        asg.assignment_status
+                                                    }
                                                 />
                                                 {asg.report.category && (
                                                     <span className="badge badge-light">
-                                                        {asg.report.category.name}
+                                                        {
+                                                            asg.report.category
+                                                                .name
+                                                        }
                                                     </span>
                                                 )}
                                             </div>
 
                                             {/* Title */}
                                             <h3 className="line-clamp-1 text-base font-semibold text-dark-neutral transition-colors group-hover:text-primary-green sm:line-clamp-2">
-                                                <Link href={`/opd/tugas/${asg.id}`}>
+                                                <Link
+                                                    href={`/opd/tugas/${asg.id}`}
+                                                >
                                                     {asg.report.title}
                                                 </Link>
                                             </h3>
@@ -532,13 +569,26 @@ export default function OpdDashboard({
                                                 <div className="flex min-w-0 items-center gap-1.5">
                                                     <MapPin className="size-3.5 shrink-0 text-primary-green" />
                                                     <span className="max-w-[280px] truncate font-medium text-forest-green sm:max-w-md">
-                                                        {asg.report.location_description || [asg.report.regency_city, asg.report.province].filter(Boolean).join(', ') || 'Wilayah Terdata Lapangan'}
+                                                        {asg.report
+                                                            .location_description ||
+                                                            [
+                                                                asg.report
+                                                                    .regency_city,
+                                                                asg.report
+                                                                    .province,
+                                                            ]
+                                                                .filter(Boolean)
+                                                                .join(', ') ||
+                                                            'Wilayah Terdata Lapangan'}
                                                     </span>
                                                 </div>
                                                 <div className="flex shrink-0 items-center gap-1.5">
                                                     <Clock className="size-3.5 shrink-0 text-gray-neutral" />
                                                     <span>
-                                                        Ditugaskan: {formatDate(asg.assigned_at)}
+                                                        Ditugaskan:{' '}
+                                                        {formatDate(
+                                                            asg.assigned_at,
+                                                        )}
                                                     </span>
                                                 </div>
                                             </div>
@@ -555,7 +605,9 @@ export default function OpdDashboard({
                                                     href={`/opd/tugas/${asg.id}`}
                                                     className="flex items-center justify-center gap-1.5 text-white"
                                                 >
-                                                    <span>Buka Tindak Lanjut</span>
+                                                    <span>
+                                                        Buka Tindak Lanjut
+                                                    </span>
                                                     <ArrowRight className="size-3.5 text-white transition-transform duration-150 group-hover:translate-x-0.5" />
                                                 </Link>
                                             </Button>
@@ -585,7 +637,10 @@ export default function OpdDashboard({
                                         <strong className="font-medium text-dark-neutral">
                                             Respon Cepat Konfirmasi:
                                         </strong>{' '}
-                                        Konfirmasi penerimaan tugas paling lambat 2 jam setelah penugasan masuk agar koordinasi lapangan segera terpetakan.
+                                        Konfirmasi penerimaan tugas paling
+                                        lambat 2 jam setelah penugasan masuk
+                                        agar koordinasi lapangan segera
+                                        terpetakan.
                                     </span>
                                 </li>
                                 <li className="flex items-start gap-2">
@@ -594,7 +649,9 @@ export default function OpdDashboard({
                                         <strong className="font-medium text-dark-neutral">
                                             Cek Lapangan &amp; Sekat Basah:
                                         </strong>{' '}
-                                        Untuk kebakaran lahan gambut, pastikan pembuatan sekat parit basah guna memutus bara di lapisan bawah permukaan.
+                                        Untuk kebakaran lahan gambut, pastikan
+                                        pembuatan sekat parit basah guna memutus
+                                        bara di lapisan bawah permukaan.
                                     </span>
                                 </li>
                                 <li className="flex items-start gap-2">
@@ -603,7 +660,9 @@ export default function OpdDashboard({
                                         <strong className="font-medium text-dark-neutral">
                                             Keselamatan Personel:
                                         </strong>{' '}
-                                        Gunakan APD standar pemadaman karhutla dan pastikan jalur evakuasi aman terhadap perubahan arah angin mendadak.
+                                        Gunakan APD standar pemadaman karhutla
+                                        dan pastikan jalur evakuasi aman
+                                        terhadap perubahan arah angin mendadak.
                                     </span>
                                 </li>
                             </ul>
@@ -624,7 +683,9 @@ export default function OpdDashboard({
                                         <strong className="font-medium text-dark-neutral">
                                             Dokumentasi Geotagging:
                                         </strong>{' '}
-                                        Sertakan foto kondisi sebelum dan sesudah penanganan dengan koordinat nyata untuk keperluan verifikasi akhir.
+                                        Sertakan foto kondisi sebelum dan
+                                        sesudah penanganan dengan koordinat
+                                        nyata untuk keperluan verifikasi akhir.
                                     </span>
                                 </li>
                                 <li className="flex items-start gap-2">
@@ -633,7 +694,9 @@ export default function OpdDashboard({
                                         <strong className="font-medium text-dark-neutral">
                                             Pembaruan Berkala:
                                         </strong>{' '}
-                                        Setiap catatan progres yang diinputkan akan tersinkronisasi ke pembuat laporan demi transparansi penanganan.
+                                        Setiap catatan progres yang diinputkan
+                                        akan tersinkronisasi ke pembuat laporan
+                                        demi transparansi penanganan.
                                     </span>
                                 </li>
                                 <li className="flex items-start gap-2">
@@ -642,7 +705,9 @@ export default function OpdDashboard({
                                         <strong className="font-medium text-dark-neutral">
                                             Penutupan Tugas Berjenjang:
                                         </strong>{' '}
-                                        Status tuntas diverifikasi oleh admin penilai setelah observasi lapangan membuktikan nihil bara aktif.
+                                        Status tuntas diverifikasi oleh admin
+                                        penilai setelah observasi lapangan
+                                        membuktikan nihil bara aktif.
                                     </span>
                                 </li>
                             </ul>

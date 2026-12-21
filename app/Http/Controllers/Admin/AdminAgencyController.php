@@ -164,7 +164,7 @@ class AdminAgencyController extends Controller
     {
         $targetAgency = $agency && $agency->exists
             ? $agency
-            : Agency::findOrFail($request->input('agency_id'));
+            : Agency::findOrFail((int) $request->input('agency_id'));
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],

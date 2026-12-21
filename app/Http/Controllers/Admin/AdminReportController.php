@@ -159,10 +159,10 @@ class AdminReportController extends Controller
             'activeAgencies' => $activeAgencies,
             'agencies' => $activeAgencies,
             'allowedTransitions' => $allowedTransitions,
-            'availableTransitions' => array_values(array_map(fn ($s) => [
+            'availableTransitions' => array_map(fn (string $s) => [
                 'value' => $s,
-                'label' => ReportStatus::tryFrom($s)?->label() ?? $s,
-            ], $allowedTransitions)),
+                'label' => ReportStatus::from($s)->label(),
+            ], $allowedTransitions),
             'potentialDuplicates' => $potentialDuplicates,
             'fireConditionOptions' => array_map(fn (FireCondition $f) => [
                 'value' => $f->value,
@@ -273,7 +273,7 @@ class AdminReportController extends Controller
                 : (string) $report->fire_condition,
             'latestAi' => $latestAi,
             'latestAiSeverityLabel' => $latestAi ? ($severityMap[$latestAi->severity_recommendation] ?? $latestAi->severity_recommendation) : null,
-            'actorContextLabel' => $report->creator?->name ?? $report->reporter_name ?? 'Pelapor Masyarakat',
+            'actorContextLabel' => ($report->creator !== null ? $report->creator->name : null) ?? $report->reporter_name ?? 'Pelapor Masyarakat',
         ]);
     }
 }

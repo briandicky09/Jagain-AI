@@ -70,7 +70,7 @@ class AuditLog extends Model
                     $short = class_basename($val);
                     $full = str_contains($val, '\\') ? $val : 'App\\Models\\'.$val;
 
-                    return parent::whereIn('entity_type', array_unique([$val, $short, $full]), $boolean);
+                    return $this->whereIn('entity_type', array_unique([$val, $short, $full]), $boolean);
                 }
 
                 return parent::where($column, $operator, $value, $boolean);

@@ -256,7 +256,7 @@ class AgencyAssignmentController extends Controller
                 : (string) $report->fire_condition,
             'latestAi' => $latestAi,
             'latestAiSeverityLabel' => $latestAi ? ($severityMap[$latestAi->severity_recommendation] ?? $latestAi->severity_recommendation) : null,
-            'actorContextLabel' => $assignment->agency?->name ?? 'Petugas OPD',
+            'actorContextLabel' => $assignment->agency->name,
         ]);
     }
 }

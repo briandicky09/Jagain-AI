@@ -1,4 +1,4 @@
-import { Head, Link, useForm, router } from '@inertiajs/react';
+import { Head, useForm, router } from '@inertiajs/react';
 import {
     Building2,
     CheckCircle2,
@@ -6,7 +6,6 @@ import {
     Plus,
     Power,
     Search,
-    Shield,
     ShieldCheck,
     UserPlus,
     Users,
@@ -15,14 +14,13 @@ import {
 import { useState } from 'react';
 import { EmptyState } from '@/components/jagain/empty-state';
 import { FlashMessage } from '@/components/jagain/flash-message';
-import { dashboard as adminDashboard } from '@/routes/admin';
 import {
     index as agenciesIndex,
     store as agenciesStore,
     toggleStatus as agenciesToggleStatus,
     update as agenciesUpdate,
 } from '@/routes/admin/agencies';
-import type { Agency, BreadcrumbItem, PaginatedResponse } from '@/types';
+import type { Agency, PaginatedResponse } from '@/types';
 
 type AgenciesIndexProps = {
     agencies: PaginatedResponse<Agency>;
@@ -38,23 +36,17 @@ type AgenciesIndexProps = {
     };
 };
 
-export default function AgenciesIndex({ agencies, allAgenciesList, filters }: AgenciesIndexProps) {
+export default function AgenciesIndex({
+    agencies,
+    allAgenciesList,
+    filters,
+}: AgenciesIndexProps) {
     const [search, setSearch] = useState(filters.search ?? '');
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
     const [isCreateUserModalOpen, setIsCreateUserModalOpen] = useState(false);
     const [editingAgency, setEditingAgency] = useState<Agency | null>(null);
-    const [selectedAgencyForUser, setSelectedAgencyForUser] = useState<Agency | null>(null);
-
-    const breadcrumbs: BreadcrumbItem[] = [
-        {
-            title: 'Admin JAGAIN',
-            href: adminDashboard(),
-        },
-        {
-            title: 'Instansi & OPD Penanganan',
-            href: agenciesIndex(),
-        },
-    ];
+    const [selectedAgencyForUser, setSelectedAgencyForUser] =
+        useState<Agency | null>(null);
 
     const createForm = useForm({
         name: '',
@@ -84,7 +76,11 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
 
     const handleSearchSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        router.get(agenciesIndex.url({ query: { search } }), {}, { preserveState: true });
+        router.get(
+            agenciesIndex.url({ query: { search } }),
+            {},
+            { preserveState: true },
+        );
     };
 
     const handleCreateSubmit = (e: React.FormEvent) => {
@@ -120,7 +116,11 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
     };
 
     const handleToggleStatus = (agency: Agency) => {
-        router.patch(agenciesToggleStatus.url(agency.id), {}, { preserveScroll: true });
+        router.patch(
+            agenciesToggleStatus.url(agency.id),
+            {},
+            { preserveScroll: true },
+        );
     };
 
     const openCreateUserModal = (agency: Agency | null) => {
@@ -143,7 +143,8 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
 
     const handleCreateUserSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        const targetAgencyId = selectedAgencyForUser?.id || createUserForm.data.agency_id;
+        const targetAgencyId =
+            selectedAgencyForUser?.id || createUserForm.data.agency_id;
         if (!targetAgencyId) return;
 
         createUserForm.post(`/admin/agencies/${targetAgencyId}/users`, {
@@ -154,9 +155,10 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
         });
     };
 
-    const availableAgencies = allAgenciesList && allAgenciesList.length > 0
-        ? allAgenciesList
-        : agencies.data;
+    const availableAgencies =
+        allAgenciesList && allAgenciesList.length > 0
+            ? allAgenciesList
+            : agencies.data;
 
     return (
         <>
@@ -172,7 +174,8 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                             Instansi &amp; OPD Penanganan
                         </h1>
                         <p className="mt-1 text-sm text-[#68716B] dark:text-neutral-400">
-                            Kelola data master instansi penanganan karhutla dan buatkan akun login resmi petugas OPD.
+                            Kelola data master instansi penanganan karhutla dan
+                            buatkan akun login resmi petugas OPD.
                         </p>
                     </div>
 
@@ -180,7 +183,7 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                         <button
                             type="button"
                             onClick={() => openCreateUserModal(null)}
-                            className="inline-flex w-full sm:w-auto justify-center items-center gap-1.5 rounded-lg border border-[#216B49] bg-white px-4 py-2.5 text-xs font-semibold text-[#216B49] shadow-xs transition hover:bg-[#E8F1EB] dark:bg-neutral-900 dark:border-emerald-700 dark:text-emerald-300 dark:hover:bg-emerald-950"
+                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#216B49] bg-white px-4 py-2.5 text-xs font-semibold text-[#216B49] shadow-xs transition hover:bg-[#E8F1EB] sm:w-auto dark:border-emerald-700 dark:bg-neutral-900 dark:text-emerald-300 dark:hover:bg-emerald-950"
                         >
                             <UserPlus className="size-4" />
                             <span>Buat Akun OPD</span>
@@ -188,7 +191,7 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                         <button
                             type="button"
                             onClick={() => setIsCreateModalOpen(true)}
-                            className="inline-flex w-full sm:w-auto justify-center items-center gap-1.5 rounded-lg bg-[#216B49] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#174B35]"
+                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#216B49] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#174B35] sm:w-auto"
                         >
                             <Plus className="size-4" />
                             <span>Tambah Instansi Baru</span>
@@ -198,7 +201,10 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
 
                 {/* Search Bar */}
                 <div className="flex rounded-xl border border-[#DDE3DE] bg-white p-4 shadow-xs dark:border-neutral-800 dark:bg-neutral-900">
-                    <form onSubmit={handleSearchSubmit} className="relative flex-1">
+                    <form
+                        onSubmit={handleSearchSubmit}
+                        className="relative flex-1"
+                    >
                         <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#68716B] dark:text-neutral-500" />
                         <input
                             type="text"
@@ -223,16 +229,46 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                     ) : (
                         <>
                             {/* Desktop Table View (>= lg) */}
-                            <div className="hidden lg:block w-full">
+                            <div className="hidden w-full lg:block">
                                 <table className="w-full text-sm">
-                                    <thead className="border-b border-[#DDE3DE] bg-[#F3F7F4] text-xs font-semibold uppercase tracking-wider text-[#343B36] dark:border-neutral-800 dark:bg-neutral-800/60 dark:text-neutral-300">
+                                    <thead className="border-b border-[#DDE3DE] bg-[#F3F7F4] text-xs font-semibold tracking-wider text-[#343B36] uppercase dark:border-neutral-800 dark:bg-neutral-800/60 dark:text-neutral-300">
                                         <tr>
-                                            <th scope="col" className="w-[32%] px-3 py-3.5 text-left">Nama Instansi</th>
-                                            <th scope="col" className="w-[10%] px-2.5 py-3.5 text-center">Tipe</th>
-                                            <th scope="col" className="w-[16%] px-2.5 py-3.5 text-center">Wilayah Tugas</th>
-                                            <th scope="col" className="w-[11%] px-2.5 py-3.5 text-center">Tugas</th>
-                                            <th scope="col" className="w-[10%] px-2.5 py-3.5 text-center">Status</th>
-                                            <th scope="col" className="w-[21%] px-3 py-3.5 text-center">Aksi</th>
+                                            <th
+                                                scope="col"
+                                                className="w-[32%] px-3 py-3.5 text-left"
+                                            >
+                                                Nama Instansi
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="w-[10%] px-2.5 py-3.5 text-center"
+                                            >
+                                                Tipe
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="w-[16%] px-2.5 py-3.5 text-center"
+                                            >
+                                                Wilayah Tugas
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="w-[11%] px-2.5 py-3.5 text-center"
+                                            >
+                                                Tugas
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="w-[10%] px-2.5 py-3.5 text-center"
+                                            >
+                                                Status
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="w-[21%] px-3 py-3.5 text-center"
+                                            >
+                                                Aksi
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-[#DDE3DE] dark:divide-neutral-800">
@@ -241,99 +277,150 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                                 key={agency.id}
                                                 className="transition-colors hover:bg-[#F3F7F4]/40 dark:hover:bg-neutral-800/40"
                                             >
-                                                <td className="px-3 py-4 align-middle text-left font-semibold text-[#171C19] dark:text-white break-words">
-                                                    <div className="text-sm font-bold text-[#171C19] dark:text-white leading-snug">
+                                                <td className="px-3 py-4 text-left align-middle font-semibold break-words text-[#171C19] dark:text-white">
+                                                    <div className="text-sm leading-snug font-bold text-[#171C19] dark:text-white">
                                                         {agency.name}
                                                     </div>
                                                     {agency.code && (
-                                                        <div className="font-mono text-[10px] text-[#68716B] dark:text-neutral-400 font-normal mt-0.5">
-                                                            Kode: <span className="font-semibold">{agency.code}</span>
+                                                        <div className="mt-0.5 font-mono text-[10px] font-normal text-[#68716B] dark:text-neutral-400">
+                                                            Kode:{' '}
+                                                            <span className="font-semibold">
+                                                                {agency.code}
+                                                            </span>
                                                         </div>
                                                     )}
-                                                    {agency.agency_memberships && agency.agency_memberships.length > 0 ? (
+                                                    {agency.agency_memberships &&
+                                                    agency.agency_memberships
+                                                        .length > 0 ? (
                                                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                                                            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200/70 dark:border-emerald-800/70">
+                                                            <span className="inline-flex items-center gap-1 rounded border border-emerald-200/70 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-400">
                                                                 <Users className="size-3" />
-                                                                <span>{agency.agency_memberships.length} Akun Petugas</span>
-                                                            </span>
-                                                            {agency.agency_memberships.slice(0, 2).map((m) => (
-                                                                <span
-                                                                    key={m.id}
-                                                                    className="text-[10px] text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 rounded font-mono break-all"
-                                                                    title={`${m.user?.name} (${m.user?.email})`}
-                                                                >
-                                                                    {m.user?.email}
+                                                                <span>
+                                                                    {
+                                                                        agency
+                                                                            .agency_memberships
+                                                                            .length
+                                                                    }{' '}
+                                                                    Akun Petugas
                                                                 </span>
-                                                            ))}
-                                                            {agency.agency_memberships.length > 2 && (
-                                                                <span className="text-[10px] text-neutral-400 font-mono">
-                                                                    +{agency.agency_memberships.length - 2} lagi
+                                                            </span>
+                                                            {agency.agency_memberships
+                                                                .slice(0, 2)
+                                                                .map((m) => (
+                                                                    <span
+                                                                        key={
+                                                                            m.id
+                                                                        }
+                                                                        className="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] break-all text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
+                                                                        title={`${m.user?.name} (${m.user?.email})`}
+                                                                    >
+                                                                        {
+                                                                            m
+                                                                                .user
+                                                                                ?.email
+                                                                        }
+                                                                    </span>
+                                                                ))}
+                                                            {agency
+                                                                .agency_memberships
+                                                                .length > 2 && (
+                                                                <span className="font-mono text-[10px] text-neutral-400">
+                                                                    +
+                                                                    {agency
+                                                                        .agency_memberships
+                                                                        .length -
+                                                                        2}{' '}
+                                                                    lagi
                                                                 </span>
                                                             )}
                                                         </div>
                                                     ) : (
                                                         <div className="mt-1 flex items-center gap-1 text-[11px] font-normal text-amber-600 dark:text-amber-400">
-                                                            <span className="size-1.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
-                                                            <span>Belum ada akun login petugas</span>
+                                                            <span className="size-1.5 shrink-0 animate-pulse rounded-full bg-amber-500" />
+                                                            <span>
+                                                                Belum ada akun
+                                                                login petugas
+                                                            </span>
                                                         </div>
                                                     )}
                                                 </td>
-                                                <td className="px-2.5 py-4 align-middle text-center">
+                                                <td className="px-2.5 py-4 text-center align-middle">
                                                     <span className="inline-block rounded bg-neutral-100 px-2 py-1 text-xs font-medium text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200">
                                                         {agency.agency_type}
                                                     </span>
                                                 </td>
-                                                <td className="px-2.5 py-4 align-middle text-center text-xs font-medium text-[#343B36] dark:text-neutral-300 break-words">
+                                                <td className="px-2.5 py-4 text-center align-middle text-xs font-medium break-words text-[#343B36] dark:text-neutral-300">
                                                     {agency.jurisdiction}
                                                 </td>
-                                                <td className="px-2.5 py-4 align-middle text-center text-xs text-[#68716B] dark:text-neutral-400">
+                                                <td className="px-2.5 py-4 text-center align-middle text-xs text-[#68716B] dark:text-neutral-400">
                                                     <span className="font-semibold text-[#171C19] dark:text-white">
-                                                        {agency.assignments_count ?? 0}
+                                                        {agency.assignments_count ??
+                                                            0}
                                                     </span>{' '}
                                                     penugasan
                                                 </td>
-                                                <td className="px-2.5 py-4 align-middle text-center">
+                                                <td className="px-2.5 py-4 text-center align-middle">
                                                     {agency.is_active ? (
-                                                        <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1EB] px-2.5 py-1 text-xs font-medium text-[#216B49] dark:bg-emerald-950/70 dark:text-emerald-300 whitespace-nowrap">
+                                                        <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F1EB] px-2.5 py-1 text-xs font-medium whitespace-nowrap text-[#216B49] dark:bg-emerald-950/70 dark:text-emerald-300">
                                                             <CheckCircle2 className="size-3.5" />
                                                             <span>Aktif</span>
                                                         </span>
                                                     ) : (
-                                                        <span className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400 whitespace-nowrap">
-                                                            <span>Nonaktif</span>
+                                                        <span className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400">
+                                                            <span>
+                                                                Nonaktif
+                                                            </span>
                                                         </span>
                                                     )}
                                                 </td>
-                                                <td className="px-3 py-4 align-middle text-center">
+                                                <td className="px-3 py-4 text-center align-middle">
                                                     <div className="flex flex-wrap items-center justify-center gap-1.5">
                                                         <button
                                                             type="button"
-                                                            onClick={() => openCreateUserModal(agency)}
-                                                            className="inline-flex items-center gap-1 rounded border border-[#216B49] bg-[#E8F1EB] px-2 py-1 text-[11px] font-semibold text-[#216B49] hover:bg-[#216B49] hover:text-white transition shadow-2xs dark:bg-emerald-950/70 dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-800 whitespace-nowrap"
+                                                            onClick={() =>
+                                                                openCreateUserModal(
+                                                                    agency,
+                                                                )
+                                                            }
+                                                            className="inline-flex items-center gap-1 rounded border border-[#216B49] bg-[#E8F1EB] px-2 py-1 text-[11px] font-semibold whitespace-nowrap text-[#216B49] shadow-2xs transition hover:bg-[#216B49] hover:text-white dark:border-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 dark:hover:bg-emerald-800"
                                                             title={`Buat akun petugas login untuk ${agency.name}`}
                                                         >
                                                             <UserPlus className="size-3" />
-                                                            <span>Buat Akun</span>
+                                                            <span>
+                                                                Buat Akun
+                                                            </span>
                                                         </button>
                                                         <button
                                                             type="button"
-                                                            onClick={() => openEditModal(agency)}
-                                                            className="inline-flex items-center gap-1 rounded border border-[#DDE3DE] px-2 py-1 text-[11px] font-medium text-[#343B36] hover:bg-[#F3F7F4] dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800 whitespace-nowrap"
+                                                            onClick={() =>
+                                                                openEditModal(
+                                                                    agency,
+                                                                )
+                                                            }
+                                                            className="inline-flex items-center gap-1 rounded border border-[#DDE3DE] px-2 py-1 text-[11px] font-medium whitespace-nowrap text-[#343B36] hover:bg-[#F3F7F4] dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
                                                         >
                                                             <Edit2 className="size-3" />
                                                             <span>Ubah</span>
                                                         </button>
                                                         <button
                                                             type="button"
-                                                            onClick={() => handleToggleStatus(agency)}
-                                                            className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium transition whitespace-nowrap ${
+                                                            onClick={() =>
+                                                                handleToggleStatus(
+                                                                    agency,
+                                                                )
+                                                            }
+                                                            className={`inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium whitespace-nowrap transition ${
                                                                 agency.is_active
                                                                     ? 'border border-rose-200 text-rose-700 hover:bg-rose-50 dark:border-rose-900 dark:text-rose-300'
                                                                     : 'border border-[#216B49] text-[#216B49] hover:bg-[#E8F1EB] dark:text-emerald-400'
                                                             }`}
                                                         >
                                                             <Power className="size-3" />
-                                                            <span>{agency.is_active ? 'Nonaktifkan' : 'Aktifkan'}</span>
+                                                            <span>
+                                                                {agency.is_active
+                                                                    ? 'Nonaktifkan'
+                                                                    : 'Aktifkan'}
+                                                            </span>
                                                         </button>
                                                     </div>
                                                 </td>
@@ -344,17 +431,23 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                             </div>
 
                             {/* Tablet & Mobile Stacked Cards (< lg) */}
-                            <div className="block lg:hidden divide-y divide-[#DDE3DE] dark:divide-neutral-800">
+                            <div className="block divide-y divide-[#DDE3DE] lg:hidden dark:divide-neutral-800">
                                 {agencies.data.map((agency) => (
-                                    <div key={agency.id} className="p-4 space-y-3">
+                                    <div
+                                        key={agency.id}
+                                        className="space-y-3 p-4"
+                                    >
                                         <div className="flex items-start justify-between gap-2">
                                             <div>
-                                                <div className="text-sm font-bold text-[#171C19] dark:text-white leading-snug">
+                                                <div className="text-sm leading-snug font-bold text-[#171C19] dark:text-white">
                                                     {agency.name}
                                                 </div>
                                                 {agency.code && (
-                                                    <div className="font-mono text-[10px] text-[#68716B] dark:text-neutral-400 mt-0.5">
-                                                        Kode: <span className="font-semibold">{agency.code}</span>
+                                                    <div className="mt-0.5 font-mono text-[10px] text-[#68716B] dark:text-neutral-400">
+                                                        Kode:{' '}
+                                                        <span className="font-semibold">
+                                                            {agency.code}
+                                                        </span>
                                                     </div>
                                                 )}
                                             </div>
@@ -371,50 +464,88 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                         </div>
 
                                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#68716B] dark:text-neutral-400">
-                                            <span>Tipe: <strong className="text-[#171C19] dark:text-white">{agency.agency_type}</strong></span>
-                                            <span>Wilayah: <strong className="text-[#171C19] dark:text-white">{agency.jurisdiction}</strong></span>
-                                            <span>Tugas: <strong className="text-[#171C19] dark:text-white">{agency.assignments_count ?? 0} penugasan</strong></span>
+                                            <span>
+                                                Tipe:{' '}
+                                                <strong className="text-[#171C19] dark:text-white">
+                                                    {agency.agency_type}
+                                                </strong>
+                                            </span>
+                                            <span>
+                                                Wilayah:{' '}
+                                                <strong className="text-[#171C19] dark:text-white">
+                                                    {agency.jurisdiction}
+                                                </strong>
+                                            </span>
+                                            <span>
+                                                Tugas:{' '}
+                                                <strong className="text-[#171C19] dark:text-white">
+                                                    {agency.assignments_count ??
+                                                        0}{' '}
+                                                    penugasan
+                                                </strong>
+                                            </span>
                                         </div>
 
-                                        {agency.agency_memberships && agency.agency_memberships.length > 0 ? (
+                                        {agency.agency_memberships &&
+                                        agency.agency_memberships.length > 0 ? (
                                             <div className="flex flex-wrap items-center gap-1.5">
-                                                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200/70 dark:border-emerald-800/70">
+                                                <span className="inline-flex items-center gap-1 rounded border border-emerald-200/70 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-400">
                                                     <Users className="size-3" />
-                                                    <span>{agency.agency_memberships.length} Akun Petugas</span>
-                                                </span>
-                                                {agency.agency_memberships.slice(0, 2).map((m) => (
-                                                    <span
-                                                        key={m.id}
-                                                        className="text-[10px] text-neutral-600 dark:text-neutral-400 bg-neutral-100 dark:bg-neutral-800 px-1.5 py-0.5 rounded font-mono break-all"
-                                                    >
-                                                        {m.user?.email}
+                                                    <span>
+                                                        {
+                                                            agency
+                                                                .agency_memberships
+                                                                .length
+                                                        }{' '}
+                                                        Akun Petugas
                                                     </span>
-                                                ))}
-                                                {agency.agency_memberships.length > 2 && (
-                                                    <span className="text-[10px] text-neutral-400 font-mono">
-                                                        +{agency.agency_memberships.length - 2} lagi
+                                                </span>
+                                                {agency.agency_memberships
+                                                    .slice(0, 2)
+                                                    .map((m) => (
+                                                        <span
+                                                            key={m.id}
+                                                            className="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] break-all text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400"
+                                                        >
+                                                            {m.user?.email}
+                                                        </span>
+                                                    ))}
+                                                {agency.agency_memberships
+                                                    .length > 2 && (
+                                                    <span className="font-mono text-[10px] text-neutral-400">
+                                                        +
+                                                        {agency
+                                                            .agency_memberships
+                                                            .length - 2}{' '}
+                                                        lagi
                                                     </span>
                                                 )}
                                             </div>
                                         ) : (
                                             <div className="flex items-center gap-1 text-[11px] text-amber-600 dark:text-amber-400">
-                                                <span className="size-1.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
-                                                <span>Belum ada akun login petugas</span>
+                                                <span className="size-1.5 shrink-0 animate-pulse rounded-full bg-amber-500" />
+                                                <span>
+                                                    Belum ada akun login petugas
+                                                </span>
                                             </div>
                                         )}
 
-                                        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#DDE3DE]/70 dark:border-neutral-800">
+                                        <div className="flex flex-wrap items-center gap-2 border-t border-[#DDE3DE]/70 pt-2 dark:border-neutral-800">
                                             <button
                                                 type="button"
-                                                onClick={() => openCreateUserModal(agency)}
-                                                className="inline-flex items-center gap-1 rounded border border-[#216B49] bg-[#E8F1EB] px-2.5 py-1.5 text-xs font-semibold text-[#216B49] hover:bg-[#216B49] hover:text-white transition shadow-2xs dark:bg-emerald-950/70 dark:border-emerald-800 dark:text-emerald-300"
+                                                onClick={() =>
+                                                    openCreateUserModal(agency)
+                                                }
+                                                className="inline-flex items-center gap-1 rounded border border-[#216B49] bg-[#E8F1EB] px-2.5 py-1.5 text-xs font-semibold text-[#216B49] shadow-2xs transition hover:bg-[#216B49] hover:text-white dark:border-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300"
                                             >
                                                 <UserPlus className="size-3" />
                                                 <span>Buat Akun</span>
                                             </button>
                                             <button
                                                 type="button"
-                                                onClick={() => openEditModal(agency)}
+                                                onClick={() =>
+                                                    openEditModal(agency)
+                                                }
                                                 className="inline-flex items-center gap-1 rounded border border-[#DDE3DE] px-2.5 py-1.5 text-xs font-medium text-[#343B36] hover:bg-[#F3F7F4] dark:border-neutral-700 dark:text-neutral-300"
                                             >
                                                 <Edit2 className="size-3" />
@@ -422,7 +553,9 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                             </button>
                                             <button
                                                 type="button"
-                                                onClick={() => handleToggleStatus(agency)}
+                                                onClick={() =>
+                                                    handleToggleStatus(agency)
+                                                }
                                                 className={`inline-flex items-center gap-1 rounded px-2.5 py-1.5 text-xs font-medium transition ${
                                                     agency.is_active
                                                         ? 'border border-rose-200 text-rose-700 hover:bg-rose-50 dark:border-rose-900 dark:text-rose-300'
@@ -430,7 +563,11 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                                 }`}
                                             >
                                                 <Power className="size-3" />
-                                                <span>{agency.is_active ? 'Nonaktifkan' : 'Aktifkan'}</span>
+                                                <span>
+                                                    {agency.is_active
+                                                        ? 'Nonaktifkan'
+                                                        : 'Aktifkan'}
+                                                </span>
                                             </button>
                                         </div>
                                     </div>
@@ -444,7 +581,7 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
             {/* Modal: Buat Akun Petugas OPD */}
             {isCreateUserModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-                    <div className="w-full max-w-2xl rounded-2xl bg-white p-6 sm:p-7 shadow-2xl dark:bg-neutral-900 max-h-[90vh] overflow-y-auto border border-[#DDE3DE] dark:border-neutral-800">
+                    <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#DDE3DE] bg-white p-6 shadow-2xl sm:p-7 dark:border-neutral-800 dark:bg-neutral-900">
                         <div className="flex items-center justify-between border-b border-[#DDE3DE] pb-3 dark:border-neutral-800">
                             <div className="flex items-center gap-2.5">
                                 <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-50 text-[#216B49] dark:bg-emerald-950/60 dark:text-emerald-400">
@@ -455,7 +592,8 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                         Buat Akun Petugas OPD
                                     </h3>
                                     <p className="text-xs text-[#68716B] dark:text-neutral-400">
-                                        Pembuatan akun login resmi instansi penanganan karhutla
+                                        Pembuatan akun login resmi instansi
+                                        penanganan karhutla
                                     </p>
                                 </div>
                             </div>
@@ -474,12 +612,18 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                 <ShieldCheck className="size-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
                                 <span>Akun Otomatis Terverifikasi & Resmi</span>
                             </div>
-                            <p className="mt-1 text-[11px] leading-relaxed text-emerald-800 dark:text-emerald-300/90 pl-6">
-                                Akun dibuatkan langsung oleh Administrator dengan peran <strong>AGENCY (OPD)</strong> aktif agar petugas dapat langsung login dan memproses tugas lapangan.
+                            <p className="mt-1 pl-6 text-[11px] leading-relaxed text-emerald-800 dark:text-emerald-300/90">
+                                Akun dibuatkan langsung oleh Administrator
+                                dengan peran <strong>AGENCY (OPD)</strong> aktif
+                                agar petugas dapat langsung login dan memproses
+                                tugas lapangan.
                             </p>
                         </div>
 
-                        <form onSubmit={handleCreateUserSubmit} className="mt-5 flex flex-col gap-4">
+                        <form
+                            onSubmit={handleCreateUserSubmit}
+                            className="mt-5 flex flex-col gap-4"
+                        >
                             {/* Instansi Selection */}
                             <div>
                                 <label className="mb-1.5 block text-xs font-semibold text-[#171C19] dark:text-neutral-200">
@@ -496,7 +640,12 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                                     {selectedAgencyForUser.name}
                                                 </div>
                                                 <div className="text-[11px] text-[#68716B] dark:text-neutral-400">
-                                                    {selectedAgencyForUser.jurisdiction} {selectedAgencyForUser.code ? `• ${selectedAgencyForUser.code}` : ''}
+                                                    {
+                                                        selectedAgencyForUser.jurisdiction
+                                                    }{' '}
+                                                    {selectedAgencyForUser.code
+                                                        ? `• ${selectedAgencyForUser.code}`
+                                                        : ''}
                                                 </div>
                                             </div>
                                         </div>
@@ -504,7 +653,10 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                             type="button"
                                             onClick={() => {
                                                 setSelectedAgencyForUser(null);
-                                                createUserForm.setData('agency_id', '');
+                                                createUserForm.setData(
+                                                    'agency_id',
+                                                    '',
+                                                );
                                             }}
                                             className="text-xs font-semibold text-[#216B49] hover:underline dark:text-emerald-400"
                                         >
@@ -514,11 +666,18 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                 ) : (
                                     <select
                                         value={createUserForm.data.agency_id}
-                                        onChange={(e) => createUserForm.setData('agency_id', e.target.value)}
+                                        onChange={(e) =>
+                                            createUserForm.setData(
+                                                'agency_id',
+                                                e.target.value,
+                                            )
+                                        }
                                         className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                         required
                                     >
-                                        <option value="" disabled>— Pilih Instansi OPD —</option>
+                                        <option value="" disabled>
+                                            — Pilih Instansi OPD —
+                                        </option>
                                         {availableAgencies?.map((ag) => (
                                             <option key={ag.id} value={ag.id}>
                                                 {ag.name} ({ag.jurisdiction})
@@ -527,12 +686,14 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                     </select>
                                 )}
                                 {createUserForm.errors.agency_id && (
-                                    <p className="mt-1 text-xs text-rose-600">{createUserForm.errors.agency_id}</p>
+                                    <p className="mt-1 text-xs text-rose-600">
+                                        {createUserForm.errors.agency_id}
+                                    </p>
                                 )}
                             </div>
 
                             {/* Nama Lengkap & Email Petugas */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <div>
                                     <label className="mb-1.5 block text-xs font-semibold text-[#171C19] dark:text-neutral-200">
                                         Nama Lengkap Petugas *
@@ -541,12 +702,19 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                         type="text"
                                         required
                                         value={createUserForm.data.name}
-                                        onChange={(e) => createUserForm.setData('name', e.target.value)}
+                                        onChange={(e) =>
+                                            createUserForm.setData(
+                                                'name',
+                                                e.target.value,
+                                            )
+                                        }
                                         placeholder="Nama lengkap petugas"
                                         className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                     />
                                     {createUserForm.errors.name && (
-                                        <p className="mt-1 text-xs text-rose-600">{createUserForm.errors.name}</p>
+                                        <p className="mt-1 text-xs text-rose-600">
+                                            {createUserForm.errors.name}
+                                        </p>
                                     )}
                                 </div>
 
@@ -558,18 +726,25 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                         type="email"
                                         required
                                         value={createUserForm.data.email}
-                                        onChange={(e) => createUserForm.setData('email', e.target.value)}
+                                        onChange={(e) =>
+                                            createUserForm.setData(
+                                                'email',
+                                                e.target.value,
+                                            )
+                                        }
                                         placeholder="email@instansi.go.id"
-                                        className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white font-mono"
+                                        className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 font-mono text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                     />
                                     {createUserForm.errors.email && (
-                                        <p className="mt-1 text-xs text-rose-600">{createUserForm.errors.email}</p>
+                                        <p className="mt-1 text-xs text-rose-600">
+                                            {createUserForm.errors.email}
+                                        </p>
                                     )}
                                 </div>
                             </div>
 
                             {/* Telepon & Peran Petugas */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <div>
                                     <label className="mb-1.5 block text-xs font-semibold text-[#171C19] dark:text-neutral-200">
                                         Nomor Telepon / WA (Opsional)
@@ -577,12 +752,19 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                     <input
                                         type="text"
                                         value={createUserForm.data.phone}
-                                        onChange={(e) => createUserForm.setData('phone', e.target.value)}
+                                        onChange={(e) =>
+                                            createUserForm.setData(
+                                                'phone',
+                                                e.target.value,
+                                            )
+                                        }
                                         placeholder="081234567890"
-                                        className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white font-mono"
+                                        className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 font-mono text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                     />
                                     {createUserForm.errors.phone && (
-                                        <p className="mt-1 text-xs text-rose-600">{createUserForm.errors.phone}</p>
+                                        <p className="mt-1 text-xs text-rose-600">
+                                            {createUserForm.errors.phone}
+                                        </p>
                                     )}
                                 </div>
 
@@ -591,19 +773,32 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                         Peran dalam Instansi
                                     </label>
                                     <select
-                                        value={createUserForm.data.role_in_agency}
-                                        onChange={(e) => createUserForm.setData('role_in_agency', e.target.value)}
+                                        value={
+                                            createUserForm.data.role_in_agency
+                                        }
+                                        onChange={(e) =>
+                                            createUserForm.setData(
+                                                'role_in_agency',
+                                                e.target.value,
+                                            )
+                                        }
                                         className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                     >
-                                        <option value="OFFICER">Petugas Lapangan (OFFICER)</option>
-                                        <option value="COORDINATOR">Koordinator Satgas (COORDINATOR)</option>
-                                        <option value="ADMIN">Administrator Instansi (ADMIN)</option>
+                                        <option value="OFFICER">
+                                            Petugas Lapangan (OFFICER)
+                                        </option>
+                                        <option value="COORDINATOR">
+                                            Koordinator Satgas (COORDINATOR)
+                                        </option>
+                                        <option value="ADMIN">
+                                            Administrator Instansi (ADMIN)
+                                        </option>
                                     </select>
                                 </div>
                             </div>
 
                             {/* Password & Konfirmasi Password */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <div>
                                     <label className="mb-1.5 block text-xs font-semibold text-[#171C19] dark:text-neutral-200">
                                         Password Akun *
@@ -613,12 +808,19 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                         required
                                         minLength={8}
                                         value={createUserForm.data.password}
-                                        onChange={(e) => createUserForm.setData('password', e.target.value)}
+                                        onChange={(e) =>
+                                            createUserForm.setData(
+                                                'password',
+                                                e.target.value,
+                                            )
+                                        }
                                         placeholder="Min. 8 karakter"
                                         className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                     />
                                     {createUserForm.errors.password && (
-                                        <p className="mt-1 text-xs text-rose-600">{createUserForm.errors.password}</p>
+                                        <p className="mt-1 text-xs text-rose-600">
+                                            {createUserForm.errors.password}
+                                        </p>
                                     )}
                                 </div>
 
@@ -629,13 +831,27 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                     <input
                                         type="password"
                                         required
-                                        value={createUserForm.data.password_confirmation}
-                                        onChange={(e) => createUserForm.setData('password_confirmation', e.target.value)}
+                                        value={
+                                            createUserForm.data
+                                                .password_confirmation
+                                        }
+                                        onChange={(e) =>
+                                            createUserForm.setData(
+                                                'password_confirmation',
+                                                e.target.value,
+                                            )
+                                        }
                                         placeholder="Ulangi password"
                                         className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                     />
-                                    {createUserForm.errors.password_confirmation && (
-                                        <p className="mt-1 text-xs text-rose-600">{createUserForm.errors.password_confirmation}</p>
+                                    {createUserForm.errors
+                                        .password_confirmation && (
+                                        <p className="mt-1 text-xs text-rose-600">
+                                            {
+                                                createUserForm.errors
+                                                    .password_confirmation
+                                            }
+                                        </p>
                                     )}
                                 </div>
                             </div>
@@ -643,8 +859,10 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                             <div className="mt-4 flex items-center justify-end gap-2.5 border-t border-[#DDE3DE] pt-4 dark:border-neutral-800">
                                 <button
                                     type="button"
-                                    onClick={() => setIsCreateUserModalOpen(false)}
-                                    className="rounded-lg border border-[#DDE3DE] px-4 py-2.5 text-xs font-semibold text-[#343B36] hover:bg-[#F3F7F4] transition dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                                    onClick={() =>
+                                        setIsCreateUserModalOpen(false)
+                                    }
+                                    className="rounded-lg border border-[#DDE3DE] px-4 py-2.5 text-xs font-semibold text-[#343B36] transition hover:bg-[#F3F7F4] dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
                                 >
                                     Batal
                                 </button>
@@ -654,7 +872,11 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                     className="inline-flex items-center gap-2 rounded-lg bg-[#216B49] px-5 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#174B35] disabled:opacity-50"
                                 >
                                     <UserPlus className="size-4" />
-                                    <span>{createUserForm.processing ? 'Memproses...' : 'Buat Akun Petugas'}</span>
+                                    <span>
+                                        {createUserForm.processing
+                                            ? 'Memproses...'
+                                            : 'Buat Akun Petugas'}
+                                    </span>
                                 </button>
                             </div>
                         </form>
@@ -665,7 +887,7 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
             {/* Modal: Tambah Instansi */}
             {isCreateModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-                    <div className="w-full max-w-lg rounded-2xl bg-white p-6 sm:p-7 shadow-2xl dark:bg-neutral-900 max-h-[90vh] overflow-y-auto border border-[#DDE3DE] dark:border-neutral-800">
+                    <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#DDE3DE] bg-white p-6 shadow-2xl sm:p-7 dark:border-neutral-800 dark:bg-neutral-900">
                         <div className="flex items-center justify-between border-b border-[#DDE3DE] pb-3 dark:border-neutral-800">
                             <h3 className="text-base font-bold text-[#171C19] dark:text-white">
                                 Tambah Instansi / OPD Baru
@@ -679,7 +901,10 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                             </button>
                         </div>
 
-                        <form onSubmit={handleCreateSubmit} className="mt-4 flex flex-col gap-4">
+                        <form
+                            onSubmit={handleCreateSubmit}
+                            className="mt-4 flex flex-col gap-4"
+                        >
                             <div>
                                 <label className="mb-1.5 block text-xs font-semibold text-[#171C19] dark:text-neutral-200">
                                     Nama Lengkap Instansi *
@@ -688,16 +913,23 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                     type="text"
                                     required
                                     value={createForm.data.name}
-                                    onChange={(e) => createForm.setData('name', e.target.value)}
+                                    onChange={(e) =>
+                                        createForm.setData(
+                                            'name',
+                                            e.target.value,
+                                        )
+                                    }
                                     placeholder="Nama instansi / OPD"
                                     className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                 />
                                 {createForm.errors.name && (
-                                    <p className="mt-1 text-xs text-rose-600">{createForm.errors.name}</p>
+                                    <p className="mt-1 text-xs text-rose-600">
+                                        {createForm.errors.name}
+                                    </p>
                                 )}
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <div>
                                     <label className="mb-1.5 block text-xs font-semibold text-[#171C19] dark:text-neutral-200">
                                         Kode Singkatan (Opsional)
@@ -705,9 +937,14 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                     <input
                                         type="text"
                                         value={createForm.data.code}
-                                        onChange={(e) => createForm.setData('code', e.target.value)}
+                                        onChange={(e) =>
+                                            createForm.setData(
+                                                'code',
+                                                e.target.value,
+                                            )
+                                        }
                                         placeholder="BPBD-KALBAR"
-                                        className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white font-mono"
+                                        className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 font-mono text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                     />
                                 </div>
 
@@ -717,14 +954,31 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                     </label>
                                     <select
                                         value={createForm.data.agency_type}
-                                        onChange={(e) => createForm.setData('agency_type', e.target.value)}
+                                        onChange={(e) =>
+                                            createForm.setData(
+                                                'agency_type',
+                                                e.target.value,
+                                            )
+                                        }
                                         className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                     >
-                                        <option value="BPBD">BPBD (Badan Penanggulangan Bencana Daerah)</option>
-                                        <option value="DISDAMKAR">Dinas Pemadam Kebakaran & Penyelamatan</option>
-                                        <option value="MANGGALA_AGNI">Manggala Agni (KLHK)</option>
-                                        <option value="DINAS_KEHUTANAN">Dinas Kehutanan</option>
-                                        <option value="OTHER">Instansi / Satgas Lainnya</option>
+                                        <option value="BPBD">
+                                            BPBD (Badan Penanggulangan Bencana
+                                            Daerah)
+                                        </option>
+                                        <option value="DISDAMKAR">
+                                            Dinas Pemadam Kebakaran &
+                                            Penyelamatan
+                                        </option>
+                                        <option value="MANGGALA_AGNI">
+                                            Manggala Agni (KLHK)
+                                        </option>
+                                        <option value="DINAS_KEHUTANAN">
+                                            Dinas Kehutanan
+                                        </option>
+                                        <option value="OTHER">
+                                            Instansi / Satgas Lainnya
+                                        </option>
                                     </select>
                                 </div>
                             </div>
@@ -737,12 +991,19 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                     type="text"
                                     required
                                     value={createForm.data.jurisdiction}
-                                    onChange={(e) => createForm.setData('jurisdiction', e.target.value)}
+                                    onChange={(e) =>
+                                        createForm.setData(
+                                            'jurisdiction',
+                                            e.target.value,
+                                        )
+                                    }
                                     placeholder="Wilayah tugas"
                                     className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                 />
                                 {createForm.errors.jurisdiction && (
-                                    <p className="mt-1 text-xs text-rose-600">{createForm.errors.jurisdiction}</p>
+                                    <p className="mt-1 text-xs text-rose-600">
+                                        {createForm.errors.jurisdiction}
+                                    </p>
                                 )}
                             </div>
 
@@ -750,7 +1011,7 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                 <button
                                     type="button"
                                     onClick={() => setIsCreateModalOpen(false)}
-                                    className="rounded-lg border border-[#DDE3DE] px-4 py-2.5 text-xs font-semibold text-[#343B36] hover:bg-[#F3F7F4] transition dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                                    className="rounded-lg border border-[#DDE3DE] px-4 py-2.5 text-xs font-semibold text-[#343B36] transition hover:bg-[#F3F7F4] dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
                                 >
                                     Batal
                                 </button>
@@ -770,7 +1031,7 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
             {/* Modal: Edit Instansi */}
             {editingAgency && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-                    <div className="w-full max-w-lg rounded-2xl bg-white p-6 sm:p-7 shadow-2xl dark:bg-neutral-900 max-h-[90vh] overflow-y-auto border border-[#DDE3DE] dark:border-neutral-800">
+                    <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#DDE3DE] bg-white p-6 shadow-2xl sm:p-7 dark:border-neutral-800 dark:bg-neutral-900">
                         <div className="flex items-center justify-between border-b border-[#DDE3DE] pb-3 dark:border-neutral-800">
                             <h3 className="text-base font-bold text-[#171C19] dark:text-white">
                                 Ubah Data Instansi
@@ -784,7 +1045,10 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                             </button>
                         </div>
 
-                        <form onSubmit={handleEditSubmit} className="mt-4 flex flex-col gap-4">
+                        <form
+                            onSubmit={handleEditSubmit}
+                            className="mt-4 flex flex-col gap-4"
+                        >
                             <div>
                                 <label className="mb-1.5 block text-xs font-semibold text-[#171C19] dark:text-neutral-200">
                                     Nama Lengkap Instansi *
@@ -793,13 +1057,15 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                     type="text"
                                     required
                                     value={editForm.data.name}
-                                    onChange={(e) => editForm.setData('name', e.target.value)}
+                                    onChange={(e) =>
+                                        editForm.setData('name', e.target.value)
+                                    }
                                     placeholder="Nama instansi"
                                     className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                 />
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <div>
                                     <label className="mb-1.5 block text-xs font-semibold text-[#171C19] dark:text-neutral-200">
                                         Kode Singkatan (Opsional)
@@ -807,9 +1073,14 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                     <input
                                         type="text"
                                         value={editForm.data.code}
-                                        onChange={(e) => editForm.setData('code', e.target.value)}
+                                        onChange={(e) =>
+                                            editForm.setData(
+                                                'code',
+                                                e.target.value,
+                                            )
+                                        }
                                         placeholder="BPBD-KALBAR"
-                                        className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white font-mono"
+                                        className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 font-mono text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                     />
                                 </div>
 
@@ -819,14 +1090,31 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                     </label>
                                     <select
                                         value={editForm.data.agency_type}
-                                        onChange={(e) => editForm.setData('agency_type', e.target.value)}
+                                        onChange={(e) =>
+                                            editForm.setData(
+                                                'agency_type',
+                                                e.target.value,
+                                            )
+                                        }
                                         className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                     >
-                                        <option value="BPBD">BPBD (Badan Penanggulangan Bencana Daerah)</option>
-                                        <option value="DISDAMKAR">Dinas Pemadam Kebakaran & Penyelamatan</option>
-                                        <option value="MANGGALA_AGNI">Manggala Agni (KLHK)</option>
-                                        <option value="DINAS_KEHUTANAN">Dinas Kehutanan</option>
-                                        <option value="OTHER">Instansi / Satgas Lainnya</option>
+                                        <option value="BPBD">
+                                            BPBD (Badan Penanggulangan Bencana
+                                            Daerah)
+                                        </option>
+                                        <option value="DISDAMKAR">
+                                            Dinas Pemadam Kebakaran &
+                                            Penyelamatan
+                                        </option>
+                                        <option value="MANGGALA_AGNI">
+                                            Manggala Agni (KLHK)
+                                        </option>
+                                        <option value="DINAS_KEHUTANAN">
+                                            Dinas Kehutanan
+                                        </option>
+                                        <option value="OTHER">
+                                            Instansi / Satgas Lainnya
+                                        </option>
                                     </select>
                                 </div>
                             </div>
@@ -839,7 +1127,12 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                     type="text"
                                     required
                                     value={editForm.data.jurisdiction}
-                                    onChange={(e) => editForm.setData('jurisdiction', e.target.value)}
+                                    onChange={(e) =>
+                                        editForm.setData(
+                                            'jurisdiction',
+                                            e.target.value,
+                                        )
+                                    }
                                     placeholder="Wilayah tugas"
                                     className="w-full rounded-lg border border-[#DDE3DE] bg-white px-3.5 py-2.5 text-xs text-[#171C19] placeholder-[#68716B]/60 focus:border-[#216B49] focus:ring-1 focus:ring-[#216B49] focus:outline-none dark:border-neutral-700 dark:bg-neutral-800 dark:text-white"
                                 />
@@ -849,7 +1142,7 @@ export default function AgenciesIndex({ agencies, allAgenciesList, filters }: Ag
                                 <button
                                     type="button"
                                     onClick={() => setEditingAgency(null)}
-                                    className="rounded-lg border border-[#DDE3DE] px-4 py-2.5 text-xs font-semibold text-[#343B36] hover:bg-[#F3F7F4] transition dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                                    className="rounded-lg border border-[#DDE3DE] px-4 py-2.5 text-xs font-semibold text-[#343B36] transition hover:bg-[#F3F7F4] dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
                                 >
                                     Batal
                                 </button>

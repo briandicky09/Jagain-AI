@@ -10,6 +10,7 @@
 ## 1. Benchmark Summary (Held-Out `test` Split)
 
 ### Module A — Multimodal Triage (Negation-Aware Indonesian Rules & NLP)
+
 - **Test Cases:** 30 (`dev` split has 10 additional cases; total 40)
 - **Macro Precision:** `0.9714`
 - **Macro Recall:** `0.9750`
@@ -19,15 +20,16 @@
 
 Per-class metrics:
 
-| Class | Precision | Recall | F1-Score | Support |
-|---|---|---|---|---|
-| `CRITICAL` | `0.8571` | `1.0000` | `0.9231` | 6 |
-| `HIGH` | `1.0000` | `0.8750` | `0.9333` | 8 |
-| `LOW` | `1.0000` | `1.0000` | `1.0000` | 6 |
-| `MEDIUM` | `1.0000` | `1.0000` | `1.0000` | 6 |
-| `UNKNOWN` | `1.0000` | `1.0000` | `1.0000` | 4 |
+| Class      | Precision | Recall   | F1-Score | Support |
+| ---------- | --------- | -------- | -------- | ------- |
+| `CRITICAL` | `0.8571`  | `1.0000` | `0.9231` | 6       |
+| `HIGH`     | `1.0000`  | `0.8750` | `0.9333` | 8       |
+| `LOW`      | `1.0000`  | `1.0000` | `1.0000` | 6       |
+| `MEDIUM`   | `1.0000`  | `1.0000` | `1.0000` | 6       |
+| `UNKNOWN`  | `1.0000`  | `1.0000` | `1.0000` | 4       |
 
 Confusion Matrix (`[CRITICAL, HIGH, LOW, MEDIUM, UNKNOWN]`):
+
 ```text
 [[6, 0, 0, 0, 0],
  [1, 7, 0, 0, 0],
@@ -37,6 +39,7 @@ Confusion Matrix (`[CRITICAL, HIGH, LOW, MEDIUM, UNKNOWN]`):
 ```
 
 ### Module A (Vision Adapter) — `openai/clip-vit-base-patch32`
+
 - **Synthetic Sanity Check Cases:** 4 PNG images (`synthetic_smoke.png`, `synthetic_flame.png`, `synthetic_forest.png`, `synthetic_unrelated.png`)
 - **Macro Precision:** `0.3750` | **Macro Recall:** `0.5000` | **Macro F1-Score:** `0.4167`
 - **Cached CPU Model Load Time:** `4,773.44 ms`
@@ -44,6 +47,7 @@ Confusion Matrix (`[CRITICAL, HIGH, LOW, MEDIUM, UNKNOWN]`):
 - **Real-World Validation Status:** **Not yet measured (`REAL_DATASET_UNAVAILABLE`).** A structured protocol and comparison tool (`ai-service/evaluation/real_world_vision/README.md`, `manifest.example.json`, `compare_vision_models.py`) supporting `CLIP` and `SigLIP` are ready for licensed real-world wildfire photographs.
 
 ### Module B — Semantic & Geospatial Deduplication (`paraphrase-multilingual-MiniLM-L12-v2`)
+
 - **Model:** `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384-dim CPU)
 - **Test Pairs:** 20 (`dev` split has 2 additional pairs; total 22)
 - **Precision@1:** `1.0000` | **Recall@1:** `1.0000` | **F1-Score:** `1.0000`
@@ -52,6 +56,7 @@ Confusion Matrix (`[CRITICAL, HIGH, LOW, MEDIUM, UNKNOWN]`):
 - **Inference Latency:** avg `65.56 ms`, median `64.42 ms`, P95 `77.78 ms`
 
 ### Module C — Privacy Guardrails & PII Redaction (`jagain-pii-guardrail-v1.0`)
+
 - **Test Cases:** 26 (`dev` split has 4 additional cases; total 30)
 - **Precision:** `1.0000` | **Recall:** `1.0000` | **F1-Score:** `1.0000`
 - **Redaction Completeness:** `1.0000` | **False Positive Rate:** `0.0000` (`TP=32, FP=0, TN=8, FN=0`)
@@ -60,7 +65,9 @@ Confusion Matrix (`[CRITICAL, HIGH, LOW, MEDIUM, UNKNOWN]`):
 ---
 
 ## 2. Live End-to-End Integration Measurement (Laravel ↔ FastAPI)
+
 Verified live over HTTP (`http://127.0.0.1:8001`) with `sentence_transformer` + `clip` adapters enabled:
+
 - Report #1 (with embedded Name/NIK/Phone + EXIF-laden JPEG): `analysis_status=COMPLETED`, `severity_recommendation=CRITICAL`, `CLIP_ZEROSHOT_READY`, `report_status=SUBMITTED` preserved, `public_contains_name/phone/nik=false`, `PII_LEAKED_IN_LOGS=false`.
 - Report #2 (nearby paraphrased report, 189.4 m): `analysis_status=COMPLETED`, `duplicate_found=true`, `recommendation=LIKELY_DUPLICATE`, `semantic_similarity=0.7967`, `duplicate_probability=0.8621`.
 

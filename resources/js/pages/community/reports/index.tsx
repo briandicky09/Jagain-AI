@@ -277,7 +277,9 @@ export default function ReportsIndex({ reports, filters, statuses }: Props) {
                                             <div className="min-w-0 flex-1 space-y-1.5">
                                                 <div className="flex items-center gap-2">
                                                     <span className="text-[11px] font-semibold tracking-wider text-primary-green uppercase">
-                                                        {formatCategory(report.category)}
+                                                        {formatCategory(
+                                                            report.category,
+                                                        )}
                                                     </span>
                                                 </div>
 

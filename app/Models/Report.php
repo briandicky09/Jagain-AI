@@ -24,7 +24,7 @@ use Illuminate\Support\Str;
  * @property string $report_number
  * @property int|null $created_by_user_id
  * @property int|null $category_id
- * @property string|null $category
+ * @property mixed $category
  * @property string $title
  * @property string $description
  * @property float $latitude
@@ -120,7 +120,7 @@ class Report extends Model
 
             if (empty($report->category) && ! empty($report->category_id)) {
                 $cat = Category::find($report->category_id) ?? ReportCategory::find($report->category_id);
-                $report->category = $cat?->slug ?? $cat?->name ?? 'umum';
+                $report->category = $cat !== null ? ($cat->slug !== '' ? $cat->slug : $cat->name) : 'umum';
             } elseif (empty($report->category)) {
                 $report->category = 'umum';
             }
@@ -199,9 +199,7 @@ class Report extends Model
      */
     public function category(): BelongsTo
     {
-        return class_exists(Category::class)
-            ? $this->belongsTo(Category::class, 'category_id')
-            : $this->belongsTo(ReportCategory::class, 'category_id');
+        return $this->belongsTo(Category::class, 'category_id');
     }
 
     public function getCategoryAttribute(): mixed
@@ -323,7 +321,7 @@ class Report extends Model
 
         $catObj = $this->category;
         $categoryData = null;
-        if (is_object($catObj)) {
+        if ($catObj instanceof Category || $catObj instanceof ReportCategory) {
             $categoryData = [
                 'id' => $catObj->id,
                 'name' => $catObj->name,
@@ -441,13 +439,13 @@ class Report extends Model
                     'note' => is_string($h->note)
                         ? app(LocalPiiFallbackSanitizer::class)->redactText($h->note)
                         : $h->note,
-                    'created_at' => $h->created_at?->toIso8601String(),
+                    'created_at' => $h->created_at->toIso8601String(),
                 ])->values()->all()
                 : [],
-            'active_agency' => ($this->relationLoaded('latestAssignment') && $this->latestAssignment?->relationLoaded('agency') && $this->latestAssignment?->agency) || ($this->relationLoaded('latestAssignment') && $this->latestAssignment?->agency) ? [
-                'id' => $this->latestAssignment->agency->id,
-                'name' => $this->latestAssignment->agency->name,
-                'jurisdiction' => $this->latestAssignment->agency->jurisdiction,
+            'active_agency' => ($latestAssignment = $this->relationLoaded('latestAssignment') ? $this->getRelation('latestAssignment') : null) instanceof Assignment && $latestAssignment->agency !== null ? [
+                'id' => $latestAssignment->agency->id,
+                'name' => $latestAssignment->agency->name,
+                'jurisdiction' => $latestAssignment->agency->jurisdiction,
             ] : null,
         ];
     }

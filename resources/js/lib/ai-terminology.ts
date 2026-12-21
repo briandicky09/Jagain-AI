@@ -20,7 +20,10 @@ export const AI_SEVERITY_LABELS: Record<AiSeverityRecommendation, string> = {
     UNKNOWN: 'Tingkat Keparahan Belum Dapat Ditentukan',
 };
 
-export const AI_SEVERITY_SHORT_LABELS: Record<AiSeverityRecommendation, string> = {
+export const AI_SEVERITY_SHORT_LABELS: Record<
+    AiSeverityRecommendation,
+    string
+> = {
     CRITICAL: 'Kritis',
     HIGH: 'Tinggi',
     MEDIUM: 'Sedang',
@@ -179,7 +182,9 @@ export const FIRE_CONDITION_LABELS: Record<string, string> = {
     OBSERVED_EXTINGUISHED: 'Api Padam / Sisa Asap',
 };
 
-export function getOperationalUpdateTypeLabel(updateType?: string | null): string {
+export function getOperationalUpdateTypeLabel(
+    updateType?: string | null,
+): string {
     if (!updateType) return 'Pembaruan Lapangan';
     return (
         OPERATIONAL_UPDATE_TYPE_LABELS[updateType] ??

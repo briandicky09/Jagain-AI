@@ -29,14 +29,18 @@ export function useFlashToast(): void {
         };
 
         const unsubFlash = router.on('flash', (event) => {
-            const flash = (event as CustomEvent).detail?.flash as SharedFlash | undefined;
+            const flash = (event as CustomEvent).detail?.flash as
+                | SharedFlash
+                | undefined;
             if (flash?.toast?.message) {
                 notify(flash.toast.type, flash.toast.message);
             }
         });
 
         const unsubSuccess = router.on('success', (event) => {
-            const flash = (event as CustomEvent).detail?.page?.props?.flash as SharedFlash | undefined;
+            const flash = (event as CustomEvent).detail?.page?.props?.flash as
+                | SharedFlash
+                | undefined;
             if (!flash) return;
             if (flash.success) notify('success', flash.success);
             if (flash.error) notify('error', flash.error);

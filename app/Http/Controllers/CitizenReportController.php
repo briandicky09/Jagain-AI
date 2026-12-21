@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\AssignmentStatus;
 use App\Enums\FireCondition;
 use App\Enums\ReportStatus;
 use App\Enums\UserRole;
@@ -227,10 +228,10 @@ class CitizenReportController extends Controller
                 'regency_city' => $report->regency_city,
                 'location_description' => $report->location_description,
                 'reported_occurrence_at' => $report->reported_occurrence_at?->toIso8601String(),
-                'report_status' => $report->report_status->value,
-                'status_label' => $report->report_status->label(),
-                'fire_condition' => $report->fire_condition->value,
-                'fire_condition_label' => $report->fire_condition->label(),
+                'report_status' => $report->report_status instanceof ReportStatus ? $report->report_status->value : (string) $report->report_status,
+                'status_label' => $report->report_status instanceof ReportStatus ? $report->report_status->label() : (ReportStatus::tryFrom((string) $report->report_status)?->label() ?? (string) $report->report_status),
+                'fire_condition' => $report->fire_condition instanceof FireCondition ? $report->fire_condition->value : (string) $report->fire_condition,
+                'fire_condition_label' => $report->fire_condition instanceof FireCondition ? $report->fire_condition->label() : (FireCondition::tryFrom((string) $report->fire_condition)?->label() ?? (string) $report->fire_condition),
                 'fire_condition_source' => $report->fire_condition_source,
                 'fire_condition_observed_at' => $report->fire_condition_observed_at?->toIso8601String(),
                 'information_requested' => $report->information_requested,
@@ -249,8 +250,8 @@ class CitizenReportController extends Controller
                     'id' => $a->id,
                     'agency_name' => $a->agency->name,
                     'jurisdiction' => $a->agency->jurisdiction,
-                    'status' => $a->assignment_status->value,
-                    'status_label' => $a->assignment_status->label(),
+                    'status' => $a->assignment_status instanceof AssignmentStatus ? $a->assignment_status->value : $a->assignment_status,
+                    'status_label' => $a->assignment_status instanceof AssignmentStatus ? $a->assignment_status->label() : $a->assignment_status,
                     'assigned_at' => $a->assigned_at->toIso8601String(),
                     'operational_updates' => $a->operationalUpdates->map(fn ($u) => [
                         'id' => $u->id,
@@ -279,7 +280,7 @@ class CitizenReportController extends Controller
         $user = $request->user();
 
         DB::transaction(function () use ($report, $validated, $user) {
-            $fromStatus = $report->report_status;
+            $fromStatusVal = $report->report_status instanceof ReportStatus ? $report->report_status->value : (string) $report->report_status;
 
             // Revert back to UNDER_REVIEW so admin reviews the completed information
             $report->report_status = ReportStatus::UNDER_REVIEW;
@@ -289,7 +290,7 @@ class CitizenReportController extends Controller
 
             ReportStatusHistory::create([
                 'report_id' => $report->id,
-                'from_status' => $fromStatus->value,
+                'from_status' => $fromStatusVal,
                 'to_status' => ReportStatus::UNDER_REVIEW->value,
                 'actor_user_id' => $user->id,
                 'note' => 'Pelapor telah melengkapi informasi: '.$validated['supplementary_info'],
@@ -299,7 +300,7 @@ class CitizenReportController extends Controller
             $this->auditLogService->record(
                 action: 'REPORT_INFORMATION_PROVIDED',
                 entity: $report,
-                before: ['report_status' => $fromStatus->value],
+                before: ['report_status' => $fromStatusVal],
                 after: ['report_status' => ReportStatus::UNDER_REVIEW->value],
                 reason: 'Pelapor melengkapi informasi yang diminta',
                 actor: $user

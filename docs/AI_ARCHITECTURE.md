@@ -5,10 +5,12 @@
 JAGAIN AI upgrades the existing Laravel 13 + Inertia/React 19 JAGAIN platform by introducing an **independent Python FastAPI AI microservice** (`ai-service/`) alongside a fault-tolerant Laravel integration layer.
 
 **Core separation of concerns:**
+
 - **Laravel (Primary Business Backend):** Remains solely responsible for authentication, RBAC + object-level authorization (`ReportPolicy`, `AssignmentPolicy`), official status state machines (`ReportTransitionService`, `AssignmentService`), evidence file ownership, database transactions, audit logging (`AuditLogService`), and public PII filtering (`Report::toPublicArray()`).
 - **FastAPI (`ai-service/`):** Handles model loading, text analysis, replaceable computer vision adapters (`CLIP`, `SigLIP`, `Unavailable`), semantic embedding generation (`SentenceTransformers`), duplicate candidate scoring, Indonesian PII detection/redaction, strict Pydantic schema validation, and reproducible AI evaluation benchmarks.
 
 **4-Layer Separation Invariant:** The platform explicitly separates:
+
 1. Administrative report status (`ReportStatus`)
 2. Actual observed fire condition (`FireCondition` + provenance)
 3. AI severity/duplicate recommendations (`AiAnalysis`, `AiDuplicateCandidate`)
@@ -48,6 +50,7 @@ Also, whenever a citizen submits supplementary info via `CitizenReportController
 ## 4. Database Design
 
 New migrations (compatible with both SQLite for local/CI and PostgreSQL for production):
+
 1. `ai_analyses` — Versioned AI triage results per report.
 2. `ai_review_histories` — Human administrator agreement/disagreement decisions (`AGREED`, `DISAGREED`, `NEEDS_RECHECK`, `overridden_severity`, mandatory `feedback` on disagreement or severity override).
 3. `ai_embeddings` — Report semantic vectors (`embedding_model`, `model_version`, `dimensions`, `content_hash`, `embedding_vector` JSON, plus optional `vector(384)` HNSW pgvector column on PostgreSQL).
