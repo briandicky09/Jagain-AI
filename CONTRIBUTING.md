@@ -6,15 +6,15 @@ Thank you for your interest in contributing to Jagain-AI!
 
 1. Clone the repository and install backend/frontend dependencies:
    `ash
-   composer install
-   npm install
-   `
+composer install
+npm install
+`
 2. Copy .env.example to .env, generate an app key, and run migrations:
    `ash
-   cp .env.example .env
-   php artisan key:generate
-   php artisan migrate
-   `
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+`
 3. Never commit real credentials or AI service secrets.
 
 ## Verification
