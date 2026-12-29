@@ -16,6 +16,8 @@ class AiServiceClient
         $reqId = $requestId ?? (string) Str::uuid();
 
         return Http::baseUrl((string) config('ai.base_url'))
+            // Never forward the service secret or report body to a redirect target.
+            ->withoutRedirecting()
             ->acceptJson()
             ->asJson()
             ->timeout((int) config('ai.timeout_seconds', 15))
@@ -27,7 +29,7 @@ class AiServiceClient
             ->retry(
                 (int) config('ai.retry_times', 1),
                 (int) config('ai.retry_sleep_ms', 200),
-                function (\Throwable $exception): bool {
+                function (?\Throwable $exception): bool {
                     if ($exception instanceof ConnectionException) {
                         return true;
                     }
@@ -78,7 +80,7 @@ class AiServiceClient
 
         try {
             $response = $this->client($requestId)->get('/api/v1/health');
-            if ($response->failed()) {
+            if (! $response->successful()) {
                 return [
                     'status' => 'unavailable',
                     'http_status' => $response->status(),
@@ -213,7 +215,7 @@ class AiServiceClient
             throw new AiServiceException('AI service transport failure.', 'AI_TRANSPORT_ERROR', null, $e);
         }
 
-        if ($response->failed()) {
+        if (! $response->successful()) {
             $status = $response->status();
             $code = match ($status) {
                 401, 403 => 'AI_UNAUTHORIZED',
