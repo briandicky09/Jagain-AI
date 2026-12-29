@@ -27,3 +27,9 @@ Swagger UI: `http://127.0.0.1:8001/docs`
 .venv/Scripts/ruff check .
 .venv/Scripts/python evaluation/benchmarks/run_benchmarks.py
 ```
+
+### Laravel response contract
+
+Configure the final service URL directly. The Laravel client rejects redirects and accepts only successful HTTP responses. Privacy flags must be JSON booleans. Triage must echo the submitted report ID and return a numeric confidence in [0, 1]. Deduplication must echo the source report ID and return a nonempty vector of finite numbers matching the declared dimensions.
+
+Run `php vendor/bin/pest tests/Feature/Jagain/Ai/AiServiceContractTest.php` from the repository root with the testing environment. HTTP fixtures verify transport and schema handling independently of model quality.

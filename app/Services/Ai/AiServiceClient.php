@@ -115,6 +115,12 @@ class AiServiceClient
             'entity_counts',
         ], $requestId);
 
+        if (! is_bool($data['pii_detected']) || ! is_bool($data['redaction_applied'])
+            || ! is_string($data['sanitized_title']) || ! is_string($data['sanitized_description'])
+            || ! is_array($data['entity_counts'])) {
+            throw new AiServiceException('Invalid privacy response.', 'AI_SCHEMA_MISMATCH');
+        }
+
         return $data;
     }
 
@@ -124,7 +130,7 @@ class AiServiceClient
      */
     public function analyzeTriage(array $payload, ?string $requestId = null): array
     {
-        return $this->postValidated('/api/v1/triage/analyze', $payload, [
+        $data = $this->postValidated('/api/v1/triage/analyze', $payload, [
             'analysis_version',
             'schema_version',
             'report_id',
@@ -141,6 +147,15 @@ class AiServiceClient
             'model_name',
             'model_version',
         ], $requestId);
+
+        $confidence = $data['confidence'];
+        if ($data['report_id'] !== ($payload['report_id'] ?? null)
+            || ! is_string($data['report_id']) || ! is_bool($data['requires_human_review'])
+            || ! $this->finiteNumber($confidence) || $confidence < 0 || $confidence > 1) {
+            throw new AiServiceException('Invalid triage response.', 'AI_SCHEMA_MISMATCH');
+        }
+
+        return $data;
     }
 
     /**
@@ -149,7 +164,7 @@ class AiServiceClient
      */
     public function detectDuplicates(array $payload, ?string $requestId = null): array
     {
-        return $this->postValidated('/api/v1/deduplication/analyze', $payload, [
+        $data = $this->postValidated('/api/v1/deduplication/analyze', $payload, [
             'schema_version',
             'source_report',
             'embedding_model',
@@ -159,6 +174,22 @@ class AiServiceClient
             'source_content_hash',
             'potential_duplicates',
         ], $requestId);
+
+        $vector = $data['source_embedding'];
+        if (! is_string($data['source_report'])
+            || $data['source_report'] !== ($payload['source_report']['report_id'] ?? null)
+            || ! is_array($vector) || ! array_is_list($vector) || $vector === []
+            || count($vector) !== $data['dimensions']
+            || ! is_array($data['potential_duplicates']) || ! array_is_list($data['potential_duplicates'])) {
+            throw new AiServiceException('Invalid deduplication response.', 'AI_SCHEMA_MISMATCH');
+        }
+        foreach ($vector as $value) {
+            if (! $this->finiteNumber($value)) {
+                throw new AiServiceException('Invalid embedding value.', 'AI_SCHEMA_MISMATCH');
+            }
+        }
+
+        return $data;
     }
 
     /**
@@ -244,5 +275,10 @@ class AiServiceClient
         }
 
         return $json;
+    }
+
+    private function finiteNumber(mixed $value): bool
+    {
+        return (is_float($value) || is_int($value)) && is_finite($value);
     }
 }
