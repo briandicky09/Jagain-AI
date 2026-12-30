@@ -85,14 +85,34 @@ class ReportTransitionService
 
         $updatedReport = DB::transaction(function () use (
             $report,
-            $currentStatusStr,
             $targetStatusStr,
             $actor,
             $reason,
             $note,
             $publicNote,
+            $expectedLockVersion,
             $fireCondition
         ) {
+            $lockedReport = Report::whereKey($report->id)->lockForUpdate()->firstOrFail();
+
+            $currentStatusStr = $lockedReport->report_status instanceof ReportStatus
+                ? $lockedReport->report_status->value
+                : (string) $lockedReport->report_status;
+
+            $allowedNextStatuses = self::VALID_TRANSITIONS[$currentStatusStr] ?? [];
+            if (! in_array($targetStatusStr, $allowedNextStatuses, true)) {
+                throw ValidationException::withMessages([
+                    'target_status' => "Transisi dari status {$currentStatusStr} ke {$targetStatusStr} tidak diperbolehkan.",
+                ]);
+            }
+
+            if ($expectedLockVersion !== null && isset($lockedReport->lock_version) && $lockedReport->lock_version !== $expectedLockVersion) {
+                throw ValidationException::withMessages([
+                    'lock_version' => 'Data laporan telah diperbarui oleh pengguna lain. Silakan muat ulang halaman untuk melihat data terkini.',
+                ]);
+            }
+
+            $report = $lockedReport;
             $beforeSnapshot = [
                 'report_status' => $currentStatusStr,
                 'fire_condition' => $report->fire_condition instanceof FireCondition ? $report->fire_condition->value : $report->fire_condition,
@@ -237,6 +257,9 @@ class ReportTransitionService
 
             return $report;
         });
+
+        // Keep caller's model instance in sync for callers that chain transitions without re-fetching.
+        $report->setRawAttributes($updatedReport->getAttributes(), true);
 
         try {
             $creator = $updatedReport->creator;
