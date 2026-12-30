@@ -248,7 +248,7 @@ class Report extends Model
     }
 
     /**
-     * @return HasOne<Assignment, $this>
+     * @return HasOne<Assignment, $this, Assignment|null>
      */
     public function latestAssignment(): HasOne
     {
@@ -264,7 +264,7 @@ class Report extends Model
     }
 
     /**
-     * @return HasOne<AiAnalysis, $this>
+     * @return HasOne<AiAnalysis, $this, AiAnalysis|null>
      */
     public function latestAiAnalysis(): HasOne
     {
@@ -289,7 +289,7 @@ class Report extends Model
     }
 
     /**
-     * @return HasOne<AiPrivacyRecord, $this>
+     * @return HasOne<AiPrivacyRecord, $this, AiPrivacyRecord|null>
      */
     public function privacyRecord(): HasOne
     {
