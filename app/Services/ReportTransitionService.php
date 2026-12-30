@@ -258,6 +258,9 @@ class ReportTransitionService
             return $report;
         });
 
+        // Keep caller's model instance in sync for callers that chain transitions without re-fetching.
+        $report->setRawAttributes($updatedReport->getAttributes(), true);
+
         try {
             $creator = $updatedReport->creator;
             if ($creator && $creator->id !== $actor->id) {
