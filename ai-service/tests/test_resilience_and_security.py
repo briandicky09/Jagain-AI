@@ -256,3 +256,25 @@ def test_structured_logger_redacts_nested_secrets_and_pii():
     assert parsed["context"]["nested"]["api_key"] == "[REDACTED]"
     assert parsed["context"]["nested"]["nik"] == "[REDACTED]"
     assert parsed["context"]["nested"]["inner"][0]["token"] == "[REDACTED]"
+
+
+def test_request_id_header_is_sanitized_against_injection_and_bloat(client):
+    valid_res = client.get("/api/v1/health", headers={"X-Request-ID": "req-triage_01.ok"})
+    assert valid_res.status_code == 200
+    assert valid_res.headers.get("X-Request-ID") == "req-triage_01.ok"
+
+    bad_chars_res = client.get("/api/v1/health", headers={"X-Request-ID": "bad id; injected=true"})
+    assert bad_chars_res.status_code == 200
+    returned_bad = bad_chars_res.headers.get("X-Request-ID")
+    assert returned_bad is not None
+    assert returned_bad != "bad id; injected=true"
+    assert " " not in returned_bad
+    assert ";" not in returned_bad
+
+    oversized_id = "x" * 128
+    oversized_res = client.get("/api/v1/health", headers={"X-Request-ID": oversized_id})
+    assert oversized_res.status_code == 200
+    returned_oversized = oversized_res.headers.get("X-Request-ID")
+    assert returned_oversized is not None
+    assert returned_oversized != oversized_id
+    assert len(returned_oversized) <= 64

@@ -1,0 +1,74 @@
+name: Scheduled Maintenance & Health
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maintenance-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repo-health:
+    uses: briandicky09/.github/.github/workflows/reusable-repo-health.yml@main
+    with:
+      check_lockfiles: true
+      fail_on_missing_docs: true
+
+  ai-service-maintenance:
+    uses: briandicky09/.github/.github/workflows/reusable-python-fastapi.yml@main
+    with:
+      python_version: "3.12"
+      working_directory: ai-service
+      installer: pip
+      pip_packages: 'fastapi>=0.115.0,<1.0.0 uvicorn[standard]>=0.32.0,<1.0.0 pydantic>=2.7.0,<3.0.0 pydantic-settings>=2.4.0,<3.0.0 httpx>=0.27.0,<1.0.0 pillow>=10.4.0,<12.0.0 numpy>=1.26.0,<3.0.0 scikit-learn>=1.5.0,<2.0.0 python-multipart>=0.0.12,<1.0.0 pytest>=8.3.0,<9.0.0 pytest-asyncio>=0.24.0,<1.0.0 ruff>=0.7.0,<1.0.0'
+      run_ruff_check: true
+      run_ruff_format: false
+      run_mypy: false
+      run_pytest: true
+      pytest_args: '-m "not real_model" -v'
+
+  dependency-audit:
+    name: Composer & npm Security Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          tools: composer:v2
+          coverage: none
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Audit Composer & npm lockfiles
+        run: |
+          set +e
+          COMP_OUT=$(composer audit --locked --no-interaction 2>&1)
+          COMP_EXIT=$?
+          NPM_OUT=$(npm audit --omit=dev --audit-level=high 2>&1)
+          NPM_EXIT=$?
+          set -e
+          echo "$COMP_OUT"
+          echo "$NPM_OUT"
+          {
+            echo "### Dependency Audit Summary"
+            echo ""
+            echo "| Ecosystem | Status | Exit |"
+            echo "| --- | --- | --- |"
+            echo "| Composer | $([ $COMP_EXIT -eq 0 ] && echo '`PASS`' || echo '`WARN`') | $COMP_EXIT |"
+            echo "| npm (prod, high+) | $([ $NPM_EXIT -eq 0 ] && echo '`PASS`' || echo '`WARN`') | $NPM_EXIT |"
+          } >> "$GITHUB_STEP_SUMMARY"
