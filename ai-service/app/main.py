@@ -1,3 +1,4 @@
+import re
 import uuid
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
@@ -17,6 +18,16 @@ from app.schemas.common import ErrorResponse
 settings = get_settings()
 configure_logging(settings.ai_log_level)
 logger = get_logger("main")
+
+_SAFE_REQUEST_ID_RE = re.compile(r"^[A-Za-z0-9_.-]{1,64}$")
+
+
+def _normalize_request_id(raw_value: str | None) -> str:
+    if raw_value:
+        cleaned = raw_value.strip()
+        if _SAFE_REQUEST_ID_RE.fullmatch(cleaned):
+            return cleaned
+    return str(uuid.uuid4())
 
 
 @asynccontextmanager
@@ -52,7 +63,7 @@ def create_app() -> FastAPI:
 
     @app.middleware("http")
     async def attach_request_id_and_limits(request: Request, call_next: Callable[..., Any]) -> Any:
-        req_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+        req_id = _normalize_request_id(request.headers.get("X-Request-ID"))
         token = request_id_ctx.set(req_id)
         try:
             content_length_raw = request.headers.get("content-length")
